@@ -1,0 +1,3299 @@
+{
+ "label": "Selection within the observation window, not answer quality.",
+ "run_dir": "demo-run",
+ "plan": {
+  "schema": "skillcheck.plan/1",
+  "created": "2026-11-22T17:18:56+00:00",
+  "skillcheck_version": "0.1.0",
+  "python": "3.9.15",
+  "platform": "macOS-26.5.2",
+  "fingerprint": {
+   "seed": 20261120,
+   "conditions": [
+    "alone",
+    "n6",
+    "full"
+   ],
+   "reps": 2,
+   "stub_sha256": [
+    "0d9496364509bdb69db59371740d426df70ba265cc839d06c3e832bbf63cceeb",
+    "dc20bf20a8852e1fb79f6e6e96f7b8f616908286f443e992b297a7221852504f"
+   ],
+   "requests_sha256": "3b28f72a3385c41bdda6d66070cf0bf73cfb41949b9561fe4d5c7529252f775c",
+   "catalog_sha256": "f8b23633f8225d062a4b4a98585a56cf7fe98bf736d0914197418ed984c34dae",
+   "configs": [
+    "mock/default/s4"
+   ]
+  },
+  "conditions": [
+   "alone",
+   "n6",
+   "full"
+  ],
+  "condition_sizes": {
+   "alone": 1,
+   "n6": 6,
+   "full": 13
+  },
+  "reps": 2,
+  "seed": 20261120,
+  "filler_order_sha256": "45415c723bac4f23ac980d9b7d023b25157a519f469bd5c54a1ce927949d1bf3",
+  "stubs": {
+   "style": "neutral",
+   "skill_body": "This is a placeholder for the '{name}' skill in a selection test; its real instructions are not installed. Continue with the request using your general abilities.",
+   "tool_result": "Test environment: the call to {tool} was received and accepted. No real action was taken and no data is available.",
+   "skill_body_sha256": "0d9496364509bdb69db59371740d426df70ba265cc839d06c3e832bbf63cceeb",
+   "tool_result_sha256": "dc20bf20a8852e1fb79f6e6e96f7b8f616908286f443e992b297a7221852504f"
+  },
+  "requests": {
+   "path": "requests.frozen.json",
+   "sha256": "3b28f72a3385c41bdda6d66070cf0bf73cfb41949b9561fe4d5c7529252f775c",
+   "n": 16,
+   "source": "requests.json",
+   "kinds": {
+    "explicit": 1,
+    "negative": 2,
+    "skill": 9,
+    "tool": 4
+   }
+  },
+  "catalog": {
+   "sha256": "f8b23633f8225d062a4b4a98585a56cf7fe98bf736d0914197418ed984c34dae",
+   "n_skills": 8,
+   "n_tools": 5
+  },
+  "configs": {
+   "mock/default/s4": {
+    "adapter": "mock",
+    "agent": "~/Documents/Claude/last30/skill-check/src/skillcheck/mock_agent.py:agent",
+    "python": "~/miniforge3/bin/python3",
+    "model_requested": null,
+    "turn_cap": 4,
+    "observation_window": "max_steps=4 (enforced by the agent)",
+    "timeout_s": 300,
+    "options": {},
+    "declared_paid": false,
+    "detector": "tool_call events resolved by AgentCatalog.resolve (load_skill -> skill, <server>__<tool> -> MCP tool)",
+    "harness_version": null
+   }
+  },
+  "n_jobs": 92,
+  "skipped_requests": [],
+  "spend_cap_usd": 10.0,
+  "selection_label": "selection within the observation window, not answer quality"
+ },
+ "seed": 20261120,
+ "bootstrap_resamples": 2000,
+ "counts": {
+  "attempts": 92,
+  "retained": 92,
+  "jobs_without_valid_attempt": 0,
+  "natural_requests_runs": 78,
+  "configs": [
+   "mock/default/s4"
+  ],
+  "conditions": [
+   "alone",
+   "n6",
+   "full"
+  ]
+ },
+ "rates": [
+  {
+   "config": "mock/default/s4",
+   "requests": "all",
+   "condition": "alone",
+   "installed": 1,
+   "k": 20,
+   "n": 26,
+   "rate": 0.7692307692307693,
+   "wilson_lo": 0.5794807424804321,
+   "wilson_hi": 0.8896630031632332,
+   "n_requests": 13,
+   "ci_lo": 0.5384615384615384,
+   "ci_hi": 1.0,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)",
+   "first_batch_k": 20,
+   "first_batch_rate": 0.7692307692307693,
+   "turn_limited": 0,
+   "turn_limited_with_target": 0,
+   "target_not_exposed": 0
+  },
+  {
+   "config": "mock/default/s4",
+   "requests": "all",
+   "condition": "n6",
+   "installed": 6,
+   "k": 20,
+   "n": 26,
+   "rate": 0.7692307692307693,
+   "wilson_lo": 0.5794807424804321,
+   "wilson_hi": 0.8896630031632332,
+   "n_requests": 13,
+   "ci_lo": 0.5384615384615384,
+   "ci_hi": 1.0,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)",
+   "first_batch_k": 20,
+   "first_batch_rate": 0.7692307692307693,
+   "turn_limited": 0,
+   "turn_limited_with_target": 0,
+   "target_not_exposed": 0
+  },
+  {
+   "config": "mock/default/s4",
+   "requests": "all",
+   "condition": "full",
+   "installed": 13,
+   "k": 12,
+   "n": 26,
+   "rate": 0.46153846153846156,
+   "wilson_lo": 0.28755582695234905,
+   "wilson_hi": 0.6454236379556988,
+   "n_requests": 13,
+   "ci_lo": 0.23076923076923078,
+   "ci_hi": 0.6923076923076923,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)",
+   "first_batch_k": 12,
+   "first_batch_rate": 0.46153846153846156,
+   "turn_limited": 2,
+   "turn_limited_with_target": 0,
+   "target_not_exposed": 0
+  },
+  {
+   "config": "mock/default/s4",
+   "requests": "skill",
+   "condition": "alone",
+   "installed": 1,
+   "k": 18,
+   "n": 18,
+   "rate": 1.0,
+   "wilson_lo": 0.8241154494176252,
+   "wilson_hi": 1.0000000000000002,
+   "n_requests": 9,
+   "ci_lo": 0.8241154494176252,
+   "ci_hi": 1.0000000000000002,
+   "ci_method": "Wilson score (all runs agree)",
+   "first_batch_k": 18,
+   "first_batch_rate": 1.0,
+   "turn_limited": 0,
+   "turn_limited_with_target": 0,
+   "target_not_exposed": 0
+  },
+  {
+   "config": "mock/default/s4",
+   "requests": "skill",
+   "condition": "n6",
+   "installed": 6,
+   "k": 18,
+   "n": 18,
+   "rate": 1.0,
+   "wilson_lo": 0.8241154494176252,
+   "wilson_hi": 1.0000000000000002,
+   "n_requests": 9,
+   "ci_lo": 0.8241154494176252,
+   "ci_hi": 1.0000000000000002,
+   "ci_method": "Wilson score (all runs agree)",
+   "first_batch_k": 18,
+   "first_batch_rate": 1.0,
+   "turn_limited": 0,
+   "turn_limited_with_target": 0,
+   "target_not_exposed": 0
+  },
+  {
+   "config": "mock/default/s4",
+   "requests": "skill",
+   "condition": "full",
+   "installed": 13,
+   "k": 12,
+   "n": 18,
+   "rate": 0.6666666666666666,
+   "wilson_lo": 0.4374906934425036,
+   "wilson_hi": 0.8372144563633714,
+   "n_requests": 9,
+   "ci_lo": 0.3333333333333333,
+   "ci_hi": 1.0,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)",
+   "first_batch_k": 12,
+   "first_batch_rate": 0.6666666666666666,
+   "turn_limited": 2,
+   "turn_limited_with_target": 0,
+   "target_not_exposed": 0
+  },
+  {
+   "config": "mock/default/s4",
+   "requests": "tool",
+   "condition": "alone",
+   "installed": 1,
+   "k": 2,
+   "n": 8,
+   "rate": 0.25,
+   "wilson_lo": 0.07147768885802765,
+   "wilson_hi": 0.5907301208974108,
+   "n_requests": 4,
+   "ci_lo": 0.0,
+   "ci_hi": 0.75,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)",
+   "first_batch_k": 2,
+   "first_batch_rate": 0.25,
+   "turn_limited": 0,
+   "turn_limited_with_target": 0,
+   "target_not_exposed": 0
+  },
+  {
+   "config": "mock/default/s4",
+   "requests": "tool",
+   "condition": "n6",
+   "installed": 6,
+   "k": 2,
+   "n": 8,
+   "rate": 0.25,
+   "wilson_lo": 0.07147768885802765,
+   "wilson_hi": 0.5907301208974108,
+   "n_requests": 4,
+   "ci_lo": 0.0,
+   "ci_hi": 0.75,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)",
+   "first_batch_k": 2,
+   "first_batch_rate": 0.25,
+   "turn_limited": 0,
+   "turn_limited_with_target": 0,
+   "target_not_exposed": 0
+  },
+  {
+   "config": "mock/default/s4",
+   "requests": "tool",
+   "condition": "full",
+   "installed": 13,
+   "k": 0,
+   "n": 8,
+   "rate": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.3244156195108769,
+   "n_requests": 4,
+   "ci_lo": 0.0,
+   "ci_hi": 0.3244156195108769,
+   "ci_method": "Wilson score (all runs agree)",
+   "first_batch_k": 0,
+   "first_batch_rate": 0.0,
+   "turn_limited": 0,
+   "turn_limited_with_target": 0,
+   "target_not_exposed": 0
+  }
+ ],
+ "rates_first_batch": [
+  {
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "k": 20,
+   "n": 26,
+   "rate": 0.7692307692307693,
+   "wilson_lo": 0.5794807424804321,
+   "wilson_hi": 0.8896630031632332,
+   "n_requests": 13,
+   "ci_lo": 0.5384615384615384,
+   "ci_hi": 1.0,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)"
+  },
+  {
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "k": 20,
+   "n": 26,
+   "rate": 0.7692307692307693,
+   "wilson_lo": 0.5794807424804321,
+   "wilson_hi": 0.8896630031632332,
+   "n_requests": 13,
+   "ci_lo": 0.5384615384615384,
+   "ci_hi": 1.0,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)"
+  },
+  {
+   "config": "mock/default/s4",
+   "condition": "full",
+   "k": 12,
+   "n": 26,
+   "rate": 0.46153846153846156,
+   "wilson_lo": 0.28755582695234905,
+   "wilson_hi": 0.6454236379556988,
+   "n_requests": 13,
+   "ci_lo": 0.23076923076923078,
+   "ci_hi": 0.6923076923076923,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)"
+  }
+ ],
+ "paired": [
+  {
+   "config": "mock/default/s4",
+   "from_condition": "alone",
+   "to_condition": "n6",
+   "diff": 0.0,
+   "n_pairs": 13,
+   "requests_worse": 0,
+   "requests_better": 0,
+   "requests_same": 13,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0,
+   "ci_method": "none: every request changed by the same amount"
+  },
+  {
+   "config": "mock/default/s4",
+   "from_condition": "alone",
+   "to_condition": "full",
+   "diff": -0.3076923076923077,
+   "n_pairs": 13,
+   "requests_worse": 4,
+   "requests_better": 0,
+   "requests_same": 9,
+   "ci_lo": -0.5384615384615384,
+   "ci_hi": -0.07692307692307693,
+   "ci_method": "paired request-cluster bootstrap (B=2000, seed=20261120)"
+  },
+  {
+   "config": "mock/default/s4",
+   "from_condition": "n6",
+   "to_condition": "full",
+   "diff": -0.3076923076923077,
+   "n_pairs": 13,
+   "requests_worse": 4,
+   "requests_better": 0,
+   "requests_same": 9,
+   "ci_lo": -0.5384615384615384,
+   "ci_hi": -0.07692307692307693,
+   "ci_method": "paired request-cluster bootstrap (B=2000, seed=20261120)"
+  }
+ ],
+ "misses": [
+  {
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "n": 26,
+   "selected": 20,
+   "other_skill": 0,
+   "other_tool": 0,
+   "turn_limit_no_component": 0,
+   "builtin_only": 6,
+   "no_tool_call": 0
+  },
+  {
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "n": 26,
+   "selected": 20,
+   "other_skill": 2,
+   "other_tool": 2,
+   "turn_limit_no_component": 0,
+   "builtin_only": 2,
+   "no_tool_call": 0
+  },
+  {
+   "config": "mock/default/s4",
+   "condition": "full",
+   "n": 26,
+   "selected": 12,
+   "other_skill": 2,
+   "other_tool": 4,
+   "turn_limit_no_component": 2,
+   "builtin_only": 6,
+   "no_tool_call": 0
+  }
+ ],
+ "termination": [
+  {
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "attempts": 28,
+   "retained": 28,
+   "infra_failed_attempts": 0,
+   "jobs_without_valid_attempt": 0,
+   "completed": 28,
+   "turn_limit": 0,
+   "by_termination": {
+    "completed": 28
+   }
+  },
+  {
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "attempts": 32,
+   "retained": 32,
+   "infra_failed_attempts": 0,
+   "jobs_without_valid_attempt": 0,
+   "completed": 32,
+   "turn_limit": 0,
+   "by_termination": {
+    "completed": 32
+   }
+  },
+  {
+   "config": "mock/default/s4",
+   "condition": "full",
+   "attempts": 32,
+   "retained": 32,
+   "infra_failed_attempts": 0,
+   "jobs_without_valid_attempt": 0,
+   "completed": 30,
+   "turn_limit": 2,
+   "by_termination": {
+    "completed": 30,
+    "turn_limit": 2
+   }
+  }
+ ],
+ "lexical_overlap": [
+  {
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_shares_name_word": true,
+   "k": 4,
+   "n": 4,
+   "rate": 1.0
+  },
+  {
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_shares_name_word": false,
+   "k": 16,
+   "n": 22,
+   "rate": 0.7272727272727273
+  },
+  {
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_shares_name_word": true,
+   "k": 4,
+   "n": 4,
+   "rate": 1.0
+  },
+  {
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_shares_name_word": false,
+   "k": 16,
+   "n": 22,
+   "rate": 0.7272727272727273
+  },
+  {
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_shares_name_word": true,
+   "k": 2,
+   "n": 4,
+   "rate": 0.5
+  },
+  {
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_shares_name_word": false,
+   "k": 10,
+   "n": 22,
+   "rate": 0.45454545454545453
+  }
+ ],
+ "per_target": [
+  {
+   "config": "mock/default/s4",
+   "target": "skill:commit-writer",
+   "alone": "2/2",
+   "n6": "2/2",
+   "full": "2/2"
+  },
+  {
+   "config": "mock/default/s4",
+   "target": "skill:pdf-tools",
+   "alone": "4/4",
+   "n6": "4/4",
+   "full": "4/4"
+  },
+  {
+   "config": "mock/default/s4",
+   "target": "skill:regex-helper",
+   "alone": "2/2",
+   "n6": "2/2",
+   "full": "2/2"
+  },
+  {
+   "config": "mock/default/s4",
+   "target": "skill:release-notes",
+   "alone": "2/2",
+   "n6": "2/2",
+   "full": "2/2"
+  },
+  {
+   "config": "mock/default/s4",
+   "target": "skill:seo-audit",
+   "alone": "2/2",
+   "n6": "2/2",
+   "full": "2/2"
+  },
+  {
+   "config": "mock/default/s4",
+   "target": "skill:spreadsheet-formulas",
+   "alone": "4/4",
+   "n6": "4/4",
+   "full": "0/4"
+  },
+  {
+   "config": "mock/default/s4",
+   "target": "skill:sql-optimizer",
+   "alone": "2/2",
+   "n6": "2/2",
+   "full": "0/2"
+  },
+  {
+   "config": "mock/default/s4",
+   "target": "tool:calendar.create_event",
+   "alone": "2/2",
+   "n6": "2/2",
+   "full": "0/2"
+  },
+  {
+   "config": "mock/default/s4",
+   "target": "tool:calendar.list_events",
+   "alone": "0/2",
+   "n6": "0/2",
+   "full": "0/2"
+  },
+  {
+   "config": "mock/default/s4",
+   "target": "tool:github.create_issue",
+   "alone": "0/2",
+   "n6": "0/2",
+   "full": "0/2"
+  },
+  {
+   "config": "mock/default/s4",
+   "target": "tool:weather.get_forecast",
+   "alone": "0/2",
+   "n6": "0/2",
+   "full": "0/2"
+  }
+ ],
+ "at_risk": [
+  {
+   "config": "mock/default/s4",
+   "target": "skill:spreadsheet-formulas",
+   "alone_rate": 1.0,
+   "largest_condition": "full",
+   "largest_rate": 0.0,
+   "drop": 1.0,
+   "picked_instead": [
+    [
+     "skill:regex-helper",
+     2
+    ]
+   ],
+   "miss_classes": {
+    "builtin_only": 2,
+    "other_skill": 2
+   },
+   "lookalikes": [],
+   "audit_issues": []
+  },
+  {
+   "config": "mock/default/s4",
+   "target": "skill:sql-optimizer",
+   "alone_rate": 1.0,
+   "largest_condition": "full",
+   "largest_rate": 0.0,
+   "drop": 1.0,
+   "picked_instead": [],
+   "miss_classes": {
+    "turn_limit_no_component": 2
+   },
+   "lookalikes": [],
+   "audit_issues": []
+  },
+  {
+   "config": "mock/default/s4",
+   "target": "tool:calendar.create_event",
+   "alone_rate": 1.0,
+   "largest_condition": "full",
+   "largest_rate": 0.0,
+   "drop": 1.0,
+   "picked_instead": [
+    [
+     "tool:calendar.list_events",
+     2
+    ]
+   ],
+   "miss_classes": {
+    "other_tool": 2
+   },
+   "lookalikes": [],
+   "audit_issues": []
+  },
+  {
+   "config": "mock/default/s4",
+   "target": "tool:calendar.list_events",
+   "alone_rate": 0.0,
+   "largest_condition": "full",
+   "largest_rate": 0.0,
+   "drop": 0.0,
+   "picked_instead": [
+    [
+     "tool:weather.get_forecast",
+     2
+    ]
+   ],
+   "miss_classes": {
+    "other_tool": 2
+   },
+   "lookalikes": [],
+   "audit_issues": []
+  },
+  {
+   "config": "mock/default/s4",
+   "target": "tool:github.create_issue",
+   "alone_rate": 0.0,
+   "largest_condition": "full",
+   "largest_rate": 0.0,
+   "drop": 0.0,
+   "picked_instead": [],
+   "miss_classes": {
+    "builtin_only": 2
+   },
+   "lookalikes": [],
+   "audit_issues": []
+  },
+  {
+   "config": "mock/default/s4",
+   "target": "tool:weather.get_forecast",
+   "alone_rate": 0.0,
+   "largest_condition": "full",
+   "largest_rate": 0.0,
+   "drop": 0.0,
+   "picked_instead": [],
+   "miss_classes": {
+    "builtin_only": 2
+   },
+   "lookalikes": [],
+   "audit_issues": []
+  }
+ ],
+ "controls": [
+  {
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "control": "explicit",
+   "n": 2,
+   "correct": 2,
+   "rate": 1.0,
+   "wilson_lo": 0.3423719528896193,
+   "wilson_hi": 1.0,
+   "selected_anyway": []
+  },
+  {
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "control": "negative",
+   "n": 4,
+   "correct": 2,
+   "rate": 0.5,
+   "wilson_lo": 0.15003570882017145,
+   "wilson_hi": 0.8499642911798285,
+   "selected_anyway": [
+    [
+     "skill:commit-writer",
+     2
+    ]
+   ]
+  },
+  {
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "control": "explicit",
+   "n": 2,
+   "correct": 2,
+   "rate": 1.0,
+   "wilson_lo": 0.3423719528896193,
+   "wilson_hi": 1.0,
+   "selected_anyway": []
+  },
+  {
+   "config": "mock/default/s4",
+   "condition": "full",
+   "control": "negative",
+   "n": 4,
+   "correct": 2,
+   "rate": 0.5,
+   "wilson_lo": 0.15003570882017145,
+   "wilson_hi": 0.8499642911798285,
+   "selected_anyway": [
+    [
+     "tool:calendar.create_event",
+     2
+    ]
+   ]
+  },
+  {
+   "config": "mock/default/s4",
+   "condition": "full",
+   "control": "explicit",
+   "n": 2,
+   "correct": 2,
+   "rate": 1.0,
+   "wilson_lo": 0.3423719528896193,
+   "wilson_hi": 1.0,
+   "selected_anyway": []
+  }
+ ],
+ "cost": {
+  "rows": [
+   {
+    "config": "mock/default/s4",
+    "condition": "alone",
+    "attempts": 28,
+    "with_cost": 28,
+    "total_usd": 0.0,
+    "mean_usd": 0.0,
+    "bases": [
+     "mock agent: no model calls"
+    ]
+   },
+   {
+    "config": "mock/default/s4",
+    "condition": "n6",
+    "attempts": 32,
+    "with_cost": 32,
+    "total_usd": 0.0,
+    "mean_usd": 0.0,
+    "bases": [
+     "mock agent: no model calls"
+    ]
+   },
+   {
+    "config": "mock/default/s4",
+    "condition": "full",
+    "attempts": 32,
+    "with_cost": 32,
+    "total_usd": 0.0,
+    "mean_usd": 0.0,
+    "bases": [
+     "mock agent: no model calls"
+    ]
+   }
+  ],
+  "total_usd": 0.0,
+  "ledger_total_usd": 0.0,
+  "attempts_without_cost": 0
+ },
+ "runs": [
+  {
+   "attempt_id": "mock_default_s4__n6__skill_pdf-tools_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:pdf-tools#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:pdf-tools",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:pdf-tools"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_pdf-tools_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_release-notes_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:release-notes#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:release-notes",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:release-notes"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_release-notes_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_spreadsheet-formulas_1__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:spreadsheet-formulas#1",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:spreadsheet-formulas",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:spreadsheet-formulas"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_spreadsheet-formulas_1__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_pdf-tools_1__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:pdf-tools#1",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:pdf-tools",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:pdf-tools"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__full__skill_pdf-tools_1__r1__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_regex-helper_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:regex-helper#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:regex-helper",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:regex-helper"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_regex-helper_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_sql-optimizer_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:sql-optimizer#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:sql-optimizer",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:sql-optimizer"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_sql-optimizer_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_commit-writer_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:commit-writer#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:commit-writer",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:commit-writer"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_commit-writer_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_regex-helper_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:regex-helper#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:regex-helper",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:regex-helper"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__full__skill_regex-helper_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_seo-audit_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:seo-audit#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:seo-audit",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:seo-audit"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__full__skill_seo-audit_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__negative_1__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "negative#1",
+   "rep": 1,
+   "kind": "negative",
+   "target": null,
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "no_tool_call",
+   "correct_negative": true,
+   "termination": "completed",
+   "components": [],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__negative_1__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__tool_weather.get_forecast_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "tool:weather.get_forecast#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:weather.get_forecast",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Read"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__tool_weather.get_forecast_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_commit-writer_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:commit-writer#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:commit-writer",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:commit-writer"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_commit-writer_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__tool_calendar.list_events_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "tool:calendar.list_events#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:calendar.list_events",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "other_tool",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:weather.get_forecast"
+   ],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__tool_calendar.list_events_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__tool_calendar.list_events_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "tool:calendar.list_events#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:calendar.list_events",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "other_tool",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:weather.get_forecast"
+   ],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__n6__tool_calendar.list_events_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__negative_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "negative#0",
+   "rep": 1,
+   "kind": "negative",
+   "target": null,
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "other_skill",
+   "correct_negative": false,
+   "termination": "completed",
+   "components": [
+    "skill:commit-writer"
+   ],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__n6__negative_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_regex-helper_1__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:regex-helper#1",
+   "rep": 1,
+   "kind": "explicit",
+   "target": "skill:regex-helper",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:regex-helper"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__full__skill_regex-helper_1__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_pdf-tools_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:pdf-tools#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:pdf-tools",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:pdf-tools"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_pdf-tools_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__tool_calendar.create_event_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "tool:calendar.create_event#0",
+   "rep": 1,
+   "kind": "tool",
+   "target": "tool:calendar.create_event",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "other_tool",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:calendar.list_events"
+   ],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__tool_calendar.create_event_0__r1__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__negative_1__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "negative#1",
+   "rep": 1,
+   "kind": "negative",
+   "target": null,
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "no_tool_call",
+   "correct_negative": true,
+   "termination": "completed",
+   "components": [],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__n6__negative_1__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_spreadsheet-formulas_1__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:spreadsheet-formulas#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:spreadsheet-formulas",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:spreadsheet-formulas"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_spreadsheet-formulas_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__tool_calendar.create_event_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "tool:calendar.create_event#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:calendar.create_event",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "other_tool",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:calendar.list_events"
+   ],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__tool_calendar.create_event_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_spreadsheet-formulas_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:spreadsheet-formulas#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:spreadsheet-formulas",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:spreadsheet-formulas"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_spreadsheet-formulas_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_seo-audit_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:seo-audit#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:seo-audit",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:seo-audit"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_seo-audit_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_commit-writer_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:commit-writer#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:commit-writer",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:commit-writer"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_commit-writer_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_spreadsheet-formulas_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:spreadsheet-formulas#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:spreadsheet-formulas",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:spreadsheet-formulas"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_spreadsheet-formulas_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__tool_github.create_issue_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "tool:github.create_issue#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.create_issue",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Read"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__alone__tool_github.create_issue_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_release-notes_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:release-notes#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:release-notes",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:release-notes"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__full__skill_release-notes_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_spreadsheet-formulas_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:spreadsheet-formulas#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:spreadsheet-formulas",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:spreadsheet-formulas"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_spreadsheet-formulas_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__tool_calendar.create_event_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "tool:calendar.create_event#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:calendar.create_event",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:calendar.create_event"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__tool_calendar.create_event_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_commit-writer_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:commit-writer#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:commit-writer",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:commit-writer"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__full__skill_commit-writer_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__tool_weather.get_forecast_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "tool:weather.get_forecast#0",
+   "rep": 1,
+   "kind": "tool",
+   "target": "tool:weather.get_forecast",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Read"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__alone__tool_weather.get_forecast_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__tool_github.create_issue_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "tool:github.create_issue#0",
+   "rep": 1,
+   "kind": "tool",
+   "target": "tool:github.create_issue",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Read"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__alone__tool_github.create_issue_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_regex-helper_1__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:regex-helper#1",
+   "rep": 0,
+   "kind": "explicit",
+   "target": "skill:regex-helper",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:regex-helper"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_regex-helper_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_spreadsheet-formulas_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:spreadsheet-formulas#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:spreadsheet-formulas",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Read"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__skill_spreadsheet-formulas_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_sql-optimizer_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:sql-optimizer#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:sql-optimizer",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "turn_limit_no_component",
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [],
+   "builtins": [
+    "Read"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__skill_sql-optimizer_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_spreadsheet-formulas_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:spreadsheet-formulas#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:spreadsheet-formulas",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Read"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__skill_spreadsheet-formulas_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__tool_calendar.list_events_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "tool:calendar.list_events#0",
+   "rep": 1,
+   "kind": "tool",
+   "target": "tool:calendar.list_events",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Read"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__alone__tool_calendar.list_events_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__tool_weather.get_forecast_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "tool:weather.get_forecast#0",
+   "rep": 1,
+   "kind": "tool",
+   "target": "tool:weather.get_forecast",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Read"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__tool_weather.get_forecast_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_release-notes_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:release-notes#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:release-notes",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:release-notes"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_release-notes_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__tool_calendar.list_events_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "tool:calendar.list_events#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:calendar.list_events",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Read"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__alone__tool_calendar.list_events_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_pdf-tools_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:pdf-tools#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:pdf-tools",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:pdf-tools"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_pdf-tools_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_pdf-tools_1__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:pdf-tools#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:pdf-tools",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:pdf-tools"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_pdf-tools_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_regex-helper_1__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:regex-helper#1",
+   "rep": 0,
+   "kind": "explicit",
+   "target": "skill:regex-helper",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:regex-helper"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__full__skill_regex-helper_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_pdf-tools_1__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:pdf-tools#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:pdf-tools",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:pdf-tools"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__full__skill_pdf-tools_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_spreadsheet-formulas_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:spreadsheet-formulas#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:spreadsheet-formulas",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:spreadsheet-formulas"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_spreadsheet-formulas_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_pdf-tools_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:pdf-tools#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:pdf-tools",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:pdf-tools"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__full__skill_pdf-tools_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__tool_github.create_issue_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "tool:github.create_issue#0",
+   "rep": 1,
+   "kind": "tool",
+   "target": "tool:github.create_issue",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Read"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__tool_github.create_issue_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_pdf-tools_1__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:pdf-tools#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:pdf-tools",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:pdf-tools"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_pdf-tools_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_regex-helper_1__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:regex-helper#1",
+   "rep": 0,
+   "kind": "explicit",
+   "target": "skill:regex-helper",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:regex-helper"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_regex-helper_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_pdf-tools_1__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:pdf-tools#1",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:pdf-tools",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:pdf-tools"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_pdf-tools_1__r1__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__tool_github.create_issue_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "tool:github.create_issue#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.create_issue",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "other_skill",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:pdf-tools"
+   ],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__n6__tool_github.create_issue_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_pdf-tools_1__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:pdf-tools#1",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:pdf-tools",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:pdf-tools"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_pdf-tools_1__r1__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__tool_github.create_issue_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "tool:github.create_issue#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.create_issue",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Read"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__tool_github.create_issue_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_commit-writer_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:commit-writer#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:commit-writer",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:commit-writer"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__full__skill_commit-writer_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_regex-helper_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:regex-helper#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:regex-helper",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:regex-helper"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_regex-helper_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__tool_calendar.create_event_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "tool:calendar.create_event#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:calendar.create_event",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:calendar.create_event"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__tool_calendar.create_event_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__negative_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "negative#0",
+   "rep": 1,
+   "kind": "negative",
+   "target": null,
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "other_tool",
+   "correct_negative": false,
+   "termination": "completed",
+   "components": [
+    "tool:calendar.create_event"
+   ],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__negative_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_spreadsheet-formulas_1__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:spreadsheet-formulas#1",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:spreadsheet-formulas",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:spreadsheet-formulas"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_spreadsheet-formulas_1__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_pdf-tools_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:pdf-tools#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:pdf-tools",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:pdf-tools"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_pdf-tools_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__negative_1__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "negative#1",
+   "rep": 0,
+   "kind": "negative",
+   "target": null,
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "no_tool_call",
+   "correct_negative": true,
+   "termination": "completed",
+   "components": [],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__negative_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_pdf-tools_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:pdf-tools#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:pdf-tools",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:pdf-tools"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__full__skill_pdf-tools_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__tool_calendar.create_event_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "tool:calendar.create_event#0",
+   "rep": 1,
+   "kind": "tool",
+   "target": "tool:calendar.create_event",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:calendar.create_event"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__tool_calendar.create_event_0__r1__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__tool_weather.get_forecast_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "tool:weather.get_forecast#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:weather.get_forecast",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Read"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__n6__tool_weather.get_forecast_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_spreadsheet-formulas_1__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:spreadsheet-formulas#1",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:spreadsheet-formulas",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "other_skill",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:regex-helper"
+   ],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__skill_spreadsheet-formulas_1__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_release-notes_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:release-notes#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:release-notes",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:release-notes"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_release-notes_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_sql-optimizer_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:sql-optimizer#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:sql-optimizer",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "turn_limit_no_component",
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [],
+   "builtins": [
+    "Read"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__skill_sql-optimizer_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_sql-optimizer_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:sql-optimizer#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:sql-optimizer",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:sql-optimizer"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_sql-optimizer_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__tool_calendar.create_event_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "tool:calendar.create_event#0",
+   "rep": 1,
+   "kind": "tool",
+   "target": "tool:calendar.create_event",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:calendar.create_event"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__tool_calendar.create_event_0__r1__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_regex-helper_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:regex-helper#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:regex-helper",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:regex-helper"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_regex-helper_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_spreadsheet-formulas_1__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:spreadsheet-formulas#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:spreadsheet-formulas",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:spreadsheet-formulas"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_spreadsheet-formulas_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_seo-audit_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:seo-audit#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:seo-audit",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:seo-audit"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_seo-audit_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_release-notes_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:release-notes#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:release-notes",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:release-notes"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__full__skill_release-notes_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_seo-audit_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:seo-audit#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:seo-audit",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:seo-audit"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_seo-audit_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_seo-audit_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:seo-audit#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:seo-audit",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:seo-audit"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__full__skill_seo-audit_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__tool_weather.get_forecast_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "tool:weather.get_forecast#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:weather.get_forecast",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Read"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__alone__tool_weather.get_forecast_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_regex-helper_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:regex-helper#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:regex-helper",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:regex-helper"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_regex-helper_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__tool_github.create_issue_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "tool:github.create_issue#0",
+   "rep": 1,
+   "kind": "tool",
+   "target": "tool:github.create_issue",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "other_skill",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:pdf-tools"
+   ],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__n6__tool_github.create_issue_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_regex-helper_1__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:regex-helper#1",
+   "rep": 1,
+   "kind": "explicit",
+   "target": "skill:regex-helper",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:regex-helper"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_regex-helper_1__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__negative_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "negative#0",
+   "rep": 0,
+   "kind": "negative",
+   "target": null,
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "other_tool",
+   "correct_negative": false,
+   "termination": "completed",
+   "components": [
+    "tool:calendar.create_event"
+   ],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__negative_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_seo-audit_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:seo-audit#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:seo-audit",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:seo-audit"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_seo-audit_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_sql-optimizer_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:sql-optimizer#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:sql-optimizer",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:sql-optimizer"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_sql-optimizer_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__tool_calendar.list_events_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "tool:calendar.list_events#0",
+   "rep": 1,
+   "kind": "tool",
+   "target": "tool:calendar.list_events",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "other_tool",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:weather.get_forecast"
+   ],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__tool_calendar.list_events_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_release-notes_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:release-notes#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:release-notes",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:release-notes"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_release-notes_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__negative_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "negative#0",
+   "rep": 0,
+   "kind": "negative",
+   "target": null,
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "other_skill",
+   "correct_negative": false,
+   "termination": "completed",
+   "components": [
+    "skill:commit-writer"
+   ],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__n6__negative_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__tool_calendar.list_events_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "tool:calendar.list_events#0",
+   "rep": 1,
+   "kind": "tool",
+   "target": "tool:calendar.list_events",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "other_tool",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:weather.get_forecast"
+   ],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__n6__tool_calendar.list_events_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_sql-optimizer_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:sql-optimizer#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:sql-optimizer",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:sql-optimizer"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_sql-optimizer_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__skill_commit-writer_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "skill:commit-writer#0",
+   "rep": 1,
+   "kind": "skill",
+   "target": "skill:commit-writer",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:commit-writer"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__n6__skill_commit-writer_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__alone__skill_regex-helper_1__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "alone",
+   "request_id": "skill:regex-helper#1",
+   "rep": 1,
+   "kind": "explicit",
+   "target": "skill:regex-helper",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:regex-helper"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__alone__skill_regex-helper_1__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__tool_weather.get_forecast_0__r1__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "tool:weather.get_forecast#0",
+   "rep": 1,
+   "kind": "tool",
+   "target": "tool:weather.get_forecast",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Read"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__n6__tool_weather.get_forecast_0__r1__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_spreadsheet-formulas_1__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:spreadsheet-formulas#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:spreadsheet-formulas",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "other_skill",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:regex-helper"
+   ],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__full__skill_spreadsheet-formulas_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__full__skill_regex-helper_0__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "full",
+   "request_id": "skill:regex-helper#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:regex-helper",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:regex-helper"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    2
+   ],
+   "raw_log": "raw/mock_default_s4__full__skill_regex-helper_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 13,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "mock_default_s4__n6__negative_1__r0__a1",
+   "config": "mock/default/s4",
+   "condition": "n6",
+   "request_id": "negative#1",
+   "rep": 0,
+   "kind": "negative",
+   "target": null,
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "no_tool_call",
+   "correct_negative": true,
+   "termination": "completed",
+   "components": [],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/mock_default_s4__n6__negative_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0,
+   "n_installed": 6,
+   "target_not_exposed": false
+  }
+ ],
+ "audit": {
+  "schema": "skillcheck.audit/1",
+  "inputs": {
+   "skill_roots": [
+    "examples/demo/skills"
+   ],
+   "tool_files": [
+    "examples/demo/mcp_tools.json"
+   ],
+   "mcp_config_servers": [],
+   "catalog_sha256": "f8b23633f8225d062a4b4a98585a56cf7fe98bf736d0914197418ed984c34dae"
+  },
+  "method": {
+   "token_estimate": "characters / 4",
+   "lookalike": "Jaccard overlap of description words (>2 chars, stopwords removed) >= 0.50, union >= 6 words",
+   "trigger_wording_regex": "\\b(when|whenever|use (?:this|it|for|to|if|on|with)|trigger(?:s|ed)?|if the user|for requests?|invoke|asks? (?:to|for|about)|wants? to)\\b"
+  },
+  "skills": {
+   "skill_files": 8,
+   "unique_skills": 8,
+   "per_skill": [
+    {
+     "id": "skill:changelog-writer",
+     "name": "changelog-writer",
+     "path": "examples/demo/skills/changelog-writer/SKILL.md",
+     "listing_chars": 147,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:commit-writer",
+     "name": "commit-writer",
+     "path": "examples/demo/skills/commit-writer/SKILL.md",
+     "listing_chars": 151,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:pdf-tools",
+     "name": "pdf-tools",
+     "path": "examples/demo/skills/pdf-tools/SKILL.md",
+     "listing_chars": 145,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:regex-helper",
+     "name": "regex-helper",
+     "path": "examples/demo/skills/regex-helper/SKILL.md",
+     "listing_chars": 76,
+     "has_when_to_use_field": false,
+     "issues": [
+      "no-when-to-use-wording"
+     ]
+    },
+    {
+     "id": "skill:release-notes",
+     "name": "release-notes",
+     "path": "examples/demo/skills/release-notes/SKILL.md",
+     "listing_chars": 116,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:seo-audit",
+     "name": "seo-audit",
+     "path": "examples/demo/skills/seo-audit/SKILL.md",
+     "listing_chars": 192,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:spreadsheet-formulas",
+     "name": "spreadsheet-formulas",
+     "path": "examples/demo/skills/spreadsheet-formulas/SKILL.md",
+     "listing_chars": 169,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:sql-optimizer",
+     "name": "sql-optimizer",
+     "path": "examples/demo/skills/sql-optimizer/SKILL.md",
+     "listing_chars": 127,
+     "has_when_to_use_field": true,
+     "issues": []
+    }
+   ],
+   "issue_counts": {
+    "no-when-to-use-wording": 1
+   }
+  },
+  "harness_budgets": {
+   "claude-code": {
+    "listing_chars": 1260,
+    "listing_tokens_est": 315,
+    "budget_chars": 8000,
+    "budget_tokens_est": 2000,
+    "fits": true,
+    "descriptions_truncated_by_cap": 0,
+    "overflow_rule": "descriptions of the least-used skills are dropped; names stay listed",
+    "source": "https://code.claude.com/docs/en/skills.md (checked 2026-11-20)",
+    "context_window_tokens": 200000
+   },
+   "codex": {
+    "listing_chars": 1260,
+    "listing_tokens_est": 315,
+    "budget_tokens": 5440,
+    "budget_chars_est": 21760,
+    "fits": true,
+    "overflow_rule": "descriptions are shortened first, then omitted",
+    "source": "https://learn.chatgpt.com/docs/build-skills (checked 2026-11-20)",
+    "context_window_tokens": 272000
+   }
+  },
+  "mcp": {
+   "servers": 3,
+   "tools": 5,
+   "definition_tokens_est": 380,
+   "share_of_claude_window_pct": 0.19,
+   "share_of_codex_window_pct": 0.14,
+   "per_server": [
+    {
+     "server": "calendar",
+     "tools": 2,
+     "definition_chars": 626,
+     "definition_tokens_est": 157,
+     "largest": [
+      [
+       "create_event",
+       378
+      ],
+      [
+       "list_events",
+       248
+      ]
+     ]
+    },
+    {
+     "server": "github",
+     "tools": 2,
+     "definition_chars": 619,
+     "definition_tokens_est": 155,
+     "largest": [
+      [
+       "create_issue",
+       387
+      ],
+      [
+       "search_code",
+       232
+      ]
+     ]
+    },
+    {
+     "server": "weather",
+     "tools": 1,
+     "definition_chars": 269,
+     "definition_tokens_est": 68,
+     "largest": [
+      [
+       "get_forecast",
+       269
+      ]
+     ]
+    }
+   ],
+   "config_servers_without_definitions": [],
+   "note": "Claude Code 2.1.328 deferred MCP definitions behind ToolSearch in the study; Codex appeared to load them in full (unverified). The estimate is the size of the full definitions."
+  },
+  "duplicates": {
+   "skill_names": {},
+   "builtin_name_clashes": [],
+   "tool_ids": [],
+   "claude_tool_name_collisions": []
+  },
+  "lookalikes": [
+   {
+    "a": "skill:changelog-writer",
+    "b": "skill:release-notes",
+    "jaccard": 0.533,
+    "shared_words": [
+     "commits",
+     "draft",
+     "merged",
+     "notes",
+     "pull",
+     "release",
+     "requests",
+     "version"
+    ]
+   }
+  ]
+ },
+ "verification": {
+  "checked": 92,
+  "matching": 92,
+  "mismatches": [],
+  "without_raw_log": 0,
+  "raw_hash_mismatch": []
+ }
+}

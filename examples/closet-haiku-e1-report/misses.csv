@@ -1,0 +1,5 @@
+config,condition,n,selected,other_skill,other_tool,turn_limit_no_component,builtin_only,no_tool_call
+claude-code/haiku/t3,alone,120,94,2,0,3,17,4
+claude-code/haiku/t3,n20,120,57,5,0,22,25,11
+claude-code/haiku/t3,n220,120,30,2,0,46,30,12
+claude-code/haiku/t3,n1020,120,19,4,0,53,31,13

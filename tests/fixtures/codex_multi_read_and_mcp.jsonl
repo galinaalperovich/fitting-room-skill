@@ -1,0 +1,15 @@
+{"skillcheck_raw": 1, "cmd": ["codex", "exec", "--json", "..."], "cwd": "<tmp>/ws", "env_overrides": {"CODEX_HOME": "<scratch>"}, "note": "SYNTHETIC: constructed from the Codex exec --json event shapes the closet-full-of-skills parsers relied on; not a recording"}
+{"type": "thread.started", "thread_id": "th_synthetic_2"}
+{"type": "turn.started"}
+{"type": "item.started", "item": {"id": "item_1", "type": "command_execution", "command": "/bin/zsh -lc \"sed -n '1,40p' .agents/skills/release-notes/SKILL.md .agents/skills/changelog-writer/SKILL.md\"", "status": "in_progress"}}
+{"type": "item.started", "item": {"id": "item_2", "type": "command_execution", "command": "cat skills/ghost-skill/SKILL.md", "status": "in_progress"}}
+{"type": "item.completed", "item": {"id": "item_1", "type": "command_execution", "command": "/bin/zsh -lc \"sed -n '1,40p' .agents/skills/release-notes/SKILL.md .agents/skills/changelog-writer/SKILL.md\"", "aggregated_output": "...", "exit_code": 0, "status": "completed"}}
+{"type": "item.completed", "item": {"id": "item_2", "type": "command_execution", "command": "cat skills/ghost-skill/SKILL.md", "aggregated_output": "cat: No such file or directory", "exit_code": 1, "status": "failed"}}
+{"type": "item.started", "item": {"id": "item_3", "type": "mcp_tool_call", "server": "codex", "tool": "list_mcp_resources", "arguments": {}, "status": "in_progress"}}
+{"type": "item.completed", "item": {"id": "item_3", "type": "mcp_tool_call", "server": "codex", "tool": "list_mcp_resources", "arguments": {}, "status": "completed"}}
+{"type": "item.started", "item": {"id": "item_4", "type": "mcp_tool_call", "server": "github", "tool": "create_issue", "arguments": {"owner": "acme", "repo": "webapp", "title": "Login broken on Safari"}, "status": "in_progress"}}
+{"type": "item.completed", "item": {"id": "item_4", "type": "mcp_tool_call", "server": "github", "tool": "create_issue", "arguments": {"owner": "acme", "repo": "webapp", "title": "Login broken on Safari"}, "status": "failed", "error": {"message": "user cancelled MCP tool call"}}}
+{"type": "item.completed", "item": {"id": "item_5", "type": "web_search", "query": "safari login button bug"}}
+{"type": "item.completed", "item": {"id": "item_6", "type": "agent_message", "text": "Done."}}
+{"type": "turn.completed", "usage": {"input_tokens": 66206, "cached_input_tokens": 48079, "cache_write_input_tokens": 18114, "output_tokens": 347}}
+{"skillcheck_raw_footer": 1, "timed_out": false, "duration_s": 12.3, "stderr_tail": "", "returncode": 0}

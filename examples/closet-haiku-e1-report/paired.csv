@@ -1,0 +1,6 @@
+config,from_condition,to_condition,diff,n_pairs,requests_worse,requests_better,requests_same,ci_lo,ci_hi,ci_method
+claude-code/haiku/t3,alone,n20,-0.308333,120,41,4,75,-0.4,-0.216667,"paired request-cluster bootstrap (B=2000, seed=20261120)"
+claude-code/haiku/t3,alone,n220,-0.533333,120,64,0,56,-0.625,-0.441667,"paired request-cluster bootstrap (B=2000, seed=20261120)"
+claude-code/haiku/t3,alone,n1020,-0.625,120,76,1,43,-0.716667,-0.533333,"paired request-cluster bootstrap (B=2000, seed=20261120)"
+claude-code/haiku/t3,n20,n220,-0.225,120,28,1,91,-0.3,-0.15,"paired request-cluster bootstrap (B=2000, seed=20261120)"
+claude-code/haiku/t3,n220,n1020,-0.091667,120,19,8,93,-0.175,-0.008333,"paired request-cluster bootstrap (B=2000, seed=20261120)"

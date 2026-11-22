@@ -1,0 +1,194 @@
+{
+ "schema": "skillcheck.audit/1",
+ "inputs": {
+  "skill_roots": [
+   "examples/demo/skills"
+  ],
+  "tool_files": [
+   "examples/demo/mcp_tools.json"
+  ],
+  "mcp_config_servers": [],
+  "catalog_sha256": "f8b23633f8225d062a4b4a98585a56cf7fe98bf736d0914197418ed984c34dae"
+ },
+ "method": {
+  "token_estimate": "characters / 4",
+  "lookalike": "Jaccard overlap of description words (>2 chars, stopwords removed) >= 0.50, union >= 6 words",
+  "trigger_wording_regex": "\\b(when|whenever|use (?:this|it|for|to|if|on|with)|trigger(?:s|ed)?|if the user|for requests?|invoke|asks? (?:to|for|about)|wants? to)\\b"
+ },
+ "skills": {
+  "skill_files": 8,
+  "unique_skills": 8,
+  "per_skill": [
+   {
+    "id": "skill:changelog-writer",
+    "name": "changelog-writer",
+    "path": "examples/demo/skills/changelog-writer/SKILL.md",
+    "listing_chars": 147,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:commit-writer",
+    "name": "commit-writer",
+    "path": "examples/demo/skills/commit-writer/SKILL.md",
+    "listing_chars": 151,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:pdf-tools",
+    "name": "pdf-tools",
+    "path": "examples/demo/skills/pdf-tools/SKILL.md",
+    "listing_chars": 145,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:regex-helper",
+    "name": "regex-helper",
+    "path": "examples/demo/skills/regex-helper/SKILL.md",
+    "listing_chars": 76,
+    "has_when_to_use_field": false,
+    "issues": [
+     "no-when-to-use-wording"
+    ]
+   },
+   {
+    "id": "skill:release-notes",
+    "name": "release-notes",
+    "path": "examples/demo/skills/release-notes/SKILL.md",
+    "listing_chars": 116,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:seo-audit",
+    "name": "seo-audit",
+    "path": "examples/demo/skills/seo-audit/SKILL.md",
+    "listing_chars": 192,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:spreadsheet-formulas",
+    "name": "spreadsheet-formulas",
+    "path": "examples/demo/skills/spreadsheet-formulas/SKILL.md",
+    "listing_chars": 169,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:sql-optimizer",
+    "name": "sql-optimizer",
+    "path": "examples/demo/skills/sql-optimizer/SKILL.md",
+    "listing_chars": 127,
+    "has_when_to_use_field": true,
+    "issues": []
+   }
+  ],
+  "issue_counts": {
+   "no-when-to-use-wording": 1
+  }
+ },
+ "harness_budgets": {
+  "claude-code": {
+   "listing_chars": 1260,
+   "listing_tokens_est": 315,
+   "budget_chars": 8000,
+   "budget_tokens_est": 2000,
+   "fits": true,
+   "descriptions_truncated_by_cap": 0,
+   "overflow_rule": "descriptions of the least-used skills are dropped; names stay listed",
+   "source": "https://code.claude.com/docs/en/skills.md (checked 2026-11-20)",
+   "context_window_tokens": 200000
+  },
+  "codex": {
+   "listing_chars": 1260,
+   "listing_tokens_est": 315,
+   "budget_tokens": 5440,
+   "budget_chars_est": 21760,
+   "fits": true,
+   "overflow_rule": "descriptions are shortened first, then omitted",
+   "source": "https://learn.chatgpt.com/docs/build-skills (checked 2026-11-20)",
+   "context_window_tokens": 272000
+  }
+ },
+ "mcp": {
+  "servers": 3,
+  "tools": 5,
+  "definition_tokens_est": 380,
+  "share_of_claude_window_pct": 0.19,
+  "share_of_codex_window_pct": 0.14,
+  "per_server": [
+   {
+    "server": "calendar",
+    "tools": 2,
+    "definition_chars": 626,
+    "definition_tokens_est": 157,
+    "largest": [
+     [
+      "create_event",
+      378
+     ],
+     [
+      "list_events",
+      248
+     ]
+    ]
+   },
+   {
+    "server": "github",
+    "tools": 2,
+    "definition_chars": 619,
+    "definition_tokens_est": 155,
+    "largest": [
+     [
+      "create_issue",
+      387
+     ],
+     [
+      "search_code",
+      232
+     ]
+    ]
+   },
+   {
+    "server": "weather",
+    "tools": 1,
+    "definition_chars": 269,
+    "definition_tokens_est": 68,
+    "largest": [
+     [
+      "get_forecast",
+      269
+     ]
+    ]
+   }
+  ],
+  "config_servers_without_definitions": [],
+  "note": "Claude Code 2.1.328 deferred MCP definitions behind ToolSearch in the study; Codex appeared to load them in full (unverified). The estimate is the size of the full definitions."
+ },
+ "duplicates": {
+  "skill_names": {},
+  "builtin_name_clashes": [],
+  "tool_ids": [],
+  "claude_tool_name_collisions": []
+ },
+ "lookalikes": [
+  {
+   "a": "skill:changelog-writer",
+   "b": "skill:release-notes",
+   "jaccard": 0.533,
+   "shared_words": [
+    "commits",
+    "draft",
+    "merged",
+    "notes",
+    "pull",
+    "release",
+    "requests",
+    "version"
+   ]
+  }
+ ]
+}

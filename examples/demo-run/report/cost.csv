@@ -1,0 +1,4 @@
+config,condition,attempts,with_cost,total_usd,mean_usd,bases
+mock/default/s4,alone,28,28,0.0,0.0,"[""mock agent: no model calls""]"
+mock/default/s4,n6,32,32,0.0,0.0,"[""mock agent: no model calls""]"
+mock/default/s4,full,32,32,0.0,0.0,"[""mock agent: no model calls""]"

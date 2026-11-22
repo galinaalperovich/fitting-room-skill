@@ -1,0 +1,5 @@
+config,condition,attempts,with_cost,total_usd,mean_usd,bases
+claude-code/haiku/t3,alone,120,120,0.273524,0.002279,"[""claude-code total_cost_usd (as recorded by the study)""]"
+claude-code/haiku/t3,n20,120,120,0.380027,0.003167,"[""claude-code total_cost_usd (as recorded by the study)""]"
+claude-code/haiku/t3,n220,120,120,0.588228,0.004902,"[""claude-code total_cost_usd (as recorded by the study)""]"
+claude-code/haiku/t3,n1020,120,120,0.646503,0.005388,"[""claude-code total_cost_usd (as recorded by the study)""]"

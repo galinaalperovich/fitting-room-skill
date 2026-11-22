@@ -1,0 +1,4 @@
+config,condition,attempts,retained,infra_failed_attempts,jobs_without_valid_attempt,completed,turn_limit,by_termination
+mock/default/s4,alone,28,28,0,0,28,0,"{""completed"": 28}"
+mock/default/s4,n6,32,32,0,0,32,0,"{""completed"": 32}"
+mock/default/s4,full,32,32,0,0,30,2,"{""completed"": 30, ""turn_limit"": 2}"

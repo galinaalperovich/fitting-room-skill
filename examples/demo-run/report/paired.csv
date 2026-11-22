@@ -1,0 +1,4 @@
+config,from_condition,to_condition,diff,n_pairs,requests_worse,requests_better,requests_same,ci_lo,ci_hi,ci_method
+mock/default/s4,alone,n6,0.0,13,0,0,13,0.0,0.0,none: every request changed by the same amount
+mock/default/s4,alone,full,-0.307692,13,4,0,9,-0.538462,-0.076923,"paired request-cluster bootstrap (B=2000, seed=20261120)"
+mock/default/s4,n6,full,-0.307692,13,4,0,9,-0.538462,-0.076923,"paired request-cluster bootstrap (B=2000, seed=20261120)"

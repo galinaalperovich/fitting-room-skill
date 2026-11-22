@@ -1,0 +1,67 @@
+{
+ "n_skills": 8,
+ "n_tools": 5,
+ "items": [
+  {
+   "id": "skill:changelog-writer",
+   "description_sha256": "f13a5ff0a1d3514e9ae655959c6b739a8377afb03d5a2637027021516ea7496d",
+   "listing_chars": 147
+  },
+  {
+   "id": "skill:commit-writer",
+   "description_sha256": "96b1b2ec64ab5a64d3582be6379adb1cf372dbb3cadebceb6d05ed7f59f21b0a",
+   "listing_chars": 151
+  },
+  {
+   "id": "skill:pdf-tools",
+   "description_sha256": "89cfbab514f39ca3af0dd90c1bec955f0bf064b471c861adb19c299cd5d392c5",
+   "listing_chars": 145
+  },
+  {
+   "id": "skill:regex-helper",
+   "description_sha256": "a71074b904c6b397abb8c5dc4279139d74564376c091cb43b83a174deedc7d95",
+   "listing_chars": 76
+  },
+  {
+   "id": "skill:release-notes",
+   "description_sha256": "321c390fd1c0c65e85e5bd197bfecd7eea3715bba3ecd1e6298b438665cbe768",
+   "listing_chars": 116
+  },
+  {
+   "id": "skill:seo-audit",
+   "description_sha256": "39918f5939a97dd26ad5cbbdc03ce83ddadc5b2e2f573fba51b4c45f5902cd4a",
+   "listing_chars": 192
+  },
+  {
+   "id": "skill:spreadsheet-formulas",
+   "description_sha256": "6f734ed014622f88420db9dc1d36e317360179caf6ae1d11ec9d161d008d880b",
+   "listing_chars": 169
+  },
+  {
+   "id": "skill:sql-optimizer",
+   "description_sha256": "59649d0cd50a721e75ae4d34656b8f80d3362971a5ea0cc0bef0e7387fd1d1e7",
+   "listing_chars": 127
+  },
+  {
+   "id": "tool:calendar.create_event",
+   "definition_sha256": "a4649971632767b2a226b203196f88ef472563dc225741284dfe3604cc912ba3"
+  },
+  {
+   "id": "tool:calendar.list_events",
+   "definition_sha256": "dc81fc894aef47ad72484905705b527e1e109038dea0b5d857577cb3fc7e7748"
+  },
+  {
+   "id": "tool:github.create_issue",
+   "definition_sha256": "f2c0a27439233d91c52af6a80c647208e985b019f8c72ae3a9ddbf3155a879f1"
+  },
+  {
+   "id": "tool:github.search_code",
+   "definition_sha256": "cb45324eb0055219eee001e52fb7d3d428ff542820c466438d23b5d887ced20c"
+  },
+  {
+   "id": "tool:weather.get_forecast",
+   "definition_sha256": "a6901f574911227b01e9161b216f32c2c91d7c5aaf00702040ad792f04df27d4"
+  }
+ ],
+ "sha256": "f8b23633f8225d062a4b4a98585a56cf7fe98bf736d0914197418ed984c34dae"
+}

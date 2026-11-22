@@ -1,0 +1,56 @@
+{
+ "schema": "skillcheck.plan/1",
+ "created": "2026-11-20",
+ "skillcheck_version": "import",
+ "seed": 20261120,
+ "conditions": [
+  "alone",
+  "n20",
+  "n220",
+  "n1020"
+ ],
+ "condition_sizes": {
+  "alone": 1,
+  "n20": 20,
+  "n220": 220,
+  "n1020": 1020
+ },
+ "reps": 1,
+ "stubs": {
+  "style": "terminal"
+ },
+ "requests": {
+  "path": "requests.frozen.json",
+  "sha256": "b9a43c23f09ea235e26a20f90bf33873febb5b5e56c969e7d123c810ad7dbc02",
+  "n": 120,
+  "source": "closet-full-of-skills/prompts.json",
+  "kinds": {
+   "skill": 120
+  }
+ },
+ "catalog": {
+  "sha256": "see closet-full-of-skills build.py",
+  "n_skills": 1020,
+  "n_tools": 0
+ },
+ "configs": {
+  "claude-code/haiku/t3": {
+   "adapter": "claude-code",
+   "model_requested": "haiku",
+   "harness_version": "2.1.328",
+   "turn_cap": 3,
+   "observation_window": "--max-turns 3",
+   "detector": "Skill tool_use (study run.py)"
+  }
+ },
+ "imported_from": {
+  "file": "haiku.jsonl",
+  "sha256": "b8d123ceff8071b61c2e2062c049297250297693e514a56d62ef1bdb35293193",
+  "records": 480,
+  "approximations": [
+   "first_batch_target = first recorded skill is the target",
+   "builtin_only vs no_tool_call from the recorded first tool"
+  ]
+ },
+ "selection_label": "selection within the observation window, not answer quality"
+}

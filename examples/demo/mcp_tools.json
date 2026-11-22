@@ -1,0 +1,126 @@
+{
+ "_source": "Example definitions written for the skillcheck demo.",
+ "github": [
+  {
+   "name": "create_issue",
+   "description": "Create a new issue in a GitHub repository.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "owner": {
+      "type": "string",
+      "description": "Repository owner"
+     },
+     "repo": {
+      "type": "string",
+      "description": "Repository name"
+     },
+     "title": {
+      "type": "string",
+      "description": "Issue title"
+     },
+     "body": {
+      "type": "string",
+      "description": "Issue body"
+     }
+    },
+    "required": [
+     "owner",
+     "repo",
+     "title"
+    ]
+   }
+  },
+  {
+   "name": "search_code",
+   "description": "Search code across GitHub repositories with GitHub code search syntax.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Search query"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ ],
+ "weather": [
+  {
+   "name": "get_forecast",
+   "description": "Get the weather forecast for a city for the next days.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "city": {
+      "type": "string",
+      "description": "City name"
+     },
+     "days": {
+      "type": "integer",
+      "description": "Number of days"
+     }
+    },
+    "required": [
+     "city"
+    ]
+   }
+  }
+ ],
+ "calendar": [
+  {
+   "name": "create_event",
+   "description": "Create a calendar event with a title, start time, duration and attendees.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "description": "Title"
+     },
+     "start": {
+      "type": "string",
+      "description": "ISO start time"
+     },
+     "minutes": {
+      "type": "integer"
+     },
+     "attendees": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "title",
+     "start"
+    ]
+   }
+  },
+  {
+   "name": "list_events",
+   "description": "List calendar events between two dates.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "ISO date"
+     },
+     "to": {
+      "type": "string",
+      "description": "ISO date"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   }
+  }
+ ]
+}

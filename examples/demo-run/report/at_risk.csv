@@ -1,0 +1,7 @@
+config,target,alone_rate,largest_condition,largest_rate,drop,picked_instead,miss_classes,lookalikes,audit_issues
+mock/default/s4,skill:spreadsheet-formulas,1.0,full,0.0,1.0,"[[""skill:regex-helper"", 2]]","{""builtin_only"": 2, ""other_skill"": 2}",[],[]
+mock/default/s4,skill:sql-optimizer,1.0,full,0.0,1.0,[],"{""turn_limit_no_component"": 2}",[],[]
+mock/default/s4,tool:calendar.create_event,1.0,full,0.0,1.0,"[[""tool:calendar.list_events"", 2]]","{""other_tool"": 2}",[],[]
+mock/default/s4,tool:calendar.list_events,0.0,full,0.0,0.0,"[[""tool:weather.get_forecast"", 2]]","{""other_tool"": 2}",[],[]
+mock/default/s4,tool:github.create_issue,0.0,full,0.0,0.0,[],"{""builtin_only"": 2}",[],[]
+mock/default/s4,tool:weather.get_forecast,0.0,full,0.0,0.0,[],"{""builtin_only"": 2}",[],[]

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillcheck"
+version = "0.1.0"
+description = "Measure how often an AI agent selects the right skill or tool, and how that changes as more are installed."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Galina Alperovich"}]
+dependencies = ["PyYAML>=5.4"]
+keywords = ["agents", "skills", "mcp", "evaluation", "claude-code", "codex", "langgraph"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+langgraph = ["langgraph>=0.2", "langchain-core>=0.3"]
+
+[project.scripts]
+skillcheck = "skillcheck.cli:main"
+
+[project.urls]
+Study = "https://galinaalperovich.github.io/closet-full-of-skills/"
+Data = "https://github.com/galinaalperovich/closet-full-of-skills"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+skillcheck = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

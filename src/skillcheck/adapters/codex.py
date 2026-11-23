@@ -3,19 +3,32 @@
 Codex is billed per token on an API key, so this adapter is opt-in (--allow-paid) and every run's
 cost is computed from the reported usage and checked against a hard cap before the next run starts.
 
-Detection rules (see tests/test_codex_detector.py):
-  * skill selection = a `command_execution` item whose command reads skills/<name>/SKILL.md.
-    This is a PROXY: Codex has no skill tool, it reads the file with a shell command. Reading
-    several SKILL.md files counts each of them; exit status is kept in Call.status.
-  * MCP call        = an `mcp_tool_call` item (server, tool). With approval_policy="never" the call
-    is attempted but may not be executed; the stub server's own log says whether it arrived.
+Detection rules (see tests/test_codex_detector.py; checked on recorded Codex 0.160.0 runs):
+  * skill selection = a `command_execution` item whose command reads skills/<name>/SKILL.md
+    (Codex runs e.g. `/bin/zsh -lc 'cat .agents/skills/<name>/SKILL.md'`). This is a PROXY: Codex
+    has no skill tool, it reads the file with a shell command. Reading several SKILL.md files
+    counts each of them; the exit status is kept in Call.status. A read of one of Codex's bundled
+    skills (skills/.system/<name>/SKILL.md) is reported as skill `.system/<name>`.
+  * MCP call        = an `mcp_tool_call` item (server, tool, arguments). Under approval_policy="never"
+    Codex blocks calls to servers it has not been told to trust ("MCP tool call requires approval,
+    but approval policy is never") after the model emitted them, so selection is still observed,
+    but the agent sees that error instead of the stub result. The adapter therefore sets
+    default_tools_approval_mode="approve" on each stub server. Call.status keeps the error text.
   * discovery       = Codex's MCP resource helpers (list_mcp_resources, ...)
-  * built-ins       = other commands (shell), web_search, file_change, ...
+  * built-ins       = other commands (shell), web_search, file_change, ... (web_search items carry
+    a duplicate "id" key; json keeps the last one, which is the same in started and completed)
   * step            = number of tool items completed before the call started (dense-ranked)
   * termination     = turn.completed -> completed; turn.failed / error -> api_error or harness_error.
-    Codex exec has no turn cap; the observation window is the timeout.
+    `error` events whose message starts with "Reconnecting..." are retries, counted in
+    info["reconnects"], not failures. Codex exec has no turn cap; the observation window is the timeout.
+  * exposure        = not in the stream: Codex reports neither the skills it loaded nor MCP startup
+    failures (a server that cannot start leaves no trace in stdout or stderr). The runner uses the
+    stub servers' own tools/list log instead.
 Isolation: a scratch CODEX_HOME (logged in with an API key, nothing else), --ignore-user-config,
--s read-only, --ephemeral; skills are in .agents/skills/ of the throwaway folder.
+skills.bundled.enabled=false (otherwise Codex installs 5 bundled skills such as skill-creator and
+imagegen into $CODEX_HOME/skills/.system, enabled by default; with the flag, a live run asked to name
+its skills listed only the installed one), -s read-only, --ephemeral; skills are in .agents/skills/
+of the throwaway folder.
 """
 from __future__ import annotations
 
@@ -28,7 +41,7 @@ from typing import List, Optional, Tuple
 
 from .base import RATE_LIMIT_RE, Adapter, Call, Trace, dense_steps, iter_events
 
-SKILL_PATH = re.compile(r"skills/([A-Za-z0-9][A-Za-z0-9._\-]*)/SKILL\.md")
+SKILL_PATH = re.compile(r"skills/(\.system/)?([A-Za-z0-9][A-Za-z0-9._\-]*)/SKILL\.md")
 DISCOVERY = {"list_mcp_resources", "list_mcp_resource_templates", "read_mcp_resource"}
 TOOL_ITEMS = {"command_execution", "mcp_tool_call", "web_search", "file_change"}
 
@@ -49,7 +62,8 @@ def parse_jsonl(lines: List[str], index: Optional[dict] = None) -> Trace:
                 if itype == "command_execution":
                     cmd = it.get("command") or ""
                     names = []
-                    for n in SKILL_PATH.findall(cmd):
+                    for sysdir, n in SKILL_PATH.findall(cmd):
+                        n = ".system/" + n if sysdir else n
                         if n not in names:
                             names.append(n)
                     if names:
@@ -73,6 +87,10 @@ def parse_jsonl(lines: List[str], index: Optional[dict] = None) -> Trace:
                         c.status = "exit=%s" % it.get("exit_code")
                     elif it.get("status") is not None:
                         c.status = str(it.get("status"))
+                        err = it.get("error")
+                        msg = err.get("message") if isinstance(err, dict) else err
+                        if msg:
+                            c.status += ": %s" % str(msg)[:200]
                 completed_tools += 1
         elif typ == "thread.started":
             tr.info["thread_id"] = e.get("thread_id")
@@ -85,6 +103,8 @@ def parse_jsonl(lines: List[str], index: Optional[dict] = None) -> Trace:
             else:
                 tr.usage = dict(u)
             tr.termination = "completed"
+        elif typ == "error" and str(e.get("message") or "").startswith("Reconnecting"):
+            tr.info["reconnects"] = tr.info.get("reconnects", 0) + 1
         elif typ in ("turn.failed", "error"):
             msg = json.dumps(e)[:400]
             tr.termination = "api_error" if RATE_LIMIT_RE.search(msg) else "harness_error"
@@ -129,18 +149,22 @@ class CodexAdapter(Adapter):
                 "timeout_s": self.timeout, "codex_home": "scratch" if self.codex_home else "default (~/.codex)",
                 "skill_layout": ".agents/skills/<name>/SKILL.md",
                 "detector": "command reading skills/<name>/SKILL.md = skill selection (proxy); mcp_tool_call = MCP call",
+                "bundled_skills": "disabled (skills.bundled.enabled=false)",
+                "mcp_approval": "stub servers auto-approved (default_tools_approval_mode=approve)",
                 "extra_args": self.extra}
 
     def command(self, request: str, ws: str, cfg: str, mcp_servers: dict, job: dict) -> Tuple[List[str], dict, Optional[str]]:
         cmd = [self.bin, "exec", "--json", "--ephemeral", "--skip-git-repo-check"]
         if self.ignore_user_config:
             cmd.append("--ignore-user-config")
-        cmd += ["-s", "read-only", "-c", 'approval_policy="never"', "-c", 'model_reasoning_effort="%s"' % self.effort]
+        cmd += ["-s", "read-only", "-c", 'approval_policy="never"', "-c", 'model_reasoning_effort="%s"' % self.effort,
+                "-c", "skills.bundled.enabled=false"]
         if self.model:
             cmd += ["-c", 'model="%s"' % self.model]
         for s, c in sorted(mcp_servers.items()):
             cmd += ["-c", 'mcp_servers.%s.command=%s' % (s, json.dumps(c["command"])),
-                    "-c", "mcp_servers.%s.args=%s" % (s, json.dumps(c["args"]))]
+                    "-c", "mcp_servers.%s.args=%s" % (s, json.dumps(c["args"])),
+                    "-c", 'mcp_servers.%s.default_tools_approval_mode="approve"' % s]
         cmd += self.extra
         if request.startswith("-"):
             cmd.append("--")

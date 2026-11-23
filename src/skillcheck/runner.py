@@ -34,7 +34,7 @@ from .audit import CHARS_PER_TOKEN
 from .catalog import Catalog, canonical_json, sha256_text
 from .cost import Ledger, estimate_per_run, price_for, cost_from_usage
 from .score import score
-from .workspace import read_server_calls, stub_texts, write_mcp, write_skills
+from .workspace import read_server_calls, read_server_connections, stub_texts, write_mcp, write_skills
 
 RUN_SCHEMA = "skillcheck.run/1"
 HOME = os.path.expanduser("~")
@@ -379,11 +379,12 @@ class Runner:
             lines = read_raw(raw_path)
             trace = finalize_termination(a.parse(lines, self.index), footer)
             server_calls = read_server_calls(cfg)
+            connected = read_server_connections(cfg) if servers else None  # None: no stub servers started
             a.cleanup(trace)
         finally:
             if not self.keep:
                 shutil.rmtree(tmp, ignore_errors=True)
-        exposure = self._exposure(trace, sub)
+        exposure = self._exposure(trace, sub, connected)
         if exposure.get("mcp_failed") and trace.termination in ("completed", "turn_limit"):
             trace.termination = "exposure_error"
             trace.error = "MCP server(s) not connected: %s" % exposure["mcp_failed"]
@@ -411,9 +412,12 @@ class Runner:
             "score": sc, "usage": trace.usage, "cost_usd": cost, "cost_basis": basis, "info": trace.info,
         }
 
-    def _exposure(self, trace, sub: Catalog) -> dict:
+    def _exposure(self, trace, sub: Catalog, connected: Optional[List[str]] = None) -> dict:
         ex = trace.exposed or {}
         out = {"reported": bool(ex)}
+        expected_servers = {t.server for t in sub.tools}
+        if expected_servers and connected is not None:
+            out["stub_connected"] = list(connected)
         if ex.get("skills") is not None:
             seen = set(ex["skills"])
             expected = [s.name for s in sub.skills]
@@ -422,11 +426,17 @@ class Runner:
             out["extra_skills"] = len(seen - set(expected))
         if ex.get("mcp_servers") is not None:
             out["mcp_failed"] = [m["name"] for m in ex["mcp_servers"] if m.get("status") not in ("connected", None)]
-            expected_servers = {t.server for t in sub.tools}
             listed = {m["name"] for m in ex["mcp_servers"]}
             missing = sorted(expected_servers - listed)
             if missing:
                 out["mcp_failed"] = sorted(set(out["mcp_failed"]) | set(missing))
+        elif expected_servers and connected is not None and trace.termination in ("completed", "turn_limit"):
+            # the harness does not report MCP status (Codex): a stub server that never served
+            # tools/list was not connected, so the run could not have selected its tools
+            called = {c.name.split(".", 1)[0] for c in trace.calls if c.kind == "tool"}
+            missing = sorted(expected_servers - set(connected) - called)
+            if missing:
+                out["mcp_failed"] = missing
         if ex.get("line"):
             out["line"] = ex["line"]
         return out

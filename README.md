@@ -129,12 +129,14 @@ Each run: `claude -p "<request>" --output-format stream-json --verbose --setting
 - Detector tests use streams recorded with Claude Code 2.1.328 ([`tests/fixtures/`](tests/fixtures/)).
 
 ### Codex CLI (`--adapter codex`, opt-in, billed per token)
-Each run: `codex exec --json --ephemeral --skip-git-repo-check --ignore-user-config -s read-only -c approval_policy="never" -c model_reasoning_effort=... [-c model=...] [-c mcp_servers.<s>.command=... -c mcp_servers.<s>.args=...] "<request>"` with skills in `.agents/skills/`.
+Each run: `codex exec --json --ephemeral --skip-git-repo-check --ignore-user-config -s read-only -c approval_policy="never" -c model_reasoning_effort=... -c skills.bundled.enabled=false [-c model=...] [-c mcp_servers.<s>.command=... -c mcp_servers.<s>.args=... -c mcp_servers.<s>.default_tools_approval_mode="approve"] "<request>"` with skills in `.agents/skills/`.
 
-- Requires `--allow-paid` **and** a cap, and `--codex-home` pointing at a scratch `CODEX_HOME` that holds only an API-key login (so your own Codex settings, skills and MCP servers stay out). Create one by running `codex login` once with `CODEX_HOME` set to an empty folder and choosing API-key login (see `codex login --help`).
-- **Skill selection is a proxy**: a `command_execution` whose command reads `skills/<name>/SKILL.md`. Reading several files counts each; the exit status is kept. **MCP calls** are `mcp_tool_call` items; Codex's own `list_mcp_resources` & co. are discovery.
+- Requires `--allow-paid` **and** a cap, and `--codex-home` pointing at a scratch `CODEX_HOME` that holds only an API-key login (so your own Codex settings, skills and MCP servers stay out). Create one with `printenv OPENAI_API_KEY | CODEX_HOME=/path/to/empty-folder codex login --with-api-key` (or `< keyfile`; see `codex login --help`).
+- **Skill selection is a proxy**: a `command_execution` whose command reads `skills/<name>/SKILL.md` (Codex runs `cat .agents/skills/<name>/SKILL.md`). Reading several files counts each; the exit status is kept. A read of one of Codex's bundled skills (`skills/.system/<name>/SKILL.md`) counts as skill `.system/<name>`, which is never an installed one. **MCP calls** are `mcp_tool_call` items; Codex's own `list_mcp_resources` & co. are discovery.
+- **MCP calls need the approval mode.** Under `approval_policy="never"` Codex blocks every MCP call after the model emits it ("MCP tool call requires approval, but approval policy is never"), so the agent sees that error instead of the stub result. Selection is still observed, but post-call behaviour is not the stub's. The adapter sets `default_tools_approval_mode="approve"` on each stub server; with it, the stub servers' call log shows each call arriving (both recorded in [`tests/fixtures/`](tests/fixtures/)).
+- **Exposure is checked through the stub servers.** Codex's stream lists neither the loaded skills nor MCP startup failures (a server that cannot start leaves nothing in stdout or stderr). Codex calls `tools/list` on every MCP server at startup, before the first model request, and each stub server logs that call. A stub server with no such log line and no call is an infrastructure failure (`exposure_error`), not a routing miss.
 - Cost is computed from `turn.completed` usage × the price table (`--prices` to add models). No turn cap: the observation window is the timeout.
-- The Codex detector tests use **synthetic** streams (no paid runs were made for v0.1); validate on a few real runs before trusting a large batch.
+- Detector tests use streams recorded on 2026-11-23 with Codex 0.160.0 and `gpt-6-astra` (one skill or one MCP tool installed), plus synthetic streams for cases not yet recorded (several SKILL.md files in one command, discovery, a 429).
 
 ### Custom agents (`--adapter custom --agent file.py:function`)
 Your function gets the request, the catalog for this run, and a context:
@@ -167,7 +169,7 @@ Custom agents that call a paid API need `--allow-paid`, a cap, and `--est-cost-p
 - Headless Claude Code **denies MCP calls that are not allowed**, and the agent then sees a permission denial instead of the stub (recorded in [`tests/fixtures/claude_mcp_permission_denied.jsonl`](tests/fixtures/claude_mcp_permission_denied.jsonl)). The adapter therefore allows the stub servers (`--allowedTools mcp__<server>`); the stub servers' own call log confirms the call arrived. Selection detection is unaffected either way: the call is in the stream before the denial.
 - Claude Code creates `~/.claude/projects/<folder>/memory` for every new working folder. The adapter deletes it after the run if it holds nothing but empty folders.
 - **Built-in web tools are not disabled** by default (as in the study), so a run can fetch public pages. Use `--disallowed-tools Bash,WebSearch,WebFetch` to block them; that changes the configuration you are measuring.
-- **Codex** needs a scratch `CODEX_HOME`; runs use `--ignore-user-config` and the read-only sandbox.
+- **Codex** needs a scratch `CODEX_HOME`; runs use `--ignore-user-config` and the read-only sandbox. On first start Codex installs 5 bundled skills (`imagegen`, `openai-docs`, `review-agent`, `skill-creator`, `skill-installer`) into `$CODEX_HOME/skills/.system`, enabled by default, so the adapter passes `skills.bundled.enabled=false`. In a check run with that flag, the agent asked to name its skills listed only the installed one. Codex also caches a plugin marketplace in `$CODEX_HOME/.tmp/plugins`; nothing from it is installed.
 - Raw logs and plans replace your home folder with `~` and redact anything that looks like an API key.
 
 ## What it costs
@@ -181,6 +183,7 @@ Per-run cost measured in the study (list prices; Claude Code 2.1.328, Codex 0.16
 | Codex + GPT, skills | $0.19–0.31 | billed per token on the API key, mostly cache writes |
 | Codex + GPT, MCP alone / 20 tools | $0.29 / $0.35 | billed |
 | Codex + GPT, ~220 / 791 tools | about $0.83 / $2.08 (modelled, not measured) | billed |
+| Codex + `gpt-6-astra`, one skill or one MCP tool (skillcheck check runs, 2026-11-23) | $0.20–0.30 (8 runs) | billed |
 
 So 20 skills × 6 requests × 2 conditions = 240 runs is about $0.50–2 on Claude Code with Haiku and about $45–85 on Codex. The dry run prints the estimate for your plan; the cap stops the run before it can be passed. Each Claude Code run takes roughly 7–15 seconds; `--parallel` (default 4) runs several at once.
 
@@ -192,7 +195,7 @@ So 20 skills × 6 requests × 2 conditions = 240 runs is about $0.50–2 on Clau
 - **Observation windows differ** (turn cap vs timeout) and are recorded per run; turn-limited runs stay in the denominators as "not observed within the window".
 - **Intervals cover these requests only**, not other requests, catalogs or filler samples. One filler order per seed; rerun with other `--seed` values to see how much the sample matters.
 - **Generated requests are weaker** than requests written by people who know the skills; they are labelled as such.
-- **The Codex detector is tested on synthetic streams only** in v0.1, and Codex skill exposure cannot be verified (Codex does not list loaded skills).
+- **The Codex detector has been checked on 8 recorded runs only**: one model (`gpt-6-astra`), Codex 0.160.0, one skill or one MCP tool installed. Large catalogs and other Codex versions are untested. Codex does not list the skills it loaded, so skill exposure cannot be checked per run.
 - Token figures in the audit are characters ÷ 4, not a tokenizer.
 
 ## Reproducing the study
@@ -208,7 +211,7 @@ skillcheck report runs/closet-haiku
 
 ```bash
 pip install -e '.[test,langgraph]'
-pytest            # 54 tests; detectors on recorded and synthetic streams, analysis on the study fixture
+pytest            # 61 tests; detectors on recorded and synthetic streams, analysis on the study fixture
 ```
 
 | Path | What |
@@ -223,7 +226,7 @@ pytest            # 54 tests; detectors on recorded and synthetic streams, analy
 | `src/skillcheck/score.py`, `analysis.py`, `verify.py`, `report.py` | Scoring, statistics, raw-log re-check, HTML/JSON/CSV |
 | `skill/skill-check/SKILL.md` | The `/skill-check` wrapper for Claude Code |
 | `examples/` | Demo catalog, example agents, a committed demo run and the study-import report |
-| `tests/fixtures/` | Recorded Claude Code streams, synthetic Codex streams, the imported study data |
+| `tests/fixtures/` | Recorded Claude Code and Codex streams, synthetic Codex streams for unrecorded cases, the imported study data |
 
 ## License
 

@@ -112,3 +112,16 @@ def test_stub_server_and_snapshot(tmp_path):
     reply = json.loads(out.splitlines()[-1])["result"]["content"][0]["text"]
     assert "get_forecast was received" in reply and "short sentence" not in reply
     assert json.loads(log.read_text().splitlines()[-1])["arguments"] == {"city": "Prague"}
+
+
+def test_stub_server_logs_tools_list(tmp_path, demo_catalog):
+    from skillcheck.workspace import read_server_connections, write_mcp
+    cfg = str(tmp_path / "cfg")
+    servers = write_mcp(cfg, demo_catalog.subset(["tool:weather.get_forecast"]).tools, "stub")
+    assert read_server_connections(cfg) == []
+    msgs = "\n".join(json.dumps(m) for m in [
+        {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}]) + "\n"
+    c = servers["weather"]
+    subprocess.run([c["command"]] + c["args"], input=msgs, capture_output=True, text=True, timeout=30)
+    assert read_server_connections(cfg) == ["weather"]

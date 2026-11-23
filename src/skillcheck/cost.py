@@ -15,7 +15,9 @@ import time
 from typing import Dict, Optional, Tuple
 
 # USD per 1M tokens. Add your own with --prices prices.json (same shape).
-# usage_style "openai": input_tokens INCLUDES cached and cache-write tokens (Codex, Chat Completions).
+# usage_style "openai": input_tokens INCLUDES cached and cache-write tokens (Codex, Chat Completions), and
+#   output_tokens INCLUDES reasoning tokens (Codex also reports reasoning_output_tokens; it is not added again).
+#   Both match the recorded Codex 0.160.0 runs in tests/fixtures (input - cached - cache_write = 9-12 tokens).
 # usage_style "anthropic": input_tokens EXCLUDES cache_creation_input_tokens and cache_read_input_tokens.
 PRICES = {
     "gpt-6-astra": {"usage_style": "openai", "input": 10.0, "cached": 1.0, "cache_write": 12.5, "output": 50.0,

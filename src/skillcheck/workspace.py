@@ -8,6 +8,7 @@ Layout of a run's temp root:
     mcp.json                  Claude-style MCP config pointing at the stub server
     tools/<server>.json       real definitions served by the stub
     calls.jsonl               what the stub servers received
+    connections.jsonl         which stub servers served tools/list (i.e. the harness connected)
     tool_result.txt           the stub result text
 
 Each SKILL.md keeps the original name, description and when_to_use; the body is replaced by a
@@ -83,6 +84,7 @@ def write_mcp(cfg: str, tools: List[Tool], tool_result: str, python: str = sys.e
     with open(result_file, "w", encoding="utf-8") as fh:
         fh.write(tool_result)
     calls = os.path.join(cfg, "calls.jsonl")
+    conns = os.path.join(cfg, "connections.jsonl")
     servers = {}
     for server, ts in sorted(by_server.items()):
         if not SAFE_SERVER.match(server):
@@ -90,14 +92,14 @@ def write_mcp(cfg: str, tools: List[Tool], tool_result: str, python: str = sys.e
         p = os.path.join(cfg, "tools", server + ".json")
         with open(p, "w", encoding="utf-8") as fh:
             json.dump([t.definition() for t in ts], fh)
-        servers[server] = {"command": python, "args": ["-I", STUB_SERVER, server, p, calls, result_file]}
+        servers[server] = {"command": python, "args": ["-I", STUB_SERVER, server, p, calls, result_file, conns]}
     with open(os.path.join(cfg, "mcp.json"), "w", encoding="utf-8") as fh:
         json.dump({"mcpServers": servers}, fh, indent=1)
     return servers
 
 
-def read_server_calls(cfg: str) -> List[dict]:
-    p = os.path.join(cfg, "calls.jsonl")
+def read_server_calls(cfg: str, name: str = "calls.jsonl") -> List[dict]:
+    p = os.path.join(cfg, name)
     if not os.path.exists(p):
         return []
     out = []
@@ -107,3 +109,8 @@ def read_server_calls(cfg: str) -> List[dict]:
         except Exception:
             pass
     return out
+
+
+def read_server_connections(cfg: str) -> List[str]:
+    """Stub servers that served tools/list during the run, sorted."""
+    return sorted({c.get("server") for c in read_server_calls(cfg, "connections.jsonl") if c.get("server")})

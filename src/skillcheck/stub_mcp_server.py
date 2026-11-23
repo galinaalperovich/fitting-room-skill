@@ -1,11 +1,13 @@
 """Minimal MCP stdio server that serves real tool definitions and never runs a real tool.
 
-Usage: python3 -I stub_mcp_server.py <server_name> <tools.json> [<calls_log.jsonl>] [<result_text_file>]
+Usage: python3 -I stub_mcp_server.py <server_name> <tools.json> [<calls_log.jsonl>] [<result_text_file>] [<connections.jsonl>]
 
 tools.json is a list of {name, description, inputSchema}. Every tools/call returns a neutral stub
 result that does not tell the agent to stop (the study's "Reply with one short sentence" ended
 multi-step tasks early). Each received call is appended to calls_log.jsonl, which gives a
-server-side record to cross-check the harness's own event stream.
+server-side record to cross-check the harness's own event stream. Each served tools/list is
+appended to connections.jsonl: Codex's event stream says nothing when an MCP server fails to start,
+so this is the only evidence that the harness connected and saw the definitions.
 
 Standard library only, so it can run with `python -I` from any environment.
 Adapted from closet-full-of-skills/mcp/stub_server.py.
@@ -25,6 +27,7 @@ def main(argv):
     if len(argv) > 4:
         with open(argv[4], encoding="utf-8") as fh:
             result_text = fh.read()
+    conn_path = argv[5] if len(argv) > 5 and argv[5] != "-" else None
     with open(path, encoding="utf-8") as fh:
         tools = json.load(fh)
     names = {t["name"] for t in tools}
@@ -49,6 +52,10 @@ def main(argv):
             send({"jsonrpc": "2.0", "id": rid, "result": {"protocolVersion": pv, "capabilities": {"tools": {}},
                                                           "serverInfo": {"name": name, "version": "0.1.0-stub"}}})
         elif method == "tools/list":
+            if conn_path:
+                with open(conn_path, "a", encoding="utf-8") as fh:
+                    fh.write(json.dumps({"server": name, "method": method, "n_tools": len(tools),
+                                         "ts": round(time.time(), 3)}) + "\n")
             send({"jsonrpc": "2.0", "id": rid, "result": {"tools": tools}})
         elif method == "tools/call":
             params = req.get("params") or {}

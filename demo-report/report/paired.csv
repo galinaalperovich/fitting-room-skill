@@ -1,0 +1,2 @@
+config,from_condition,to_condition,diff,n_pairs,requests_worse,requests_better,requests_same,ci_lo,ci_hi,ci_method
+claude-code/haiku/t4,alone,full,-0.15,60,9,0,51,-0.25,-0.066667,"paired request-cluster bootstrap (B=2000, seed=20261120)"

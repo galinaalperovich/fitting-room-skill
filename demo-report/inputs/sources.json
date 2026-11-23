@@ -1,0 +1,332 @@
+[
+ {
+  "component": "skill:tdd",
+  "source": "https://github.com/mattpocock/skills",
+  "license": "MIT",
+  "role": "target"
+ },
+ {
+  "component": "skill:diagnosing-bugs",
+  "source": "https://github.com/mattpocock/skills",
+  "license": "MIT",
+  "role": "target"
+ },
+ {
+  "component": "skill:grill-me",
+  "source": "https://github.com/mattpocock/skills",
+  "license": "MIT",
+  "role": "target"
+ },
+ {
+  "component": "skill:handoff",
+  "source": "https://github.com/mattpocock/skills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:teach",
+  "source": "https://github.com/mattpocock/skills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:obsidian-markdown",
+  "source": "https://github.com/obsidianmd/obsidian-skills",
+  "license": "MIT",
+  "role": "target"
+ },
+ {
+  "component": "skill:json-canvas",
+  "source": "https://github.com/obsidianmd/obsidian-skills",
+  "license": "MIT",
+  "role": "target"
+ },
+ {
+  "component": "skill:defuddle",
+  "source": "https://github.com/obsidianmd/obsidian-skills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:humanizer",
+  "source": "https://github.com/blader/humanizer",
+  "license": "MIT",
+  "role": "target"
+ },
+ {
+  "component": "skill:security-and-hardening",
+  "source": "https://github.com/addyosmani/agent-skills",
+  "license": "MIT",
+  "role": "target"
+ },
+ {
+  "component": "skill:code-review-and-quality",
+  "source": "https://github.com/addyosmani/agent-skills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:test-driven-development",
+  "source": "https://github.com/addyosmani/agent-skills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:frontend-ui-engineering",
+  "source": "https://github.com/addyosmani/agent-skills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:spec-driven-development",
+  "source": "https://github.com/addyosmani/agent-skills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:doubt-driven-development",
+  "source": "https://github.com/addyosmani/agent-skills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:interview-me",
+  "source": "https://github.com/addyosmani/agent-skills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:animate",
+  "source": "https://github.com/emilkowalski/skills",
+  "license": "MIT",
+  "role": "target"
+ },
+ {
+  "component": "skill:animation-performance",
+  "source": "https://github.com/emilkowalski/skills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:review-animations",
+  "source": "https://github.com/emilkowalski/skills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:apple-design",
+  "source": "https://github.com/emilkowalski/skills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:remove-animations",
+  "source": "https://github.com/emilkowalski/skills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:seo-audit",
+  "source": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "role": "target"
+ },
+ {
+  "component": "skill:copywriting",
+  "source": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "role": "target"
+ },
+ {
+  "component": "skill:ab-testing",
+  "source": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:cold-email",
+  "source": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:marketing-ideas",
+  "source": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:product-marketing",
+  "source": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:onboarding",
+  "source": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:churn-prevention",
+  "source": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "skill:public-relations",
+  "source": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "role": "filler"
+ },
+ {
+  "component": "tool:github.create_issue",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "target"
+ },
+ {
+  "component": "tool:github.create_pull_request",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "target"
+ },
+ {
+  "component": "tool:github.search_code",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "target"
+ },
+ {
+  "component": "tool:github.list_notifications",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "target"
+ },
+ {
+  "component": "tool:github.add_issue_comment",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:github.create_branch",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:github.get_file_contents",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:github.list_pull_requests",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:github.search_issues",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:github.search_repositories",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:github.list_issues",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:github.merge_pull_request",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:filesystem.directory_tree",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "target"
+ },
+ {
+  "component": "tool:filesystem.read_file",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:filesystem.search_files",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:filesystem.list_directory",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:filesystem.write_file",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:git.git_log",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "target"
+ },
+ {
+  "component": "tool:git.git_status",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:git.git_diff",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:git.git_commit",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:git.git_show",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:fetch.fetch",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "target"
+ },
+ {
+  "component": "tool:wikipedia.get_summary",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "target"
+ },
+ {
+  "component": "tool:wikipedia.search_wikipedia",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:wikipedia.get_article",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:yahoo-finance.get_current_stock_price",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "target"
+ },
+ {
+  "component": "tool:yahoo-finance.get_stock_price_by_date",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:yahoo-finance.get_news",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "filler"
+ },
+ {
+  "component": "tool:youtube-transcript.get_transcript",
+  "source": "closet-full-of-skills/mcp/tools_inventory.json (see its THIRD_PARTY.md)",
+  "role": "target"
+ }
+]

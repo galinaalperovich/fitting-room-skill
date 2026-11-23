@@ -1,0 +1,1047 @@
+{
+ "github": [
+  {
+   "name": "create_issue",
+   "description": "Create a new issue in a GitHub repository with a title and optional body.",
+   "inputSchema": {
+    "properties": {
+     "body": {
+      "description": "Issue body content (optional)",
+      "type": "string"
+     },
+     "owner": {
+      "description": "Repository owner (username or organization)",
+      "type": "string",
+      "x-mcp-header": "owner"
+     },
+     "parent_issue_number": {
+      "description": "Issue number of the parent issue. The new issue is created and attached to this parent in the same operation.",
+      "minimum": 1,
+      "type": "number"
+     },
+     "parent_owner": {
+      "description": "Repository owner of the parent issue. Must be provided with parent_repo. Omit both to use owner and repo. Only used when parent_issue_number is provided.",
+      "type": "string"
+     },
+     "parent_repo": {
+      "description": "Repository name of the parent issue. Must be provided with parent_owner. Omit both to use owner and repo. Only used when parent_issue_number is provided.",
+      "type": "string"
+     },
+     "repo": {
+      "description": "Repository name",
+      "type": "string",
+      "x-mcp-header": "repo"
+     },
+     "title": {
+      "description": "Issue title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "owner",
+     "repo",
+     "title"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "create_pull_request",
+   "description": "Create a new pull request in a GitHub repository.",
+   "inputSchema": {
+    "properties": {
+     "base": {
+      "description": "Branch to merge into",
+      "type": "string"
+     },
+     "body": {
+      "description": "PR description",
+      "type": "string"
+     },
+     "draft": {
+      "description": "Create as draft PR",
+      "type": "boolean"
+     },
+     "head": {
+      "description": "Branch containing changes",
+      "type": "string"
+     },
+     "maintainer_can_modify": {
+      "description": "Allow maintainer edits",
+      "type": "boolean"
+     },
+     "owner": {
+      "description": "Repository owner",
+      "type": "string"
+     },
+     "repo": {
+      "description": "Repository name",
+      "type": "string"
+     },
+     "reviewers": {
+      "description": "GitHub usernames or ORG/team-slug team reviewers to request reviews from",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "title": {
+      "description": "PR title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "owner",
+     "repo",
+     "title",
+     "head",
+     "base"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "search_code",
+   "description": "Fast and precise code search across ALL GitHub repositories using GitHub's native search engine. Best for finding exact symbols, functions, classes, or specific code patterns.",
+   "inputSchema": {
+    "properties": {
+     "fields": {
+      "description": "Subset of fields to return for each code search result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'repository' and 'text_matches' in particular drops the largest per-result data.",
+      "items": {
+       "enum": [
+        "name",
+        "path",
+        "sha",
+        "repository",
+        "text_matches"
+       ],
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "order": {
+      "description": "Sort order for results",
+      "enum": [
+       "asc",
+       "desc"
+      ],
+      "type": "string"
+     },
+     "page": {
+      "description": "Page number for pagination (min 1)",
+      "minimum": 1,
+      "type": "number"
+     },
+     "perPage": {
+      "description": "Results per page for pagination (min 1, max 100)",
+      "maximum": 100,
+      "minimum": 1,
+      "type": "number"
+     },
+     "query": {
+      "description": "Search query (GitHub code search REST). Implicit AND between terms; supports `OR`, `NOT`, and `\"quoted phrase\"` for exact match. Qualifiers: `repo:owner/repo`, `org:`, `user:`, `language:`, `path:dir` (prefix match), `filename:exact.ext`, `extension:`, `in:file`, `in:path`, `size:`, `is:archived`, `is:fork`. Max 256 chars. Examples: `WithContext language:go org:github`; `\"package main\" repo:o/r`; `func extension:go path:cmd repo:o/r`; `NOT TODO language:go repo:o/r`.",
+      "type": "string"
+     },
+     "sort": {
+      "description": "Sort field ('indexed' only)",
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_notifications",
+   "description": "Lists all GitHub notifications for the authenticated user, including unread notifications, mentions, review requests, assignments, and updates on issues or pull requests. Use this tool whenever the user asks what to work on next, requests a summary of their GitHub activity, wants to see pending reviews, or needs to check for new updates or tasks. This tool is the primary way to discover actionable items, reminders, and outstanding work on GitHub. Always call this tool when asked what to work on next, what is pending, or what needs attention in GitHub.",
+   "inputSchema": {
+    "properties": {
+     "before": {
+      "description": "Only show notifications updated before the given time (ISO 8601 format)",
+      "type": "string"
+     },
+     "filter": {
+      "description": "Filter notifications to, use default unless specified. Read notifications are ones that have already been acknowledged by the user. Participating notifications are those that the user is directly involved in, such as issues or pull requests they have commented on or created.",
+      "enum": [
+       "default",
+       "include_read_notifications",
+       "only_participating"
+      ],
+      "type": "string"
+     },
+     "owner": {
+      "description": "Optional repository owner. If provided with repo, only notifications for this repository are listed.",
+      "type": "string"
+     },
+     "page": {
+      "description": "Page number for pagination (min 1)",
+      "minimum": 1,
+      "type": "number"
+     },
+     "perPage": {
+      "description": "Results per page for pagination (min 1, max 100)",
+      "maximum": 100,
+      "minimum": 1,
+      "type": "number"
+     },
+     "repo": {
+      "description": "Optional repository name. If provided with owner, only notifications for this repository are listed.",
+      "type": "string"
+     },
+     "since": {
+      "description": "Only show notifications updated after the given time (ISO 8601 format)",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   }
+  },
+  {
+   "name": "add_issue_comment",
+   "description": "Add a comment and/or reaction to a specific issue or issue comment in a GitHub repository. Use this tool with pull requests as well (in this case pass pull request number as issue_number), but only if user is not asking specifically to add or react to review comments. At least one of body or reaction is required.",
+   "inputSchema": {
+    "properties": {
+     "body": {
+      "description": "Comment content. Required unless reaction is provided.",
+      "minLength": 1,
+      "type": "string"
+     },
+     "comment_id": {
+      "description": "The numeric ID of the issue or pull request comment to react to. Use this for reactions to comments; omit it to react to the issue or pull request itself. Cannot be combined with body.",
+      "minimum": 1,
+      "type": "integer"
+     },
+     "issue_number": {
+      "description": "Issue or pull request number to comment on or react to.",
+      "type": "number"
+     },
+     "owner": {
+      "description": "Repository owner",
+      "type": "string"
+     },
+     "reaction": {
+      "description": "Emoji reaction to add. Required unless body is provided.",
+      "enum": [
+       "+1",
+       "-1",
+       "laugh",
+       "confused",
+       "heart",
+       "hooray",
+       "rocket",
+       "eyes"
+      ],
+      "type": "string"
+     },
+     "repo": {
+      "description": "Repository name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "owner",
+     "repo",
+     "issue_number"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "create_branch",
+   "description": "Create a new branch in a GitHub repository",
+   "inputSchema": {
+    "properties": {
+     "branch": {
+      "description": "Name for new branch",
+      "type": "string"
+     },
+     "from_branch": {
+      "description": "Source branch (defaults to repo default)",
+      "type": "string"
+     },
+     "owner": {
+      "description": "Repository owner",
+      "type": "string",
+      "x-mcp-header": "owner"
+     },
+     "repo": {
+      "description": "Repository name",
+      "type": "string",
+      "x-mcp-header": "repo"
+     }
+    },
+    "required": [
+     "owner",
+     "repo",
+     "branch"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "get_file_contents",
+   "description": "Get the contents of a file or directory from a GitHub repository",
+   "inputSchema": {
+    "properties": {
+     "fields": {
+      "description": "Subset of fields to return for each entry when the path is a directory. If omitted, all fields are returned. Ignored when the path is a single file. Use this to reduce response size when listing directories and you only need specific fields, e.g. just 'name' and 'type'.",
+      "items": {
+       "enum": [
+        "type",
+        "name",
+        "path",
+        "size",
+        "sha",
+        "url",
+        "git_url",
+        "html_url",
+        "download_url"
+       ],
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "owner": {
+      "description": "Repository owner (username or organization)",
+      "type": "string",
+      "x-mcp-header": "owner"
+     },
+     "path": {
+      "default": "/",
+      "description": "Path to file/directory",
+      "type": "string"
+     },
+     "ref": {
+      "description": "Accepts optional git refs such as `refs/tags/{tag}`, `refs/heads/{branch}` or `refs/pull/{pr_number}/head`",
+      "type": "string"
+     },
+     "repo": {
+      "description": "Repository name",
+      "type": "string",
+      "x-mcp-header": "repo"
+     },
+     "sha": {
+      "description": "Accepts optional commit SHA. If specified, it will be used instead of ref",
+      "type": "string"
+     }
+    },
+    "required": [
+     "owner",
+     "repo"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_pull_requests",
+   "description": "List pull requests in a GitHub repository. If the user specifies an author, then DO NOT use this tool and use the search_pull_requests tool instead.",
+   "inputSchema": {
+    "properties": {
+     "base": {
+      "description": "Filter by base branch",
+      "type": "string"
+     },
+     "direction": {
+      "description": "Sort direction",
+      "enum": [
+       "asc",
+       "desc"
+      ],
+      "type": "string"
+     },
+     "fields": {
+      "description": "Subset of fields to return for each pull request. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' in particular drops the largest per-result data.",
+      "items": {
+       "enum": [
+        "number",
+        "title",
+        "body",
+        "state",
+        "draft",
+        "merged",
+        "mergeable_state",
+        "html_url",
+        "user",
+        "labels",
+        "assignees",
+        "requested_reviewers",
+        "merged_by",
+        "head",
+        "base",
+        "additions",
+        "deletions",
+        "changed_files",
+        "commits",
+        "comments",
+        "created_at",
+        "updated_at",
+        "closed_at",
+        "merged_at",
+        "milestone"
+       ],
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "head": {
+      "description": "Filter by head user/org and branch",
+      "type": "string"
+     },
+     "owner": {
+      "description": "Repository owner",
+      "type": "string"
+     },
+     "page": {
+      "description": "Page number for pagination (min 1)",
+      "minimum": 1,
+      "type": "number"
+     },
+     "perPage": {
+      "description": "Results per page for pagination (min 1, max 100)",
+      "maximum": 100,
+      "minimum": 1,
+      "type": "number"
+     },
+     "repo": {
+      "description": "Repository name",
+      "type": "string"
+     },
+     "sort": {
+      "description": "Sort by",
+      "enum": [
+       "created",
+       "updated",
+       "popularity",
+       "long-running"
+      ],
+      "type": "string"
+     },
+     "state": {
+      "description": "Filter by state",
+      "enum": [
+       "open",
+       "closed",
+       "all"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "owner",
+     "repo"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "search_issues",
+   "description": "Search issues using natural-language semantic matching. Best for conceptual or paraphrased queries (e.g. \"login fails after password reset\"). Already scoped to is:issue.",
+   "inputSchema": {
+    "properties": {
+     "fields": {
+      "description": "Subset of fields to return for each issue result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body', 'reactions', and 'labels' in particular drops the largest per-result data.",
+      "items": {
+       "enum": [
+        "number",
+        "title",
+        "body",
+        "state",
+        "state_reason",
+        "draft",
+        "locked",
+        "html_url",
+        "user",
+        "author_association",
+        "labels",
+        "assignee",
+        "assignees",
+        "milestone",
+        "comments",
+        "reactions",
+        "created_at",
+        "updated_at",
+        "closed_at",
+        "closed_by",
+        "type",
+        "repository_url",
+        "pull_request",
+        "field_values"
+       ],
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "order": {
+      "description": "Sort order",
+      "enum": [
+       "asc",
+       "desc"
+      ],
+      "type": "string"
+     },
+     "owner": {
+      "description": "Optional repository owner. If provided with repo, only issues for this repository are listed.",
+      "type": "string"
+     },
+     "page": {
+      "description": "Page number for pagination (min 1)",
+      "minimum": 1,
+      "type": "number"
+     },
+     "perPage": {
+      "description": "Results per page for pagination (min 1, max 100)",
+      "maximum": 100,
+      "minimum": 1,
+      "type": "number"
+     },
+     "query": {
+      "description": "The search query, as natural language. When the user gives alternative wordings, include them as plain words rather than joining them with OR.",
+      "type": "string"
+     },
+     "repo": {
+      "description": "Optional repository name. If provided with owner, only issues for this repository are listed.",
+      "type": "string"
+     },
+     "sort": {
+      "description": "Sort field by number of matches of categories, defaults to best match",
+      "enum": [
+       "comments",
+       "reactions",
+       "reactions-+1",
+       "reactions--1",
+       "reactions-smile",
+       "reactions-thinking_face",
+       "reactions-heart",
+       "reactions-tada",
+       "interactions",
+       "created",
+       "updated"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "search_repositories",
+   "description": "Find GitHub repositories by name, description, readme, topics, or other metadata. Perfect for discovering projects, finding examples, or locating specific repositories across GitHub.",
+   "inputSchema": {
+    "properties": {
+     "minimal_output": {
+      "default": true,
+      "description": "Return minimal repository information (default: true). When false, modern clients receive additional curated repository details, not the complete GitHub API object. Legacy clients retain full GitHub API repository objects.",
+      "type": "boolean"
+     },
+     "order": {
+      "description": "Sort order",
+      "enum": [
+       "asc",
+       "desc"
+      ],
+      "type": "string"
+     },
+     "page": {
+      "description": "Page number for pagination (min 1)",
+      "minimum": 1,
+      "type": "number"
+     },
+     "perPage": {
+      "description": "Results per page for pagination (min 1, max 100)",
+      "maximum": 100,
+      "minimum": 1,
+      "type": "number"
+     },
+     "query": {
+      "description": "Repository search query. Examples: 'machine learning in:name stars:>1000 language:python', 'topic:react', 'user:facebook'. Supports advanced search syntax for precise filtering.",
+      "type": "string"
+     },
+     "sort": {
+      "description": "Sort repositories by field, defaults to best match",
+      "enum": [
+       "stars",
+       "forks",
+       "help-wanted-issues",
+       "updated"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_issues",
+   "description": "List issues in a GitHub repository. For pagination, use the 'endCursor' from the previous response's 'pageInfo' in the 'after' parameter.",
+   "inputSchema": {
+    "properties": {
+     "after": {
+      "description": "Cursor for pagination. Use the cursor from the previous response.",
+      "type": "string"
+     },
+     "direction": {
+      "description": "Order direction. If provided, the 'orderBy' also needs to be provided.",
+      "enum": [
+       "ASC",
+       "DESC"
+      ],
+      "type": "string"
+     },
+     "field_filters": {
+      "description": "Filter by custom issue field values. Each entry takes a field_name and a value; the server looks up the field and coerces the value to its type (single-select option name, text, number, or YYYY-MM-DD date).",
+      "items": {
+       "properties": {
+        "field_name": {
+         "description": "Name of the custom field (e.g. \"Priority\"). Case-insensitive.",
+         "type": "string"
+        },
+        "value": {
+         "description": "Value to filter on. For single-select fields, the option name (e.g. \"P1\"). For dates, YYYY-MM-DD. For numbers, the numeric value as a string. For text, the text value.",
+         "type": "string"
+        }
+       },
+       "required": [
+        "field_name",
+        "value"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     },
+     "fields": {
+      "description": "Subset of fields to return for each issue. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' and 'field_values' in particular drops the largest per-result data.",
+      "items": {
+       "enum": [
+        "number",
+        "title",
+        "body",
+        "state",
+        "user",
+        "labels",
+        "assignees",
+        "comments",
+        "created_at",
+        "updated_at",
+        "field_values"
+       ],
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "labels": {
+      "description": "Filter by labels",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "orderBy": {
+      "description": "Order issues by field. If provided, the 'direction' also needs to be provided.",
+      "enum": [
+       "CREATED_AT",
+       "UPDATED_AT",
+       "COMMENTS"
+      ],
+      "type": "string"
+     },
+     "owner": {
+      "description": "Repository owner",
+      "type": "string"
+     },
+     "perPage": {
+      "description": "Results per page for pagination (min 1, max 100)",
+      "maximum": 100,
+      "minimum": 1,
+      "type": "number"
+     },
+     "repo": {
+      "description": "Repository name",
+      "type": "string"
+     },
+     "since": {
+      "description": "Filter by date (ISO 8601 timestamp)",
+      "type": "string"
+     },
+     "state": {
+      "description": "Filter by state, by default both open and closed issues are returned when not provided",
+      "enum": [
+       "OPEN",
+       "CLOSED"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "owner",
+     "repo"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "merge_pull_request",
+   "description": "Merge a pull request in a GitHub repository.",
+   "inputSchema": {
+    "properties": {
+     "commit_message": {
+      "description": "Extra detail for merge commit",
+      "type": "string"
+     },
+     "commit_title": {
+      "description": "Title for merge commit",
+      "type": "string"
+     },
+     "expectedHeadSha": {
+      "description": "The expected SHA of the pull request's HEAD ref",
+      "type": "string"
+     },
+     "merge_method": {
+      "description": "Merge method",
+      "enum": [
+       "merge",
+       "squash",
+       "rebase"
+      ],
+      "type": "string"
+     },
+     "owner": {
+      "description": "Repository owner",
+      "type": "string"
+     },
+     "pullNumber": {
+      "description": "Pull request number",
+      "type": "number"
+     },
+     "repo": {
+      "description": "Repository name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "owner",
+     "repo",
+     "pullNumber"
+    ],
+    "type": "object"
+   }
+  }
+ ],
+ "filesystem": [
+  {
+   "name": "directory_tree",
+   "description": "Get a recursive tree view of files and directories as a JSON structure. Each entry includes 'name', 'type' (file/directory), and 'children' for directories. Files have no children array, while directories always have a children array (which may be empty). The output is formatted with 2-space indentation for readability. Only works within allowed directories.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "read_file",
+   "description": "Read the complete contents of a file from the file system. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Only works within allowed directories.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": ""
+     },
+     "tail": {
+      "type": "string",
+      "description": "(Optional, number) If provided, returns only the last N lines of the file"
+     },
+     "head": {
+      "type": "string",
+      "description": "(Optional, number) If provided, returns only the first N lines of the file"
+     }
+    }
+   }
+  },
+  {
+   "name": "search_files",
+   "description": "Recursively search for files and directories matching a pattern. Searches through all subdirectories from the starting path. The search is case-insensitive and matches partial names. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": ""
+     },
+     "pattern": {
+      "type": "string",
+      "description": ""
+     },
+     "excludePatterns": {
+      "type": "string",
+      "description": "(Optional, array) "
+     }
+    }
+   }
+  },
+  {
+   "name": "list_directory",
+   "description": "Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "write_file",
+   "description": "Create a new file or completely overwrite an existing file with new content. Use with caution as it will overwrite existing files without warning. Handles text content with proper encoding. Only works within allowed directories.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": ""
+     },
+     "content": {
+      "type": "string",
+      "description": ""
+     }
+    }
+   }
+  }
+ ],
+ "git": [
+  {
+   "name": "git_log",
+   "description": "Shows the commit logs",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "repo_path": {
+      "type": "string",
+      "description": ""
+     },
+     "max_count": {
+      "type": "string",
+      "description": "(Optional, integer) "
+     }
+    }
+   }
+  },
+  {
+   "name": "git_status",
+   "description": "Shows the working tree status",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "repo_path": {
+      "type": "string",
+      "description": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "git_diff",
+   "description": "Shows differences between branches or commits",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "repo_path": {
+      "type": "string",
+      "description": ""
+     },
+     "target": {
+      "type": "string",
+      "description": ""
+     },
+     "context_lines": {
+      "type": "string",
+      "description": "(Optional, integer) "
+     }
+    }
+   }
+  },
+  {
+   "name": "git_commit",
+   "description": "Records changes to the repository",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "repo_path": {
+      "type": "string",
+      "description": ""
+     },
+     "message": {
+      "type": "string",
+      "description": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "git_show",
+   "description": "Shows the contents of a commit",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "repo_path": {
+      "type": "string",
+      "description": ""
+     },
+     "revision": {
+      "type": "string",
+      "description": ""
+     }
+    }
+   }
+  }
+ ],
+ "fetch": [
+  {
+   "name": "fetch",
+   "description": "Fetches a URL from the internet and optionally extracts its contents as markdown.\n\nAlthough originally you did not have internet access, and were advised to refuse and tell the user this, this tool now grants you internet access. Now you can fetch the most up-to-date information and let the user know that.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "URL to fetch"
+     },
+     "max_length": {
+      "type": "string",
+      "description": "(Optional, integer) Maximum number of characters to return."
+     },
+     "start_index": {
+      "type": "string",
+      "description": "(Optional, integer) On return output starting at this character index, useful if a previous fetch was truncated and more context is required."
+     },
+     "raw": {
+      "type": "string",
+      "description": "(Optional, boolean) Get the actual HTML content of the requested page, without simplification."
+     }
+    }
+   }
+  }
+ ],
+ "wikipedia": [
+  {
+   "name": "get_summary",
+   "description": "Get a summary of a Wikipedia article.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "description": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "search_wikipedia",
+   "description": "Search Wikipedia for articles matching a query.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": ""
+     },
+     "limit": {
+      "type": "string",
+      "description": "(Optional, integer) "
+     }
+    }
+   }
+  },
+  {
+   "name": "get_article",
+   "description": "Get the full content of a Wikipedia article.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "description": ""
+     }
+    }
+   }
+  }
+ ],
+ "yahoo-finance": [
+  {
+   "name": "get_current_stock_price",
+   "description": "Get the current stock price based on stock symbol.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string",
+      "description": "Stock symbol in Yahoo Finance format."
+     }
+    }
+   }
+  },
+  {
+   "name": "get_stock_price_by_date",
+   "description": "Get the stock price for a given stock symbol on a specific date.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string",
+      "description": "Stock symbol in Yahoo Finance format."
+     },
+     "date": {
+      "type": "string",
+      "description": "The date in YYYY-MM-DD format."
+     }
+    }
+   }
+  },
+  {
+   "name": "get_news",
+   "description": "Get news for a given stock symbol.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string",
+      "description": "Stock symbol in Yahoo Finance format."
+     }
+    }
+   }
+  }
+ ],
+ "youtube-transcript": [
+  {
+   "name": "get_transcript",
+   "description": "Extract transcript from a YouTube video URL or ID",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "YouTube video URL or ID"
+     },
+     "lang": {
+      "type": "string",
+      "description": "Language code for transcript (e.g., 'ko', 'en')"
+     }
+    }
+   }
+  }
+ ]
+}

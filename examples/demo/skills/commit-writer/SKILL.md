@@ -5,4 +5,4 @@ description: Write clear git commit messages from the staged changes. Use when t
 
 # commit-writer
 
-(Example skill written for the skillcheck demo. Its body is never shown to agents during a run.)
+(Example skill written for the fittingroom demo. Its body is never shown to agents during a run.)

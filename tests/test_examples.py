@@ -8,7 +8,7 @@ from types import SimpleNamespace as NS
 import pytest
 from conftest import ROOT
 
-from skillcheck.agent_api import AgentCatalog, RunContext
+from fittingroom.agent_api import AgentCatalog, RunContext
 
 
 def load(name):

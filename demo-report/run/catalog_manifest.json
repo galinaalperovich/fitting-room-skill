@@ -1,0 +1,277 @@
+{
+ "n_skills": 30,
+ "n_tools": 30,
+ "items": [
+  {
+   "id": "skill:ab-testing",
+   "description_sha256": "6359e87dc75fa796c06db96441022b4bc7b3d799fa0667348f38fea67e78ee4c",
+   "listing_chars": 119
+  },
+  {
+   "id": "skill:animate",
+   "description_sha256": "7b49481b304d8fa724bc0cc49c92551020c4d1bf1fab6125540a0d28d858e1c2",
+   "listing_chars": 472
+  },
+  {
+   "id": "skill:animation-performance",
+   "description_sha256": "1604d98c13f6d32021d1140040ae2e8490c38339965dbcdfd9ca0d8a9ebc15e2",
+   "listing_chars": 117
+  },
+  {
+   "id": "skill:apple-design",
+   "description_sha256": "2df22e1704d273feebe8259048342654f24755e0075abadd801b7c7957afe9a3",
+   "listing_chars": 124
+  },
+  {
+   "id": "skill:churn-prevention",
+   "description_sha256": "11f6a1d2061a0614a0843eff7451a934ad4efd4e3f563d12daedf026aa3ea570",
+   "listing_chars": 225
+  },
+  {
+   "id": "skill:code-review-and-quality",
+   "description_sha256": "6f851d040cf97609ce5c9313e6f67dda1e542e2c226a9b07713904fd168c5242",
+   "listing_chars": 237
+  },
+  {
+   "id": "skill:cold-email",
+   "description_sha256": "37889fae4953aaa56c28b52ca6f71e81fb0217b35d5d9c02b3dba7ccbfac4f4d",
+   "listing_chars": 211
+  },
+  {
+   "id": "skill:copywriting",
+   "description_sha256": "b770242f987f539fab8bdec1ad0665bcc3f3527693bb9e0613058269e6e5742e",
+   "listing_chars": 478
+  },
+  {
+   "id": "skill:defuddle",
+   "description_sha256": "e47a7828597e70511e2c9de8c9592a6c3e5c8622daa317b84c11f5b9b565c5e3",
+   "listing_chars": 260
+  },
+  {
+   "id": "skill:diagnosing-bugs",
+   "description_sha256": "b78755b7df92745190a4ede0855094538318dbc93e66387eb9410c7fc6c5e10d",
+   "listing_chars": 156
+  },
+  {
+   "id": "skill:doubt-driven-development",
+   "description_sha256": "2e0a999b0938d9ffd9cae0133f97b98ca5e39a6c814461eabdf82690d4f093cd",
+   "listing_chars": 91
+  },
+  {
+   "id": "skill:frontend-ui-engineering",
+   "description_sha256": "531e34212be8d67a594d20c00ba4eb8134d191ff11164a444f7a1a2d1ee4222e",
+   "listing_chars": 240
+  },
+  {
+   "id": "skill:grill-me",
+   "description_sha256": "11070b4d380cead93dbe0b58737899f96eaf05b886fb4805b95c764c0d40baef",
+   "listing_chars": 51
+  },
+  {
+   "id": "skill:handoff",
+   "description_sha256": "ca459f68b5f4d982a5cab8afb4f3e000c928ca70a4dc7079277821560da8beea",
+   "listing_chars": 86
+  },
+  {
+   "id": "skill:humanizer",
+   "description_sha256": "19b508ad873c9c57882cee19be165c3cb394f30fda0f69269f0e5c15956eb12e",
+   "listing_chars": 297
+  },
+  {
+   "id": "skill:interview-me",
+   "description_sha256": "75664162a57b4eb57b6aaa028a5bb4dd9757c72196914a8e69e5813b8f4aa5ce",
+   "listing_chars": 139
+  },
+  {
+   "id": "skill:json-canvas",
+   "description_sha256": "023efac9bb033e4057af4002d2250ac945b2c1704d1ca5b18fa00e7334b33ade",
+   "listing_chars": 225
+  },
+  {
+   "id": "skill:marketing-ideas",
+   "description_sha256": "888e5f9af27e532085a8203d2a23046ccbea8c59ec821650726dcb39b1f563d9",
+   "listing_chars": 142
+  },
+  {
+   "id": "skill:obsidian-markdown",
+   "description_sha256": "a20ba3403fe5d0b89705c77d7702fbe743ef42bf6131c7c7fc415da36b95dcf3",
+   "listing_chars": 262
+  },
+  {
+   "id": "skill:onboarding",
+   "description_sha256": "acd6a80980c2a1eb9184670cb2c4dbc6e2700772744e0063dc2ff9029dc93bfc",
+   "listing_chars": 112
+  },
+  {
+   "id": "skill:product-marketing",
+   "description_sha256": "2057ccbf223ee26a856c9c7c672fb1c3de57babc8129d56d3cd5d749f43784c6",
+   "listing_chars": 81
+  },
+  {
+   "id": "skill:public-relations",
+   "description_sha256": "1c5a0c0130aaa631a4ff116d6c0f7c2c74ce8d11f06183dd09e4556d17a13d54",
+   "listing_chars": 137
+  },
+  {
+   "id": "skill:remove-animations",
+   "description_sha256": "621c73a66e5415f113cba395e60d43f8c98ed4bb4e39773bb17d66711a4f4ede",
+   "listing_chars": 115
+  },
+  {
+   "id": "skill:review-animations",
+   "description_sha256": "eca80908a8d804f6fdb29d04a6ebf24080756d70f4d8a5ba9ac1f5490c12f940",
+   "listing_chars": 111
+  },
+  {
+   "id": "skill:security-and-hardening",
+   "description_sha256": "8a044a7fc409bc429da4a9b920a601fdb6f9a40c21b1149904e68acb4106b4ef",
+   "listing_chars": 600
+  },
+  {
+   "id": "skill:seo-audit",
+   "description_sha256": "bc26aa95b7dfcfe5b2a41006b7d5a45737a3907155903184aa166ad131a38686",
+   "listing_chars": 405
+  },
+  {
+   "id": "skill:spec-driven-development",
+   "description_sha256": "6e122d74dbe2e23b8612d44e4c67be03bac59dbb02cfcdd12e503a2fdee80d2f",
+   "listing_chars": 202
+  },
+  {
+   "id": "skill:tdd",
+   "description_sha256": "58ff584d9462495638cc6513449398700d3e3599946d39cb0643cd50b5e6ddb6",
+   "listing_chars": 149
+  },
+  {
+   "id": "skill:teach",
+   "description_sha256": "c5209685860a014628764bef192a382c45c860737176ec2215fedbcc7024bce3",
+   "listing_chars": 61
+  },
+  {
+   "id": "skill:test-driven-development",
+   "description_sha256": "414df657b11c0f99f59b36e9d228954b18fa3791e412b25ccc59b64f6ff0d64b",
+   "listing_chars": 121
+  },
+  {
+   "id": "tool:fetch.fetch",
+   "definition_sha256": "e892a2eaf8e887ab9b4f798a8c944ccc0917dbf39fda8659b1f4cd7f7b12cdb3"
+  },
+  {
+   "id": "tool:filesystem.directory_tree",
+   "definition_sha256": "6a74411fd13414007ef1e1028c26ddce3d99f6f81dacabae188a4d06e0dc39bd"
+  },
+  {
+   "id": "tool:filesystem.list_directory",
+   "definition_sha256": "f69ebd3f157d8588274c06bbf1197e0e872cbb11cc4cb5c243def445f2fea5ec"
+  },
+  {
+   "id": "tool:filesystem.read_file",
+   "definition_sha256": "84fed6661393d734bd854fb186bc1a35ff1c7c692bce2412a0d75d021ec92590"
+  },
+  {
+   "id": "tool:filesystem.search_files",
+   "definition_sha256": "95c40fa35e8f4f72b76ab95512a7b6d3c144975cb6210990e1f97a36964a9d13"
+  },
+  {
+   "id": "tool:filesystem.write_file",
+   "definition_sha256": "13e3ba1b524b6f12b23ec84dbb633f8e5cb0f7b4b1fb005dc7616fd9aa4dc32f"
+  },
+  {
+   "id": "tool:git.git_commit",
+   "definition_sha256": "3a2c0e5252a813209f43ea237e26b644e227656a2c2cf9ee515ff43eaf12df02"
+  },
+  {
+   "id": "tool:git.git_diff",
+   "definition_sha256": "1e72db845658ad4415f8fefdbc4cdfa0a6bfb4f938cfeb1779a76293d300e789"
+  },
+  {
+   "id": "tool:git.git_log",
+   "definition_sha256": "520f9c5917cec9b3de04a215a9c0197c8aab6a3376638be851809d4e1600c596"
+  },
+  {
+   "id": "tool:git.git_show",
+   "definition_sha256": "14479c2bf2a56c8f546af33a04e03fe56c14df69771c5fc41ad40320ffc8c078"
+  },
+  {
+   "id": "tool:git.git_status",
+   "definition_sha256": "10487c0f866294ac311339c1b3b5dd4af94c2ee1927d33feb6410051de39ddee"
+  },
+  {
+   "id": "tool:github.add_issue_comment",
+   "definition_sha256": "c38a283d4818e4d52fc1c54870c6ff6c0be8937e655127daadeeb8d653ca81d5"
+  },
+  {
+   "id": "tool:github.create_branch",
+   "definition_sha256": "8f73a18bb9e454b768be53ff0e7c62e9c86744aced1db5b06f7e753af2b9885b"
+  },
+  {
+   "id": "tool:github.create_issue",
+   "definition_sha256": "273338c1f9515af2e8196c9631cfd1c7bb724e5817ee0b2ae839124df3cfc19d"
+  },
+  {
+   "id": "tool:github.create_pull_request",
+   "definition_sha256": "f75ca476a178df0665423d39e79b4d8a02f44d74d877993d119f838b16862fcf"
+  },
+  {
+   "id": "tool:github.get_file_contents",
+   "definition_sha256": "23f4637f0196c2b1e21012cd7151227a3b7ece026af9665a232b4b0e92a76757"
+  },
+  {
+   "id": "tool:github.list_issues",
+   "definition_sha256": "933c731d73a1247cbcf2289612cb52f6711aeb4bf814720d949bf14f1181c75b"
+  },
+  {
+   "id": "tool:github.list_notifications",
+   "definition_sha256": "9daa2808fe7f1eedf7e7952f26d722772cc1d4633c5b17244487d9f0f3fdf8e9"
+  },
+  {
+   "id": "tool:github.list_pull_requests",
+   "definition_sha256": "367433fd36f3cf1027674c0b43db14bb0c32f7333553ca7ff0c75a381582f2d3"
+  },
+  {
+   "id": "tool:github.merge_pull_request",
+   "definition_sha256": "88e54b19aa06e0e9f651acae8dae3e84470ec41c7a718efa8cc49b049c6aa963"
+  },
+  {
+   "id": "tool:github.search_code",
+   "definition_sha256": "2fadf2dd9bef4a2cf48a5fce2ef703a9298f6091fb83198096483de40bb5076d"
+  },
+  {
+   "id": "tool:github.search_issues",
+   "definition_sha256": "a143bbdeaf92efb0aa6fb51dcff12df12ac4bf11d07a24ce2fe6f1fa56814392"
+  },
+  {
+   "id": "tool:github.search_repositories",
+   "definition_sha256": "26b9c4a746df1ee25a33c2c33559c6331f9a3fbf953ff2b2dd41ae101d07f0f7"
+  },
+  {
+   "id": "tool:wikipedia.get_article",
+   "definition_sha256": "9697770eb9e19a1330b87ba80e86f8c7ba903f9197e8dbb1457957236a27352d"
+  },
+  {
+   "id": "tool:wikipedia.get_summary",
+   "definition_sha256": "65cbb3ce63b2bfc4fa2c734a9ec63785b27f014a56e5efa647da3d866b67e783"
+  },
+  {
+   "id": "tool:wikipedia.search_wikipedia",
+   "definition_sha256": "412da4c3ae96c380a301f41e41eceb0b2528d25b953b55cd7acd019a59efb56c"
+  },
+  {
+   "id": "tool:yahoo-finance.get_current_stock_price",
+   "definition_sha256": "260fa629f35db9ca89aba3c47bf75f768a092aceb3b26df74671a56330bfd7ab"
+  },
+  {
+   "id": "tool:yahoo-finance.get_news",
+   "definition_sha256": "d85b23e3ba278f754c7c5cd49af209f20d9e859b01848b8ef7f15275bbbc1a0d"
+  },
+  {
+   "id": "tool:yahoo-finance.get_stock_price_by_date",
+   "definition_sha256": "d3e319838d8324d44cbf9cf0e8d1db2d9752e35d6a242d85f59f856938fbaaa9"
+  },
+  {
+   "id": "tool:youtube-transcript.get_transcript",
+   "definition_sha256": "644d580f022427e63b02989e57f2df11968f1377a10c84db56fb19ecb2eab425"
+  }
+ ],
+ "sha256": "bdd6df787f2c5900428ab180b511e7c0ca0f636da66024446ada85783f015617"
+}

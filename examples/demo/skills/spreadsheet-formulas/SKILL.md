@@ -5,4 +5,4 @@ description: Create and edit Excel or CSV spreadsheets with formulas, pivot tabl
 
 # spreadsheet-formulas
 
-(Example skill written for the skillcheck demo. Its body is never shown to agents during a run.)
+(Example skill written for the fittingroom demo. Its body is never shown to agents during a run.)

@@ -1,0 +1,7 @@
+config,requests,condition,installed,k,n,rate,wilson_lo,wilson_hi,n_requests,ci_lo,ci_hi,ci_method,first_batch_k,first_batch_rate,turn_limited,turn_limited_with_target,target_not_exposed
+claude-code/haiku/t4,all,alone,1,52,60,0.866667,0.758346,0.93086,60,0.783333,0.95,"request-cluster bootstrap (B=2000, seed=20261120)",52,0.866667,9,8,0
+claude-code/haiku/t4,all,full,60,43,60,0.716667,0.592325,0.814933,60,0.6,0.833333,"request-cluster bootstrap (B=2000, seed=20261120)",41,0.683333,15,13,0
+claude-code/haiku/t4,skill,alone,1,24,30,0.8,0.62694,0.90495,30,0.633333,0.933333,"request-cluster bootstrap (B=2000, seed=20261120)",24,0.8,3,2,0
+claude-code/haiku/t4,skill,full,60,16,30,0.533333,0.36142,0.697679,30,0.366667,0.7,"request-cluster bootstrap (B=2000, seed=20261120)",16,0.533333,4,2,0
+claude-code/haiku/t4,tool,alone,1,28,30,0.933333,0.786762,0.981523,30,0.833333,1.0,"request-cluster bootstrap (B=2000, seed=20261120)",28,0.933333,6,6,0
+claude-code/haiku/t4,tool,full,60,27,30,0.9,0.743786,0.965401,30,0.8,1.0,"request-cluster bootstrap (B=2000, seed=20261120)",25,0.833333,11,11,0

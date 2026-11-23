@@ -1,0 +1,506 @@
+"""Plan and execute runs: same frozen requests under each condition, raw logs, resume, spend cap.
+
+Conditions (applied per request, so pairs share the request):
+  alone   only the request's target component is installed (negative controls are skipped here)
+  nN      the target plus N-1 others, taken in a fixed seeded order (nested: n20 is inside n200)
+  full    the whole catalog
+Order of execution is shuffled with the seed, so conditions are interleaved in time.
+
+Retry rule (as in the study): a job's result is its first attempt without an infrastructure failure;
+attempts are never chosen by outcome. Re-running the same command resumes and retries only
+infrastructure failures (timeouts, rate limits, harness errors).
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import hashlib
+import json
+import os
+import platform
+import random
+import re
+import shutil
+import sys
+import tempfile
+import threading
+import time
+from collections import defaultdict
+from typing import Dict, List, Optional, Tuple
+
+from . import __version__
+from .adapters import build_index
+from .adapters.base import TERMINATIONS_INFRA, finalize_termination, read_raw, run_logged
+from .audit import CHARS_PER_TOKEN
+from .catalog import Catalog, canonical_json, sha256_text
+from .cost import Ledger, estimate_per_run, price_for, cost_from_usage
+from .score import score
+from .workspace import read_server_calls, read_server_connections, stub_texts, write_mcp, write_skills
+
+RUN_SCHEMA = "fittingroom.run/1"
+HOME = os.path.expanduser("~")
+
+
+# --------------------------------------------------------------------------- conditions
+def parse_conditions(text: str) -> List[str]:
+    out = []
+    for c in [x.strip().lower() for x in text.split(",") if x.strip()]:
+        if c in ("alone", "full", "none"):
+            out.append(c)
+        elif re.match(r"^n?\d+$", c):
+            out.append("n%d" % int(c.lstrip("n")))
+        else:
+            raise ValueError("unknown condition %r (use alone, full, none or a number such as 20)" % c)
+    return sort_conditions(sorted(set(out)))
+
+
+def condition_rank(c: str) -> Tuple[int, int]:
+    if c == "none":
+        return (0, 0)
+    if c == "alone":
+        return (1, 0)
+    if c.startswith("n"):
+        return (2, int(c[1:]))
+    return (3, 0)
+
+
+def sort_conditions(cs) -> List[str]:
+    return sorted(cs, key=condition_rank)
+
+
+def filler_order(catalog: Catalog, seed: int) -> List[str]:
+    ids = sorted(catalog.ids)
+    random.Random(seed).shuffle(ids)
+    return ids
+
+
+def components_for(condition: str, request: dict, catalog: Catalog, order: List[str]) -> Optional[List[str]]:
+    target = request.get("target")
+    if condition == "none":
+        return []
+    if condition == "alone":
+        if not target:
+            return None  # negatives have no 'alone'
+        return [target]
+    if condition == "full":
+        return list(catalog.ids)
+    n = int(condition[1:])
+    base = [target] if target else []
+    rest = [c for c in order if c != target]
+    return base + rest[: max(0, n - len(base))]
+
+
+# --------------------------------------------------------------------------- helpers
+def slug(s: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", s).strip("_")[:80]
+
+
+def file_sha256(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def scrub_home(obj):
+    """Replace the home folder in paths with '~' (raw headers and plans are meant to be shareable)."""
+    if isinstance(obj, str):
+        return obj.replace(HOME, "~") if HOME and HOME != "/" else obj
+    if isinstance(obj, list):
+        return [scrub_home(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: scrub_home(v) for k, v in obj.items()}
+    return obj
+
+
+def now() -> str:
+    return _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
+
+
+# --------------------------------------------------------------------------- the run
+class Runner:
+    def __init__(self, out_dir: str, catalog: Catalog, requests_doc: dict, requests_path: str, adapters: list,
+                 conditions: List[str], reps: int = 1, seed: int = 20261120, stub_style: str = "neutral",
+                 parallel: int = 4, max_spend_usd: Optional[float] = 10.0, allow_paid: bool = False,
+                 est_override: Optional[Tuple[float, float]] = None, stop_on_rate_limit: bool = True,
+                 keep_workspaces: bool = False, limit: Optional[int] = None, prices: Optional[dict] = None,
+                 audit: Optional[dict] = None, log=print):
+        self.out = out_dir
+        self.catalog = catalog
+        self.req_doc = requests_doc
+        self.req_path = requests_path
+        self.requests = {r["id"]: r for r in requests_doc["requests"]}
+        self.adapters = {a.config_id(): a for a in adapters}
+        if len(self.adapters) != len(adapters):
+            raise ValueError("two adapters share a configuration id")
+        self.conditions = conditions
+        self.reps = reps
+        self.seed = seed
+        self.stubs = stub_texts(stub_style)
+        self.parallel = max(1, parallel)
+        self.cap = max_spend_usd
+        self.allow_paid = allow_paid
+        self.est_override = est_override
+        self.stop_on_rate_limit = stop_on_rate_limit
+        self.keep = keep_workspaces
+        self.limit = limit
+        self.prices = prices
+        self.audit = audit
+        self.log = log
+        self.order = filler_order(catalog, seed)
+        self.index = build_index(catalog)
+        self.lock = threading.Lock()
+        self.stop_reason: Optional[str] = None
+        self.observed: Dict[Tuple[str, str], List[float]] = defaultdict(list)
+
+    # ---- planning
+    def jobs(self) -> Tuple[List[dict], List[dict]]:
+        jobs, skipped = [], []
+        for cfg in self.adapters:
+            for cond in self.conditions:
+                for rid, r in self.requests.items():
+                    if r.get("target") and self.catalog.get(r["target"]) is None:
+                        skipped.append({"request_id": rid, "reason": "target %s not in catalog" % r["target"]}); continue
+                    comps = components_for(cond, r, self.catalog, self.order)
+                    if comps is None:
+                        continue
+                    for rep in range(self.reps):
+                        jobs.append({"config": cfg, "condition": cond, "request_id": rid, "rep": rep})
+        uniq_skipped = {s["request_id"]: s for s in skipped}
+        random.Random(self.seed).shuffle(jobs)
+        return jobs, list(uniq_skipped.values())
+
+    def condition_sizes(self) -> Dict[str, int]:
+        n = len(self.catalog.ids)
+        out = {}
+        for c in self.conditions:
+            out[c] = {"none": 0, "alone": 1, "full": n}.get(c) if not c.startswith("n") else min(int(c[1:]), n)
+        return out
+
+    def fingerprint(self) -> dict:
+        return {"seed": self.seed, "conditions": self.conditions, "reps": self.reps,
+                "stub_sha256": [self.stubs["skill_body_sha256"], self.stubs["tool_result_sha256"]],
+                "requests_sha256": self.req_doc["sha256"], "catalog_sha256": self.catalog.manifest()["sha256"],
+                "configs": sorted(self.adapters)}
+
+    def plan(self) -> dict:
+        jobs, skipped = self.jobs()
+        return {"schema": "fittingroom.plan/1", "created": now(), "fittingroom_version": __version__,
+                "python": platform.python_version(), "platform": platform.platform(terse=True),
+                "fingerprint": self.fingerprint(), "conditions": self.conditions, "condition_sizes": self.condition_sizes(),
+                "reps": self.reps, "seed": self.seed, "filler_order_sha256": sha256_text(canonical_json(self.order)),
+                "stubs": self.stubs,
+                "requests": {"path": os.path.basename(self.req_path), "sha256": self.req_doc["sha256"],
+                             "n": len(self.requests), "source": self.req_doc.get("source"),
+                             "kinds": _count(r["kind"] for r in self.requests.values())},
+                "catalog": {"sha256": self.catalog.manifest()["sha256"], "n_skills": len(self.catalog.skills),
+                            "n_tools": len(self.catalog.tools)},
+                "configs": {cid: dict(a.describe(), harness_version=a.version()) for cid, a in self.adapters.items()},
+                "n_jobs": len(jobs), "skipped_requests": skipped, "spend_cap_usd": self.cap,
+                "selection_label": "selection within the observation window, not answer quality"}
+
+    def estimate(self) -> dict:
+        """Dry-run estimate: runs and cost per configuration x condition."""
+        jobs, skipped = self.jobs()
+        n_by = defaultdict(int)
+        for j in jobs:
+            n_by[(j["config"], j["condition"])] += 1
+        sizes = self.condition_sizes()
+        listing_full = sum(len(s.name) + len(s.listing_text) + 4 for s in self.catalog.skills) // CHARS_PER_TOKEN
+        tools_full = sum(len(canonical_json(t.definition())) for t in self.catalog.tools) // CHARS_PER_TOKEN
+        rows, lo_t, hi_t, unknown = [], 0.0, 0.0, False
+        for (cfg, cond), n in sorted(n_by.items(), key=lambda kv: (kv[0][0], condition_rank(kv[0][1]))):
+            a = self.adapters[cfg]
+            frac = (sizes[cond] / max(1, len(self.catalog.ids)))
+            lo, hi, basis = estimate_per_run(a.name, getattr(a, "model", None), int(listing_full * frac),
+                                             int(tools_full * frac), self.prices, self.est_override)
+            if lo is None:
+                unknown = True
+            else:
+                lo_t += lo * n; hi_t += hi * n
+            rows.append({"config": cfg, "condition": cond, "installed": sizes[cond], "runs": n,
+                         "usd_per_run": None if lo is None else [lo, hi],
+                         "usd_total": None if lo is None else [round(lo * n, 2), round(hi * n, 2)], "basis": basis})
+        ex_cmd = None
+        if jobs:
+            j = jobs[0]
+            a = self.adapters[j["config"]]
+            demo_servers = {"<server>": {"command": "python3", "args": ["-I", "stub_mcp_server.py", "<server>", "<tools.json>"]}}
+            with tempfile.TemporaryDirectory(prefix="fittingroom-dry-") as tmp:
+                cmd, _, _ = a.command(self.requests[j["request_id"]]["text"], "<tmp>/ws", tmp,
+                                      demo_servers if (self.catalog.tools and a.layout) else {},
+                                      {"catalog": {}, "stubs": self.stubs})
+                ex_cmd = [c.replace(tmp, "<tmp>/cfg") for c in scrub_home(cmd)]
+        return {"runs": len(jobs), "rows": rows, "usd_total": None if unknown else [round(lo_t, 2), round(hi_t, 2)],
+                "cost_unknown_for_some": unknown, "cap_usd": self.cap, "example_command": ex_cmd, "skipped_requests": skipped,
+                "paid_configs": [c for c, a in self.adapters.items() if a.paid]}
+
+    # ---- execution
+    def _est_for(self, cfg: str, cond: str) -> float:
+        obs = self.observed.get((cfg, cond)) or []
+        if len(obs) >= 3:
+            return 1.25 * max(obs)
+        a = self.adapters[cfg]
+        sizes = self.condition_sizes()
+        frac = sizes[cond] / max(1, len(self.catalog.ids))
+        listing = sum(len(s.name) + len(s.listing_text) + 4 for s in self.catalog.skills) // CHARS_PER_TOKEN
+        tools = sum(len(canonical_json(t.definition())) for t in self.catalog.tools) // CHARS_PER_TOKEN
+        lo, hi, _ = estimate_per_run(a.name, getattr(a, "model", None), int(listing * frac), int(tools * frac),
+                                     self.prices, self.est_override)
+        return hi if hi is not None else 0.0
+
+    def run(self) -> dict:
+        paid = [c for c, a in self.adapters.items() if a.paid]
+        if paid and not self.allow_paid:
+            raise SystemExit("%s is billed per token. Re-run with --allow-paid and an explicit --max-spend-usd." % ", ".join(paid))
+        if paid and self.cap is None:
+            raise SystemExit("paid configurations need a hard cap: --max-spend-usd")
+        for c in paid:
+            a = self.adapters[c]
+            if a.name == "codex" and price_for(a.model or "gpt-6-astra", self.prices or {}) is None and not self.est_override:
+                raise SystemExit("no price for model %r, so the cap cannot be enforced; pass --prices" % a.model)
+            if not self.est_override and estimate_per_run(a.name, getattr(a, "model", None), prices=self.prices)[1] is None:
+                raise SystemExit("%s: no cost estimate for a run, so the cap cannot reserve budget; pass --est-cost-per-run LOW,HIGH" % c)
+        os.makedirs(os.path.join(self.out, "raw"), exist_ok=True)  # only after the paid/cap checks passed
+        plan_path = os.path.join(self.out, "plan.json")
+        plan = self.plan()
+        if os.path.exists(plan_path):
+            old = json.load(open(plan_path, encoding="utf-8"))
+            if old.get("fingerprint") != plan["fingerprint"]:
+                raise SystemExit("%s holds a different experiment (requests, catalog, conditions, seed, stubs or configs "
+                                 "changed). Use a new --out folder." % self.out)
+            plan = old
+        else:
+            with open(plan_path, "w", encoding="utf-8") as fh:
+                json.dump(scrub_home(plan), fh, indent=1)
+            shutil.copyfile(self.req_path, os.path.join(self.out, "requests.frozen.json"))
+            with open(os.path.join(self.out, "catalog_manifest.json"), "w", encoding="utf-8") as fh:
+                json.dump(self.catalog.manifest(), fh, indent=1)
+            with open(os.path.join(self.out, "catalog.json"), "w", encoding="utf-8") as fh:
+                json.dump(self.catalog.to_job_dict(), fh)  # exactly the metadata the agents were shown
+            if self.audit is not None:
+                with open(os.path.join(self.out, "audit.json"), "w", encoding="utf-8") as fh:
+                    json.dump(scrub_home(self.audit), fh, indent=1)
+
+        runs_path = os.path.join(self.out, "runs.jsonl")
+        done, attempts = set(), defaultdict(int)
+        if os.path.exists(runs_path):
+            for line in open(runs_path, encoding="utf-8"):
+                r = json.loads(line)
+                key = (r["config"], r["condition"], r["request_id"], r["rep"])
+                attempts[key] += 1
+                if not r["infra_fail"]:
+                    done.add(key)
+                if r["cost_usd"] is not None and not r["infra_fail"]:
+                    self.observed[(r["config"], r["condition"])].append(r["cost_usd"])
+        jobs, _ = self.jobs()
+        todo = [j for j in jobs if (j["config"], j["condition"], j["request_id"], j["rep"]) not in done]
+        if self.limit is not None:
+            todo = todo[: self.limit]
+        ledger = Ledger(os.path.join(self.out, "ledger.jsonl"), self.cap)
+        self.log("%d jobs planned, %d already done, %d to run now; spent so far $%.4f (cap %s)"
+                 % (len(jobs), len(done), len(todo), ledger.spent, "none" if self.cap is None else "$%.2f" % self.cap))
+        out_fh = open(runs_path, "a", encoding="utf-8")
+        it = iter(todo)
+        counter = {"n": 0}
+        results = []
+
+        def worker():
+            while True:
+                with self.lock:
+                    if self.stop_reason:
+                        return
+                    try:
+                        j = next(it)
+                    except StopIteration:
+                        return
+                    est = self._est_for(j["config"], j["condition"])
+                    if not ledger.try_reserve(est):
+                        self.stop_reason = "spend cap: $%.4f spent + $%.4f reserved + next run up to $%.4f > cap $%.2f" % (
+                            ledger.spent, ledger.reserved, est, self.cap)
+                        return
+                    key = (j["config"], j["condition"], j["request_id"], j["rep"])
+                    attempts[key] += 1
+                    attempt = attempts[key]
+                rec = self.execute(j, attempt)
+                spent = ledger.settle(est, rec["attempt_id"], rec["cost_usd"], rec["cost_basis"], j["config"], j["condition"])
+                with self.lock:
+                    out_fh.write(json.dumps(rec) + "\n"); out_fh.flush()
+                    results.append(rec)
+                    counter["n"] += 1
+                    if rec["cost_usd"] is not None and not rec["infra_fail"]:
+                        self.observed[(j["config"], j["condition"])].append(rec["cost_usd"])
+                    sc = rec["score"]
+                    verdict = "infra:" + rec["termination"] if rec["infra_fail"] else (
+                        ("correct" if sc.get("correct_negative") else "selected-other") if rec["kind"] == "negative" else
+                        ("selected" if sc["selected"] else "missed:" + str(sc["miss_class"])))
+                    self.log("[%d/%d] %s %s %s -> %s (%s) $%s total $%.4f" % (
+                        counter["n"], len(todo), j["config"], j["condition"], j["request_id"], verdict, rec["termination"],
+                        "?" if rec["cost_usd"] is None else "%.4f" % rec["cost_usd"], spent))
+                    if rec["termination"] == "api_error" and self.stop_on_rate_limit:
+                        self.stop_reason = "rate limit or API error in %s (re-run the same command later to resume)" % rec["attempt_id"]
+
+        threads = [threading.Thread(target=worker, daemon=True) for _ in range(self.parallel)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        out_fh.close()
+        summary = {"ran": len(results), "infra_failures": sum(1 for r in results if r["infra_fail"]),
+                   "spent_usd": round(ledger.spent, 4), "stopped": self.stop_reason,
+                   "remaining": len(todo) - len(results)}
+        self.log(json.dumps(summary))
+        return summary
+
+    def execute(self, job: dict, attempt: int) -> dict:
+        a = self.adapters[job["config"]]
+        req = self.requests[job["request_id"]]
+        comps = components_for(job["condition"], req, self.catalog, self.order)
+        sub = self.catalog.subset(comps)
+        attempt_id = "%s__%s__%s__r%d__a%d" % (slug(job["config"]), job["condition"], slug(job["request_id"]), job["rep"], attempt)
+        raw_rel = os.path.join("raw", attempt_id + ".jsonl")
+        raw_path = os.path.join(self.out, raw_rel)
+        tmp = tempfile.mkdtemp(prefix="fittingroom-")
+        ws, cfg = os.path.join(tmp, "ws"), os.path.join(tmp, "cfg")
+        os.makedirs(ws); os.makedirs(cfg)
+        started = now()
+        try:
+            if a.layout:
+                write_skills(ws, sub.skills, a.layout, self.stubs["skill_body"])
+                servers = write_mcp(cfg, sub.tools, self.stubs["tool_result"])
+            else:
+                servers = {}
+            payload = {"catalog": sub.to_job_dict(), "stubs": {"skill_body": self.stubs["skill_body"], "tool_result": self.stubs["tool_result"]}}
+            cmd, env, stdin = a.command(req["text"], ws, cfg, servers, payload)
+            footer = run_logged(cmd, ws, raw_path, env, stdin, timeout=a.timeout,
+                                header_extra={"attempt_id": attempt_id, "condition": job["condition"],
+                                              "request_id": job["request_id"], "fittingroom_version": __version__})
+            _scrub_raw(raw_path)
+            lines = read_raw(raw_path)
+            trace = finalize_termination(a.parse(lines, self.index), footer)
+            server_calls = read_server_calls(cfg)
+            connected = read_server_connections(cfg) if servers else None  # None: no stub servers started
+            a.cleanup(trace)
+        finally:
+            if not self.keep:
+                shutil.rmtree(tmp, ignore_errors=True)
+        exposure = self._exposure(trace, sub, connected)
+        if exposure.get("mcp_failed") and trace.termination in ("completed", "turn_limit"):
+            trace.termination = "exposure_error"
+            trace.error = "MCP server(s) not connected: %s" % exposure["mcp_failed"]
+        cost, basis = trace.cost_usd, trace.cost_basis
+        if cost is None and trace.usage:
+            price = price_for(trace.model_resolved or getattr(a, "model", None) or ("gpt-6-astra" if a.name == "codex" else None),
+                              self.prices or {})
+            if price:
+                cost = round(cost_from_usage(trace.usage, price), 6)
+                basis = "reported usage x list price (%s)" % price.get("source", "price table")
+        sc = score(trace, req, comps)
+        return {
+            "schema": RUN_SCHEMA, "attempt_id": attempt_id, "config": job["config"], "adapter": a.name,
+            "condition": job["condition"], "request_id": job["request_id"], "rep": job["rep"], "attempt": attempt,
+            "kind": req["kind"], "target": req.get("target"), "accept": req["accept"],
+            "lexical_overlap": req.get("lexical_overlap") or [],
+            "n_installed": {"skills": len(sub.skills), "tools": len(sub.tools)},
+            "condition_sha256": sha256_text(canonical_json(sorted(comps))),
+            "raw_log": raw_rel, "raw_sha256": file_sha256(raw_path),
+            "started": started, "duration_s": footer.get("duration_s"),
+            "termination": trace.termination, "infra_fail": trace.termination in TERMINATIONS_INFRA, "error": trace.error,
+            "turn_cap": a.describe().get("turn_cap"), "model_requested": getattr(a, "model", None),
+            "model_resolved": trace.model_resolved, "harness_version": trace.harness_version,
+            "calls": [c.__dict__ for c in trace.calls], "server_calls": server_calls, "exposure": exposure,
+            "score": sc, "usage": trace.usage, "cost_usd": cost, "cost_basis": basis, "info": trace.info,
+        }
+
+    def _exposure(self, trace, sub: Catalog, connected: Optional[List[str]] = None) -> dict:
+        ex = trace.exposed or {}
+        out = {"reported": bool(ex)}
+        expected_servers = {t.server for t in sub.tools}
+        if expected_servers and connected is not None:
+            out["stub_connected"] = list(connected)
+        if ex.get("skills") is not None:
+            seen = set(ex["skills"])
+            expected = [s.name for s in sub.skills]
+            out["skills_listed"] = len(seen)
+            out["installed_missing"] = [n for n in expected if n not in seen]
+            out["extra_skills"] = len(seen - set(expected))
+        if ex.get("mcp_servers") is not None:
+            out["mcp_failed"] = [m["name"] for m in ex["mcp_servers"] if m.get("status") not in ("connected", None)]
+            listed = {m["name"] for m in ex["mcp_servers"]}
+            missing = sorted(expected_servers - listed)
+            if missing:
+                out["mcp_failed"] = sorted(set(out["mcp_failed"]) | set(missing))
+        elif expected_servers and connected is not None and trace.termination in ("completed", "turn_limit"):
+            # the harness does not report MCP status (Codex): a stub server that never served
+            # tools/list was not connected, so the run could not have selected its tools
+            called = {c.name.split(".", 1)[0] for c in trace.calls if c.kind == "tool"}
+            missing = sorted(expected_servers - set(connected) - called)
+            if missing:
+                out["mcp_failed"] = missing
+        if ex.get("line"):
+            out["line"] = ex["line"]
+        return out
+
+
+_IDENTITY: Optional[List[str]] = None
+
+
+def identity_strings() -> List[str]:
+    """The user's own identifiers that an agent may repeat in its output, longest first.
+
+    Claude Code tells the model the signed-in account's email, and an agent drafting an issue or a
+    commit may sign it with that name. Sources, all read locally and never printed: the Claude
+    account email and display name (~/.claude.json), git's global user.email and user.name, the
+    part of each email before the @, and anything in FITTINGROOM_SCRUB (comma-separated).
+    Strings shorter than 5 characters are ignored, so short common words are never replaced."""
+    global _IDENTITY
+    if _IDENTITY is not None:
+        return _IDENTITY
+    found = set()
+    try:
+        d = json.load(open(os.path.join(HOME, ".claude.json"), encoding="utf-8"))
+        acct = d.get("oauthAccount") or {}
+        found.update(str(acct.get(k) or "") for k in ("emailAddress", "displayName"))
+    except Exception:
+        pass
+    for key in ("user.email", "user.name"):
+        try:
+            import subprocess
+            out = subprocess.run(["git", "config", "--global", key], capture_output=True, text=True, timeout=5).stdout.strip()
+            found.add(out)
+        except Exception:
+            pass
+    found.update(x.strip() for x in os.environ.get("FITTINGROOM_SCRUB", "").split(","))
+    for x in list(found):
+        if "@" in x and not x.endswith("@users.noreply.github.com"):
+            found.add(x.split("@", 1)[0])
+    _IDENTITY = sorted({x for x in found if len(x) >= 5 and "noreply" not in x}, key=lambda x: (-len(x), x))
+    return _IDENTITY
+
+
+def scrub_text(text: str) -> str:
+    """Home folder -> '~', the user's identifiers -> '<user>'."""
+    if HOME and HOME != "/":
+        text = text.replace(HOME, "~")
+    for x in identity_strings():
+        if x in text:
+            text = text.replace(x, "<user>")
+    return text
+
+
+def _scrub_raw(raw_path: str) -> None:
+    """Replace the home folder with '~' and the user's own identifiers (account email, git name)
+    with '<user>' everywhere in a raw log. Together with secret redaction this is the only change
+    made to the agent's output, and it happens before the log is hashed and parsed."""
+    text = open(raw_path, encoding="utf-8", errors="replace").read()
+    clean = scrub_text(text)
+    if clean != text:
+        with open(raw_path, "w", encoding="utf-8") as fh:
+            fh.write(clean)
+
+
+def _count(xs) -> dict:
+    d = defaultdict(int)
+    for x in xs:
+        d[x] += 1
+    return dict(sorted(d.items()))

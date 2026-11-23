@@ -5,7 +5,7 @@ from types import SimpleNamespace as NS
 
 import pytest
 
-from skillcheck import requests as rq
+from fittingroom import requests as rq
 
 
 def test_formats_and_kinds(tmp_path):

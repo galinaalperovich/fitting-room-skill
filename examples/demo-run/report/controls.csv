@@ -1,6 +1,0 @@
-config,condition,control,n,correct,rate,wilson_lo,wilson_hi,selected_anyway
-mock/default/s4,alone,explicit,2,2,1.0,0.342372,1.0,[]
-mock/default/s4,n6,negative,4,2,0.5,0.150036,0.849964,"[[""skill:commit-writer"", 2]]"
-mock/default/s4,n6,explicit,2,2,1.0,0.342372,1.0,[]
-mock/default/s4,full,negative,4,2,0.5,0.150036,0.849964,"[[""tool:calendar.create_event"", 2]]"
-mock/default/s4,full,explicit,2,2,1.0,0.342372,1.0,[]

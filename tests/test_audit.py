@@ -1,8 +1,8 @@
 """Static audit: budgets, look-alikes, duplicates, missing when-to-use wording."""
 import os
 
-from skillcheck.audit import claude_listing, codex_listing, HARNESS_LIMITS, run_audit
-from skillcheck.catalog import Catalog, Skill, Tool
+from fittingroom.audit import claude_listing, codex_listing, HARNESS_LIMITS, run_audit
+from fittingroom.catalog import Catalog, Skill, Tool
 
 
 def test_demo_audit(demo_catalog):

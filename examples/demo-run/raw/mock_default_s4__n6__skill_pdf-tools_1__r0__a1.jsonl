@@ -1,4 +1,0 @@
-{"skillcheck_raw": 1, "cmd": ["~/miniforge3/bin/python3", "~/Documents/Claude/last30/skill-check/src/skillcheck/worker.py", "--agent", "~/Documents/Claude/last30/skill-check/src/skillcheck/mock_agent.py:agent", "--job", "/var/folders/6l/yvns98ld5575sb1cmwvsh_mh0000gn/T/skillcheck-h66jgaus/cfg/job.json"], "cwd": "/var/folders/6l/yvns98ld5575sb1cmwvsh_mh0000gn/T/skillcheck-h66jgaus/ws", "env_overrides": {}, "stdin_chars": null, "attempt_id": "mock_default_s4__n6__skill_pdf-tools_1__r0__a1", "condition": "n6", "request_id": "skill:pdf-tools#1", "skillcheck_version": "0.1.0"}
-{"type": "tool_call", "name": "load_skill", "args": {"name": "pdf-tools"}, "step": 0}
-{"type": "result", "termination": "completed", "usage": null, "model": null, "cost_usd": 0.0, "cost_basis": "mock agent: no model calls", "info": null}
-{"skillcheck_raw_footer": 1, "returncode": 0, "timed_out": false, "duration_s": 0.08, "stderr_tail": ""}

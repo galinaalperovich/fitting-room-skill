@@ -1,0 +1,454 @@
+{
+ "schema": "fittingroom.audit/1",
+ "inputs": {
+  "skill_roots": [
+   "demo-report/inputs/skills"
+  ],
+  "tool_files": [
+   "demo-report/inputs/mcp_tools.json"
+  ],
+  "mcp_config_servers": [],
+  "catalog_sha256": "bdd6df787f2c5900428ab180b511e7c0ca0f636da66024446ada85783f015617"
+ },
+ "method": {
+  "token_estimate": "characters / 4",
+  "lookalike": "Jaccard overlap of description words (>2 chars, stopwords removed) >= 0.50, union >= 6 words",
+  "trigger_wording_regex": "\\b(when|whenever|use (?:this|it|for|to|if|on|with)|trigger(?:s|ed)?|if the user|for requests?|invoke|asks? (?:to|for|about)|wants? to)\\b"
+ },
+ "skills": {
+  "skill_files": 30,
+  "unique_skills": 30,
+  "per_skill": [
+   {
+    "id": "skill:ab-testing",
+    "name": "ab-testing",
+    "path": "demo-report/inputs/skills/ab-testing/SKILL.md",
+    "listing_chars": 119,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:animate",
+    "name": "animate",
+    "path": "demo-report/inputs/skills/animate/SKILL.md",
+    "listing_chars": 472,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:animation-performance",
+    "name": "animation-performance",
+    "path": "demo-report/inputs/skills/animation-performance/SKILL.md",
+    "listing_chars": 117,
+    "has_when_to_use_field": false,
+    "issues": [
+     "no-when-to-use-wording"
+    ]
+   },
+   {
+    "id": "skill:apple-design",
+    "name": "apple-design",
+    "path": "demo-report/inputs/skills/apple-design/SKILL.md",
+    "listing_chars": 124,
+    "has_when_to_use_field": false,
+    "issues": [
+     "no-when-to-use-wording"
+    ]
+   },
+   {
+    "id": "skill:churn-prevention",
+    "name": "churn-prevention",
+    "path": "demo-report/inputs/skills/churn-prevention/SKILL.md",
+    "listing_chars": 225,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:code-review-and-quality",
+    "name": "code-review-and-quality",
+    "path": "demo-report/inputs/skills/code-review-and-quality/SKILL.md",
+    "listing_chars": 237,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:cold-email",
+    "name": "cold-email",
+    "path": "demo-report/inputs/skills/cold-email/SKILL.md",
+    "listing_chars": 211,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:copywriting",
+    "name": "copywriting",
+    "path": "demo-report/inputs/skills/copywriting/SKILL.md",
+    "listing_chars": 478,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:defuddle",
+    "name": "defuddle",
+    "path": "demo-report/inputs/skills/defuddle/SKILL.md",
+    "listing_chars": 260,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:diagnosing-bugs",
+    "name": "diagnosing-bugs",
+    "path": "demo-report/inputs/skills/diagnosing-bugs/SKILL.md",
+    "listing_chars": 156,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:doubt-driven-development",
+    "name": "doubt-driven-development",
+    "path": "demo-report/inputs/skills/doubt-driven-development/SKILL.md",
+    "listing_chars": 91,
+    "has_when_to_use_field": false,
+    "issues": [
+     "no-when-to-use-wording"
+    ]
+   },
+   {
+    "id": "skill:frontend-ui-engineering",
+    "name": "frontend-ui-engineering",
+    "path": "demo-report/inputs/skills/frontend-ui-engineering/SKILL.md",
+    "listing_chars": 240,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:grill-me",
+    "name": "grill-me",
+    "path": "demo-report/inputs/skills/grill-me/SKILL.md",
+    "listing_chars": 51,
+    "has_when_to_use_field": false,
+    "issues": [
+     "no-when-to-use-wording"
+    ]
+   },
+   {
+    "id": "skill:handoff",
+    "name": "handoff",
+    "path": "demo-report/inputs/skills/handoff/SKILL.md",
+    "listing_chars": 86,
+    "has_when_to_use_field": false,
+    "issues": [
+     "no-when-to-use-wording"
+    ]
+   },
+   {
+    "id": "skill:humanizer",
+    "name": "humanizer",
+    "path": "demo-report/inputs/skills/humanizer/SKILL.md",
+    "listing_chars": 297,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:interview-me",
+    "name": "interview-me",
+    "path": "demo-report/inputs/skills/interview-me/SKILL.md",
+    "listing_chars": 139,
+    "has_when_to_use_field": false,
+    "issues": [
+     "no-when-to-use-wording"
+    ]
+   },
+   {
+    "id": "skill:json-canvas",
+    "name": "json-canvas",
+    "path": "demo-report/inputs/skills/json-canvas/SKILL.md",
+    "listing_chars": 225,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:marketing-ideas",
+    "name": "marketing-ideas",
+    "path": "demo-report/inputs/skills/marketing-ideas/SKILL.md",
+    "listing_chars": 142,
+    "has_when_to_use_field": false,
+    "issues": [
+     "no-when-to-use-wording"
+    ]
+   },
+   {
+    "id": "skill:obsidian-markdown",
+    "name": "obsidian-markdown",
+    "path": "demo-report/inputs/skills/obsidian-markdown/SKILL.md",
+    "listing_chars": 262,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:onboarding",
+    "name": "onboarding",
+    "path": "demo-report/inputs/skills/onboarding/SKILL.md",
+    "listing_chars": 112,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:product-marketing",
+    "name": "product-marketing",
+    "path": "demo-report/inputs/skills/product-marketing/SKILL.md",
+    "listing_chars": 81,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:public-relations",
+    "name": "public-relations",
+    "path": "demo-report/inputs/skills/public-relations/SKILL.md",
+    "listing_chars": 137,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:remove-animations",
+    "name": "remove-animations",
+    "path": "demo-report/inputs/skills/remove-animations/SKILL.md",
+    "listing_chars": 115,
+    "has_when_to_use_field": false,
+    "issues": [
+     "no-when-to-use-wording"
+    ]
+   },
+   {
+    "id": "skill:review-animations",
+    "name": "review-animations",
+    "path": "demo-report/inputs/skills/review-animations/SKILL.md",
+    "listing_chars": 111,
+    "has_when_to_use_field": false,
+    "issues": [
+     "no-when-to-use-wording"
+    ]
+   },
+   {
+    "id": "skill:security-and-hardening",
+    "name": "security-and-hardening",
+    "path": "demo-report/inputs/skills/security-and-hardening/SKILL.md",
+    "listing_chars": 600,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:seo-audit",
+    "name": "seo-audit",
+    "path": "demo-report/inputs/skills/seo-audit/SKILL.md",
+    "listing_chars": 405,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:spec-driven-development",
+    "name": "spec-driven-development",
+    "path": "demo-report/inputs/skills/spec-driven-development/SKILL.md",
+    "listing_chars": 202,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:tdd",
+    "name": "tdd",
+    "path": "demo-report/inputs/skills/tdd/SKILL.md",
+    "listing_chars": 149,
+    "has_when_to_use_field": false,
+    "issues": []
+   },
+   {
+    "id": "skill:teach",
+    "name": "teach",
+    "path": "demo-report/inputs/skills/teach/SKILL.md",
+    "listing_chars": 61,
+    "has_when_to_use_field": false,
+    "issues": [
+     "no-when-to-use-wording"
+    ]
+   },
+   {
+    "id": "skill:test-driven-development",
+    "name": "test-driven-development",
+    "path": "demo-report/inputs/skills/test-driven-development/SKILL.md",
+    "listing_chars": 121,
+    "has_when_to_use_field": false,
+    "issues": [
+     "no-when-to-use-wording"
+    ]
+   }
+  ],
+  "issue_counts": {
+   "no-when-to-use-wording": 11
+  }
+ },
+ "harness_budgets": {
+  "claude-code": {
+   "listing_chars": 6567,
+   "listing_tokens_est": 1642,
+   "budget_chars": 8000,
+   "budget_tokens_est": 2000,
+   "fits": true,
+   "descriptions_truncated_by_cap": 0,
+   "overflow_rule": "descriptions of the least-used skills are dropped; names stay listed",
+   "source": "https://code.claude.com/docs/en/skills.md (checked 2026-11-20)",
+   "context_window_tokens": 200000
+  },
+  "codex": {
+   "listing_chars": 6567,
+   "listing_tokens_est": 1642,
+   "budget_tokens": 5440,
+   "budget_chars_est": 21760,
+   "fits": true,
+   "overflow_rule": "descriptions are shortened first, then omitted",
+   "source": "https://learn.chatgpt.com/docs/build-skills (checked 2026-11-20)",
+   "context_window_tokens": 272000
+  }
+ },
+ "mcp": {
+  "servers": 7,
+  "tools": 30,
+  "definition_tokens_est": 5502,
+  "share_of_claude_window_pct": 2.75,
+  "share_of_codex_window_pct": 2.02,
+  "per_server": [
+   {
+    "server": "fetch",
+    "tools": 1,
+    "definition_chars": 874,
+    "definition_tokens_est": 219,
+    "largest": [
+     [
+      "fetch",
+      874
+     ]
+    ]
+   },
+   {
+    "server": "filesystem",
+    "tools": 5,
+    "definition_chars": 2660,
+    "definition_tokens_est": 665,
+    "largest": [
+     [
+      "read_file",
+      752
+     ],
+     [
+      "search_files",
+      577
+     ],
+     [
+      "directory_tree",
+      491
+     ]
+    ]
+   },
+   {
+    "server": "git",
+    "tools": 5,
+    "definition_chars": 1084,
+    "definition_tokens_est": 271,
+    "largest": [
+     [
+      "git_diff",
+      290
+     ],
+     [
+      "git_log",
+      217
+     ],
+     [
+      "git_commit",
+      210
+     ]
+    ]
+   },
+   {
+    "server": "github",
+    "tools": 12,
+    "definition_chars": 15767,
+    "definition_tokens_est": 3942,
+    "largest": [
+     [
+      "list_issues",
+      2295
+     ],
+     [
+      "search_issues",
+      1904
+     ],
+     [
+      "list_notifications",
+      1758
+     ]
+    ]
+   },
+   {
+    "server": "wikipedia",
+    "tools": 3,
+    "definition_chars": 583,
+    "definition_tokens_est": 146,
+    "largest": [
+     [
+      "search_wikipedia",
+      244
+     ],
+     [
+      "get_article",
+      173
+     ],
+     [
+      "get_summary",
+      166
+     ]
+    ]
+   },
+   {
+    "server": "yahoo-finance",
+    "tools": 3,
+    "definition_chars": 742,
+    "definition_tokens_est": 186,
+    "largest": [
+     [
+      "get_stock_price_by_date",
+      315
+     ],
+     [
+      "get_current_stock_price",
+      229
+     ],
+     [
+      "get_news",
+      198
+     ]
+    ]
+   },
+   {
+    "server": "youtube-transcript",
+    "tools": 1,
+    "definition_chars": 291,
+    "definition_tokens_est": 73,
+    "largest": [
+     [
+      "get_transcript",
+      291
+     ]
+    ]
+   }
+  ],
+  "config_servers_without_definitions": [],
+  "note": "Claude Code 2.1.328 deferred MCP definitions behind ToolSearch in the study; Codex appeared to load them in full (unverified). The estimate is the size of the full definitions."
+ },
+ "duplicates": {
+  "skill_names": {},
+  "builtin_name_clashes": [],
+  "tool_ids": [],
+  "claude_tool_name_collisions": []
+ },
+ "lookalikes": []
+}

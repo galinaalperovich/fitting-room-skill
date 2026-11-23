@@ -1,9 +1,9 @@
 """Claude Code detector on event streams recorded with Claude Code 2.1.328 (see fixtures/README.md)."""
 from conftest import lines
 
-from skillcheck.adapters.base import raw_header_footer, finalize_termination
-from skillcheck.adapters.claude_code import ClaudeCodeAdapter, parse_stream
-from skillcheck.score import score
+from fittingroom.adapters.base import raw_header_footer, finalize_termination
+from fittingroom.adapters.claude_code import ClaudeCodeAdapter, parse_stream
+from fittingroom.score import score
 
 
 def calls(tr):

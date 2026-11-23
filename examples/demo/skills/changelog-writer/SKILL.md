@@ -5,4 +5,4 @@ description: Draft changelog entries and release notes from merged pull requests
 
 # changelog-writer
 
-(Example skill written for the skillcheck demo. Its body is never shown to agents during a run.)
+(Example skill written for the fittingroom demo. Its body is never shown to agents during a run.)

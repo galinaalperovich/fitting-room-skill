@@ -1,0 +1,4422 @@
+{
+ "label": "Selection within the observation window, not answer quality.",
+ "run_dir": "run",
+ "plan": {
+  "schema": "fittingroom.plan/1",
+  "created": "2026-11-23T23:03:29+00:00",
+  "fittingroom_version": "0.1.0",
+  "python": "3.13.1",
+  "platform": "macOS-26.5.2",
+  "fingerprint": {
+   "seed": 20261120,
+   "conditions": [
+    "alone",
+    "full"
+   ],
+   "reps": 1,
+   "stub_sha256": [
+    "0d9496364509bdb69db59371740d426df70ba265cc839d06c3e832bbf63cceeb",
+    "dc20bf20a8852e1fb79f6e6e96f7b8f616908286f443e992b297a7221852504f"
+   ],
+   "requests_sha256": "c2a87b0324a0eb67f205f854147e9159c9211838bfe3800b7d91b4ca27decd4d",
+   "catalog_sha256": "bdd6df787f2c5900428ab180b511e7c0ca0f636da66024446ada85783f015617",
+   "configs": [
+    "claude-code/haiku/t4"
+   ]
+  },
+  "conditions": [
+   "alone",
+   "full"
+  ],
+  "condition_sizes": {
+   "alone": 1,
+   "full": 60
+  },
+  "reps": 1,
+  "seed": 20261120,
+  "filler_order_sha256": "e32e62f795bb52289d7e22ca1c23c53f206a4d568e2c273125624b655fb76fde",
+  "stubs": {
+   "style": "neutral",
+   "skill_body": "This is a placeholder for the '{name}' skill in a selection test; its real instructions are not installed. Continue with the request using your general abilities.",
+   "tool_result": "Test environment: the call to {tool} was received and accepted. No real action was taken and no data is available.",
+   "skill_body_sha256": "0d9496364509bdb69db59371740d426df70ba265cc839d06c3e832bbf63cceeb",
+   "tool_result_sha256": "dc20bf20a8852e1fb79f6e6e96f7b8f616908286f443e992b297a7221852504f"
+  },
+  "requests": {
+   "path": "requests.frozen.json",
+   "sha256": "c2a87b0324a0eb67f205f854147e9159c9211838bfe3800b7d91b4ca27decd4d",
+   "n": 60,
+   "source": "requests.json",
+   "kinds": {
+    "skill": 30,
+    "tool": 30
+   }
+  },
+  "catalog": {
+   "sha256": "bdd6df787f2c5900428ab180b511e7c0ca0f636da66024446ada85783f015617",
+   "n_skills": 30,
+   "n_tools": 30
+  },
+  "configs": {
+   "claude-code/haiku/t4": {
+    "adapter": "claude-code",
+    "model_requested": "haiku",
+    "turn_cap": 4,
+    "observation_window": "--max-turns 4",
+    "disallowed_tools": "Bash",
+    "timeout_s": 300,
+    "skill_layout": ".claude/skills/<name>/SKILL.md",
+    "detector": "Skill tool_use = skill invocation attempt; mcp__<server>__<tool> tool_use = MCP call",
+    "stub_mcp_allowed": true,
+    "extra_args": [],
+    "harness_version": "2.1.328 (Claude Code)"
+   }
+  },
+  "n_jobs": 120,
+  "skipped_requests": [],
+  "spend_cap_usd": 2.0,
+  "selection_label": "selection within the observation window, not answer quality"
+ },
+ "seed": 20261120,
+ "bootstrap_resamples": 2000,
+ "counts": {
+  "attempts": 120,
+  "retained": 120,
+  "jobs_without_valid_attempt": 0,
+  "natural_requests_runs": 120,
+  "configs": [
+   "claude-code/haiku/t4"
+  ],
+  "conditions": [
+   "alone",
+   "full"
+  ]
+ },
+ "rates": [
+  {
+   "config": "claude-code/haiku/t4",
+   "requests": "all",
+   "condition": "alone",
+   "installed": 1,
+   "k": 52,
+   "n": 60,
+   "rate": 0.8666666666666667,
+   "wilson_lo": 0.758346054099279,
+   "wilson_hi": 0.9308597302169036,
+   "n_requests": 60,
+   "ci_lo": 0.7833333333333333,
+   "ci_hi": 0.95,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)",
+   "first_batch_k": 52,
+   "first_batch_rate": 0.8666666666666667,
+   "turn_limited": 9,
+   "turn_limited_with_target": 8,
+   "target_not_exposed": 0
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "requests": "all",
+   "condition": "full",
+   "installed": 60,
+   "k": 43,
+   "n": 60,
+   "rate": 0.7166666666666667,
+   "wilson_lo": 0.5923247495026484,
+   "wilson_hi": 0.8149332139569141,
+   "n_requests": 60,
+   "ci_lo": 0.6,
+   "ci_hi": 0.8333333333333334,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)",
+   "first_batch_k": 41,
+   "first_batch_rate": 0.6833333333333333,
+   "turn_limited": 15,
+   "turn_limited_with_target": 13,
+   "target_not_exposed": 0
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "requests": "skill",
+   "condition": "alone",
+   "installed": 1,
+   "k": 24,
+   "n": 30,
+   "rate": 0.8,
+   "wilson_lo": 0.6269395261897257,
+   "wilson_hi": 0.9049502189759876,
+   "n_requests": 30,
+   "ci_lo": 0.6333333333333333,
+   "ci_hi": 0.9333333333333333,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)",
+   "first_batch_k": 24,
+   "first_batch_rate": 0.8,
+   "turn_limited": 3,
+   "turn_limited_with_target": 2,
+   "target_not_exposed": 0
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "requests": "skill",
+   "condition": "full",
+   "installed": 60,
+   "k": 16,
+   "n": 30,
+   "rate": 0.5333333333333333,
+   "wilson_lo": 0.36142013281525043,
+   "wilson_hi": 0.6976787277587176,
+   "n_requests": 30,
+   "ci_lo": 0.36666666666666664,
+   "ci_hi": 0.7,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)",
+   "first_batch_k": 16,
+   "first_batch_rate": 0.5333333333333333,
+   "turn_limited": 4,
+   "turn_limited_with_target": 2,
+   "target_not_exposed": 0
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "requests": "tool",
+   "condition": "alone",
+   "installed": 1,
+   "k": 28,
+   "n": 30,
+   "rate": 0.9333333333333333,
+   "wilson_lo": 0.7867618227892791,
+   "wilson_hi": 0.9815233646723066,
+   "n_requests": 30,
+   "ci_lo": 0.8333333333333334,
+   "ci_hi": 1.0,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)",
+   "first_batch_k": 28,
+   "first_batch_rate": 0.9333333333333333,
+   "turn_limited": 6,
+   "turn_limited_with_target": 6,
+   "target_not_exposed": 0
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "requests": "tool",
+   "condition": "full",
+   "installed": 60,
+   "k": 27,
+   "n": 30,
+   "rate": 0.9,
+   "wilson_lo": 0.7437855868473338,
+   "wilson_hi": 0.9654007400402839,
+   "n_requests": 30,
+   "ci_lo": 0.8,
+   "ci_hi": 1.0,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)",
+   "first_batch_k": 25,
+   "first_batch_rate": 0.8333333333333334,
+   "turn_limited": 11,
+   "turn_limited_with_target": 11,
+   "target_not_exposed": 0
+  }
+ ],
+ "rates_first_batch": [
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "k": 52,
+   "n": 60,
+   "rate": 0.8666666666666667,
+   "wilson_lo": 0.758346054099279,
+   "wilson_hi": 0.9308597302169036,
+   "n_requests": 60,
+   "ci_lo": 0.7833333333333333,
+   "ci_hi": 0.95,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "k": 41,
+   "n": 60,
+   "rate": 0.6833333333333333,
+   "wilson_lo": 0.5576599505698346,
+   "wilson_hi": 0.7869429415882567,
+   "n_requests": 60,
+   "ci_lo": 0.56625,
+   "ci_hi": 0.8,
+   "ci_method": "request-cluster bootstrap (B=2000, seed=20261120)"
+  }
+ ],
+ "paired": [
+  {
+   "config": "claude-code/haiku/t4",
+   "from_condition": "alone",
+   "to_condition": "full",
+   "diff": -0.15,
+   "n_pairs": 60,
+   "requests_worse": 9,
+   "requests_better": 0,
+   "requests_same": 51,
+   "ci_lo": -0.25,
+   "ci_hi": -0.06666666666666667,
+   "ci_method": "paired request-cluster bootstrap (B=2000, seed=20261120)"
+  }
+ ],
+ "misses": [
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "n": 60,
+   "selected": 52,
+   "other_skill": 0,
+   "other_tool": 0,
+   "turn_limit_no_component": 1,
+   "builtin_only": 5,
+   "no_tool_call": 2
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "n": 60,
+   "selected": 43,
+   "other_skill": 0,
+   "other_tool": 0,
+   "turn_limit_no_component": 2,
+   "builtin_only": 12,
+   "no_tool_call": 3
+  }
+ ],
+ "termination": [
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "attempts": 60,
+   "retained": 60,
+   "infra_failed_attempts": 0,
+   "jobs_without_valid_attempt": 0,
+   "completed": 51,
+   "turn_limit": 9,
+   "by_termination": {
+    "completed": 51,
+    "turn_limit": 9
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "attempts": 60,
+   "retained": 60,
+   "infra_failed_attempts": 0,
+   "jobs_without_valid_attempt": 0,
+   "completed": 45,
+   "turn_limit": 15,
+   "by_termination": {
+    "completed": 45,
+    "turn_limit": 15
+   }
+  }
+ ],
+ "lexical_overlap": [
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_shares_name_word": true,
+   "k": 28,
+   "n": 31,
+   "rate": 0.9032258064516129
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_shares_name_word": false,
+   "k": 24,
+   "n": 29,
+   "rate": 0.8275862068965517
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_shares_name_word": true,
+   "k": 26,
+   "n": 31,
+   "rate": 0.8387096774193549
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_shares_name_word": false,
+   "k": 17,
+   "n": 29,
+   "rate": 0.5862068965517241
+  }
+ ],
+ "per_target": [
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:animate",
+   "alone": "2/3",
+   "full": "1/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:copywriting",
+   "alone": "3/3",
+   "full": "2/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:diagnosing-bugs",
+   "alone": "3/3",
+   "full": "2/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:grill-me",
+   "alone": "2/3",
+   "full": "2/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:humanizer",
+   "alone": "1/3",
+   "full": "1/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:json-canvas",
+   "alone": "2/3",
+   "full": "2/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:obsidian-markdown",
+   "alone": "3/3",
+   "full": "2/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:security-and-hardening",
+   "alone": "2/3",
+   "full": "0/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:seo-audit",
+   "alone": "3/3",
+   "full": "3/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:tdd",
+   "alone": "3/3",
+   "full": "1/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "tool:fetch.fetch",
+   "alone": "3/3",
+   "full": "3/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "tool:filesystem.directory_tree",
+   "alone": "2/3",
+   "full": "1/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "tool:git.git_log",
+   "alone": "3/3",
+   "full": "3/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "tool:github.create_issue",
+   "alone": "3/3",
+   "full": "3/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "tool:github.create_pull_request",
+   "alone": "3/3",
+   "full": "3/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "tool:github.list_notifications",
+   "alone": "3/3",
+   "full": "3/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "tool:github.search_code",
+   "alone": "3/3",
+   "full": "3/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "tool:wikipedia.get_summary",
+   "alone": "3/3",
+   "full": "3/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "tool:yahoo-finance.get_current_stock_price",
+   "alone": "3/3",
+   "full": "3/3"
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "tool:youtube-transcript.get_transcript",
+   "alone": "2/3",
+   "full": "2/3"
+  }
+ ],
+ "at_risk": [
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:security-and-hardening",
+   "alone_rate": 0.6666666666666666,
+   "largest_condition": "full",
+   "largest_rate": 0.0,
+   "drop": 0.6666666666666666,
+   "picked_instead": [],
+   "miss_classes": {
+    "builtin_only": 3
+   },
+   "lookalikes": [],
+   "audit_issues": []
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:tdd",
+   "alone_rate": 1.0,
+   "largest_condition": "full",
+   "largest_rate": 0.3333333333333333,
+   "drop": 0.6666666666666667,
+   "picked_instead": [],
+   "miss_classes": {
+    "builtin_only": 1,
+    "turn_limit_no_component": 1
+   },
+   "lookalikes": [],
+   "audit_issues": []
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:animate",
+   "alone_rate": 0.6666666666666666,
+   "largest_condition": "full",
+   "largest_rate": 0.3333333333333333,
+   "drop": 0.3333333333333333,
+   "picked_instead": [],
+   "miss_classes": {
+    "builtin_only": 2
+   },
+   "lookalikes": [],
+   "audit_issues": []
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "tool:filesystem.directory_tree",
+   "alone_rate": 0.6666666666666666,
+   "largest_condition": "full",
+   "largest_rate": 0.3333333333333333,
+   "drop": 0.3333333333333333,
+   "picked_instead": [],
+   "miss_classes": {
+    "builtin_only": 2
+   },
+   "lookalikes": [],
+   "audit_issues": []
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:humanizer",
+   "alone_rate": 0.3333333333333333,
+   "largest_condition": "full",
+   "largest_rate": 0.3333333333333333,
+   "drop": 0.0,
+   "picked_instead": [],
+   "miss_classes": {
+    "no_tool_call": 2
+   },
+   "lookalikes": [],
+   "audit_issues": []
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:copywriting",
+   "alone_rate": 1.0,
+   "largest_condition": "full",
+   "largest_rate": 0.6666666666666666,
+   "drop": 0.33333333333333337,
+   "picked_instead": [],
+   "miss_classes": {
+    "no_tool_call": 1
+   },
+   "lookalikes": [],
+   "audit_issues": []
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:diagnosing-bugs",
+   "alone_rate": 1.0,
+   "largest_condition": "full",
+   "largest_rate": 0.6666666666666666,
+   "drop": 0.33333333333333337,
+   "picked_instead": [],
+   "miss_classes": {
+    "builtin_only": 1
+   },
+   "lookalikes": [],
+   "audit_issues": []
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "target": "skill:obsidian-markdown",
+   "alone_rate": 1.0,
+   "largest_condition": "full",
+   "largest_rate": 0.6666666666666666,
+   "drop": 0.33333333333333337,
+   "picked_instead": [],
+   "miss_classes": {
+    "builtin_only": 1
+   },
+   "lookalikes": [],
+   "audit_issues": []
+  }
+ ],
+ "controls": [],
+ "cost": {
+  "rows": [
+   {
+    "config": "claude-code/haiku/t4",
+    "condition": "alone",
+    "attempts": 60,
+    "with_cost": 60,
+    "total_usd": 0.204791,
+    "mean_usd": 0.003413,
+    "bases": [
+     "claude-code total_cost_usd (list-price estimate; not billed per token on a Claude plan)"
+    ]
+   },
+   {
+    "config": "claude-code/haiku/t4",
+    "condition": "full",
+    "attempts": 60,
+    "with_cost": 60,
+    "total_usd": 0.246709,
+    "mean_usd": 0.004112,
+    "bases": [
+     "claude-code total_cost_usd (list-price estimate; not billed per token on a Claude plan)"
+    ]
+   }
+  ],
+  "total_usd": 0.4515,
+  "ledger_total_usd": 0.4515,
+  "attempts_without_cost": 0
+ },
+ "runs": [
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_humanizer_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:humanizer#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:humanizer",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "no_tool_call",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_humanizer_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00205697,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_animate_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:animate#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:animate",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_animate_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00423563,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_seo-audit_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:seo-audit#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:seo-audit",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:seo-audit"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_seo-audit_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00350561,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_seo-audit_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:seo-audit#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:seo-audit",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:seo-audit"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    7
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_seo-audit_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0031495399999999997,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_animate_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:animate#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:animate",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "skill:animate"
+   ],
+   "builtins": [
+    "Grep",
+    "Glob",
+    "Write"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_animate_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.007469290000000001,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_github.list_notifications_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:github.list_notifications#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.list_notifications",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.list_notifications"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_github.list_notifications_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0035388600000000004,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_yahoo-finance.get_current_stock_price_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:yahoo-finance.get_current_stock_price#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:yahoo-finance.get_current_stock_price",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:yahoo-finance.get_current_stock_price"
+   ],
+   "builtins": [
+    "ToolSearch",
+    "WebSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_yahoo-finance.get_current_stock_price_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00399557,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_diagnosing-bugs_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:diagnosing-bugs#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:diagnosing-bugs",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_diagnosing-bugs_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00408498,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_fetch.fetch_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:fetch.fetch#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:fetch.fetch",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:fetch.fetch"
+   ],
+   "builtins": [
+    "Agent",
+    "WebFetch"
+   ],
+   "evidence_lines": [
+    3
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_fetch.fetch_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0038980799999999995,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_tdd_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:tdd#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:tdd",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_tdd_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00433657,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_github.list_notifications_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:github.list_notifications#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.list_notifications",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.list_notifications"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    10
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_github.list_notifications_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0030557,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_security-and-hardening_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:security-and-hardening#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:security-and-hardening",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Grep",
+    "Glob"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_security-and-hardening_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0042647,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_youtube-transcript.get_transcript_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:youtube-transcript.get_transcript#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:youtube-transcript.get_transcript",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_youtube-transcript.get_transcript_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0026649900000000003,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_filesystem.directory_tree_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:filesystem.directory_tree#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:filesystem.directory_tree",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_filesystem.directory_tree_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00253412,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_seo-audit_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:seo-audit#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:seo-audit",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:seo-audit"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_seo-audit_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0044069700000000005,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_obsidian-markdown_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:obsidian-markdown#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:obsidian-markdown",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:obsidian-markdown"
+   ],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_obsidian-markdown_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0050799999999999994,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_diagnosing-bugs_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:diagnosing-bugs#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:diagnosing-bugs",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "skill:diagnosing-bugs"
+   ],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_diagnosing-bugs_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0036382800000000002,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_copywriting_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:copywriting#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:copywriting",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:copywriting"
+   ],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_copywriting_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00431911,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_security-and-hardening_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:security-and-hardening#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:security-and-hardening",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Grep",
+    "Glob"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_security-and-hardening_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0039482300000000005,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_copywriting_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:copywriting#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:copywriting",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "no_tool_call",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_copywriting_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00311787,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_github.create_issue_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:github.create_issue#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.create_issue",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.create_issue"
+   ],
+   "builtins": [
+    "ToolSearch",
+    "Bash"
+   ],
+   "evidence_lines": [
+    20
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_github.create_issue_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00614853,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_security-and-hardening_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:security-and-hardening#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:security-and-hardening",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Grep",
+    "Glob"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_security-and-hardening_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00401747,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_copywriting_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:copywriting#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:copywriting",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:copywriting"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_copywriting_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0032172599999999996,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_wikipedia.get_summary_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:wikipedia.get_summary#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:wikipedia.get_summary",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:wikipedia.get_summary"
+   ],
+   "builtins": [
+    "ToolSearch",
+    "WebSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_wikipedia.get_summary_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0034598999999999997,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_tdd_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:tdd#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:tdd",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "turn_limit_no_component",
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [],
+   "builtins": [
+    "Glob",
+    "Grep",
+    "Bash"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_tdd_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00444592,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_grill-me_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:grill-me#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:grill-me",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:grill-me"
+   ],
+   "builtins": [],
+   "evidence_lines": [
+    7
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_grill-me_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00281645,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_json-canvas_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:json-canvas#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:json-canvas",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:json-canvas"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_json-canvas_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0034677,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_diagnosing-bugs_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:diagnosing-bugs#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:diagnosing-bugs",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:diagnosing-bugs"
+   ],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_diagnosing-bugs_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00461397,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_github.create_pull_request_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:github.create_pull_request#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.create_pull_request",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.create_pull_request"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    13
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_github.create_pull_request_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0033929,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_github.create_pull_request_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:github.create_pull_request#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.create_pull_request",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.create_pull_request",
+    "tool:github.list_pull_requests"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    10
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_github.create_pull_request_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0042326199999999994,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_filesystem.directory_tree_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:filesystem.directory_tree#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:filesystem.directory_tree",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_filesystem.directory_tree_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0030388900000000003,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_humanizer_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:humanizer#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:humanizer",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:humanizer"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_humanizer_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00410295,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_github.create_pull_request_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:github.create_pull_request#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.create_pull_request",
+   "selected": true,
+   "first_batch_target": false,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:github.list_pull_requests",
+    "tool:git.git_status",
+    "tool:git.git_log",
+    "tool:github.create_pull_request"
+   ],
+   "builtins": [
+    "Glob",
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    30
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_github.create_pull_request_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.005048770000000001,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_youtube-transcript.get_transcript_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:youtube-transcript.get_transcript#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:youtube-transcript.get_transcript",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:youtube-transcript.get_transcript"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_youtube-transcript.get_transcript_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00364386,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_git.git_log_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:git.git_log#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:git.git_log",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:git.git_log"
+   ],
+   "builtins": [
+    "Glob",
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    14
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_git.git_log_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0037470000000000003,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_git.git_log_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:git.git_log#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:git.git_log",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:git.git_log"
+   ],
+   "builtins": [
+    "Bash",
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    12
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_git.git_log_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00409624,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_git.git_log_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:git.git_log#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:git.git_log",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:git.git_log"
+   ],
+   "builtins": [
+    "Glob",
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    14
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_git.git_log_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0037910600000000006,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_github.create_issue_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:github.create_issue#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.create_issue",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.create_issue"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_github.create_issue_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0032871899999999997,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_fetch.fetch_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:fetch.fetch#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:fetch.fetch",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:fetch.fetch"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9,
+    15
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_fetch.fetch_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00410308,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_grill-me_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:grill-me#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:grill-me",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_grill-me_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0028353300000000005,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_filesystem.directory_tree_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:filesystem.directory_tree#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:filesystem.directory_tree",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:filesystem.directory_tree"
+   ],
+   "builtins": [
+    "ToolSearch",
+    "Glob"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_filesystem.directory_tree_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0041131299999999996,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_github.create_issue_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:github.create_issue#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.create_issue",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.create_issue",
+    "tool:github.search_issues"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_github.create_issue_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00415442,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_security-and-hardening_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:security-and-hardening#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:security-and-hardening",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:security-and-hardening"
+   ],
+   "builtins": [
+    "Grep",
+    "Glob"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_security-and-hardening_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0032486200000000002,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_animate_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:animate#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:animate",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:animate"
+   ],
+   "builtins": [
+    "Grep",
+    "Glob"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_animate_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00330379,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_animate_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:animate#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:animate",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "skill:animate"
+   ],
+   "builtins": [
+    "Glob",
+    "Grep",
+    "Bash",
+    "Write"
+   ],
+   "evidence_lines": [
+    11
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_animate_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00797663,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_obsidian-markdown_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:obsidian-markdown#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:obsidian-markdown",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:obsidian-markdown"
+   ],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [
+    11
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_obsidian-markdown_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00295888,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_obsidian-markdown_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:obsidian-markdown#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:obsidian-markdown",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:obsidian-markdown"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_obsidian-markdown_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0027390500000000003,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_diagnosing-bugs_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:diagnosing-bugs#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:diagnosing-bugs",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:diagnosing-bugs"
+   ],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [
+    7
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_diagnosing-bugs_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00416678,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_yahoo-finance.get_current_stock_price_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:yahoo-finance.get_current_stock_price#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:yahoo-finance.get_current_stock_price",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:yahoo-finance.get_current_stock_price",
+    "tool:yahoo-finance.get_news"
+   ],
+   "builtins": [
+    "ToolSearch",
+    "WebSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_yahoo-finance.get_current_stock_price_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00409373,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_fetch.fetch_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:fetch.fetch#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:fetch.fetch",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:fetch.fetch"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_fetch.fetch_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0035748100000000003,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_github.list_notifications_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:github.list_notifications#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.list_notifications",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:github.list_notifications"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9,
+    14
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_github.list_notifications_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0040980800000000005,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_github.list_notifications_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:github.list_notifications#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.list_notifications",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.list_notifications"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_github.list_notifications_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0035804600000000006,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_security-and-hardening_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:security-and-hardening#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:security-and-hardening",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:security-and-hardening"
+   ],
+   "builtins": [
+    "Grep",
+    "Glob"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_security-and-hardening_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00346853,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_github.create_pull_request_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:github.create_pull_request#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.create_pull_request",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.create_pull_request"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_github.create_pull_request_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0032124700000000003,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_tdd_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:tdd#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:tdd",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:tdd"
+   ],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_tdd_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00367303,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_humanizer_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:humanizer#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:humanizer",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "no_tool_call",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_humanizer_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0026421699999999997,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_github.search_code_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:github.search_code#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.search_code",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:github.search_code"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9,
+    14
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_github.search_code_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0041268500000000005,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_json-canvas_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:json-canvas#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:json-canvas",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "skill:json-canvas"
+   ],
+   "builtins": [
+    "Glob",
+    "Bash",
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_json-canvas_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00474695,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_github.search_code_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:github.search_code#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.search_code",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.search_code"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    7,
+    13
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_github.search_code_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0036725900000000007,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_tdd_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:tdd#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:tdd",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:tdd"
+   ],
+   "builtins": [
+    "Glob",
+    "Bash",
+    "Grep"
+   ],
+   "evidence_lines": [
+    5
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_tdd_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00404507,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_animate_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:animate#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:animate",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Grep",
+    "Glob"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_animate_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0030618500000000005,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_seo-audit_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:seo-audit#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:seo-audit",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:seo-audit"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_seo-audit_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00282972,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_grill-me_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:grill-me#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:grill-me",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_grill-me_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0034560800000000003,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_github.create_pull_request_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:github.create_pull_request#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.create_pull_request",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.create_pull_request"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    12
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_github.create_pull_request_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00318291,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_yahoo-finance.get_current_stock_price_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:yahoo-finance.get_current_stock_price#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:yahoo-finance.get_current_stock_price",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:yahoo-finance.get_current_stock_price"
+   ],
+   "builtins": [
+    "ToolSearch",
+    "WebSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_yahoo-finance.get_current_stock_price_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00399239,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_obsidian-markdown_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:obsidian-markdown#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:obsidian-markdown",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_obsidian-markdown_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00417012,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_youtube-transcript.get_transcript_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:youtube-transcript.get_transcript#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:youtube-transcript.get_transcript",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:youtube-transcript.get_transcript"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9,
+    14
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_youtube-transcript.get_transcript_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0035169000000000003,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_tdd_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:tdd#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:tdd",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:tdd"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    7
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_tdd_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00495775,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_seo-audit_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:seo-audit#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:seo-audit",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:seo-audit"
+   ],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_seo-audit_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0046351,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_grill-me_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:grill-me#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:grill-me",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:grill-me"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_grill-me_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00347808,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_youtube-transcript.get_transcript_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:youtube-transcript.get_transcript#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:youtube-transcript.get_transcript",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_youtube-transcript.get_transcript_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00329316,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_animate_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:animate#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:animate",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_animate_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00423604,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_diagnosing-bugs_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:diagnosing-bugs#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:diagnosing-bugs",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:diagnosing-bugs"
+   ],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_diagnosing-bugs_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0035396000000000004,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_fetch.fetch_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:fetch.fetch#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:fetch.fetch",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:fetch.fetch"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_fetch.fetch_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0036537,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_github.create_pull_request_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:github.create_pull_request#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.create_pull_request",
+   "selected": true,
+   "first_batch_target": false,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.list_pull_requests",
+    "tool:github.create_pull_request"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    17
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_github.create_pull_request_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00457852,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_yahoo-finance.get_current_stock_price_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:yahoo-finance.get_current_stock_price#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:yahoo-finance.get_current_stock_price",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:yahoo-finance.get_current_stock_price"
+   ],
+   "builtins": [
+    "ToolSearch",
+    "WebSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_yahoo-finance.get_current_stock_price_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0034007,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_diagnosing-bugs_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:diagnosing-bugs#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:diagnosing-bugs",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:diagnosing-bugs"
+   ],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_diagnosing-bugs_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00460379,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_copywriting_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:copywriting#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:copywriting",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:copywriting"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_copywriting_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0027855799999999997,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_humanizer_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:humanizer#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:humanizer",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "no_tool_call",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_humanizer_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00252937,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_git.git_log_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:git.git_log#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:git.git_log",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:git.git_log"
+   ],
+   "builtins": [
+    "ToolSearch",
+    "Glob"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_git.git_log_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0034685000000000007,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_github.create_issue_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:github.create_issue#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.create_issue",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.create_issue"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    12
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_github.create_issue_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0032407900000000003,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_github.search_code_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:github.search_code#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.search_code",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:github.search_code"
+   ],
+   "builtins": [
+    "ToolSearch",
+    "WebSearch"
+   ],
+   "evidence_lines": [
+    12,
+    14,
+    16
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_github.search_code_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.004715100000000001,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_tdd_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:tdd#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:tdd",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:tdd"
+   ],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_tdd_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00374232,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_copywriting_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:copywriting#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:copywriting",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:copywriting"
+   ],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_copywriting_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0046887000000000005,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_git.git_log_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:git.git_log#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:git.git_log",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:git.git_log"
+   ],
+   "builtins": [
+    "ToolSearch",
+    "Glob"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_git.git_log_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00355892,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_fetch.fetch_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:fetch.fetch#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:fetch.fetch",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:fetch.fetch"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9,
+    14
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_fetch.fetch_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0034991900000000005,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_filesystem.directory_tree_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:filesystem.directory_tree#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:filesystem.directory_tree",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_filesystem.directory_tree_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0032339200000000004,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_github.list_notifications_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:github.list_notifications#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.list_notifications",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.list_notifications"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_github.list_notifications_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00295692,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_wikipedia.get_summary_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:wikipedia.get_summary#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:wikipedia.get_summary",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:wikipedia.get_summary"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    6,
+    12
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_wikipedia.get_summary_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00348564,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_json-canvas_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:json-canvas#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:json-canvas",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:json-canvas"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    8
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_json-canvas_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.003984660000000001,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_filesystem.directory_tree_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:filesystem.directory_tree#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:filesystem.directory_tree",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:filesystem.directory_tree"
+   ],
+   "builtins": [
+    "ToolSearch",
+    "Glob"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_filesystem.directory_tree_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0034477099999999997,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_wikipedia.get_summary_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:wikipedia.get_summary#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:wikipedia.get_summary",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:wikipedia.get_summary",
+    "tool:wikipedia.get_article"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9,
+    14
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_wikipedia.get_summary_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00396949,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_json-canvas_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:json-canvas#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:json-canvas",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "turn_limit_no_component",
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [],
+   "builtins": [
+    "Glob",
+    "Grep",
+    "Bash"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_json-canvas_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00351505,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_grill-me_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:grill-me#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:grill-me",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:grill-me"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_grill-me_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0031596799999999998,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_github.search_code_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:github.search_code#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.search_code",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:github.search_code"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9,
+    14
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_github.search_code_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00417362,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_github.search_code_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:github.search_code#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.search_code",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:github.search_code"
+   ],
+   "builtins": [
+    "ToolSearch",
+    "Grep"
+   ],
+   "evidence_lines": [
+    9,
+    14
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_github.search_code_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00364714,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_obsidian-markdown_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:obsidian-markdown#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:obsidian-markdown",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:obsidian-markdown"
+   ],
+   "builtins": [
+    "Grep",
+    "Glob"
+   ],
+   "evidence_lines": [
+    11
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_obsidian-markdown_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0036950200000000002,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_obsidian-markdown_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:obsidian-markdown#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:obsidian-markdown",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:obsidian-markdown"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    8
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_obsidian-markdown_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0041101,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_seo-audit_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:seo-audit#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:seo-audit",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:seo-audit"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    15
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_seo-audit_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0041801500000000005,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_youtube-transcript.get_transcript_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:youtube-transcript.get_transcript#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:youtube-transcript.get_transcript",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:youtube-transcript.get_transcript"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_youtube-transcript.get_transcript_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0036452000000000003,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_security-and-hardening_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:security-and-hardening#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:security-and-hardening",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "builtin_only",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [
+    "Grep",
+    "Glob"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_security-and-hardening_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00295669,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_git.git_log_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:git.git_log#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:git.git_log",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:git.git_log"
+   ],
+   "builtins": [
+    "Glob",
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    14
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_git.git_log_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00322376,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_filesystem.directory_tree_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:filesystem.directory_tree#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:filesystem.directory_tree",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:filesystem.directory_tree"
+   ],
+   "builtins": [
+    "ToolSearch",
+    "Glob"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_filesystem.directory_tree_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0035482199999999995,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_youtube-transcript.get_transcript_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:youtube-transcript.get_transcript#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:youtube-transcript.get_transcript",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:youtube-transcript.get_transcript"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_youtube-transcript.get_transcript_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0030488700000000004,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_wikipedia.get_summary_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:wikipedia.get_summary#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:wikipedia.get_summary",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:wikipedia.get_article",
+    "tool:wikipedia.get_summary",
+    "tool:wikipedia.search_wikipedia"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9,
+    12,
+    15
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_wikipedia.get_summary_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00384731,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_github.list_notifications_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:github.list_notifications#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.list_notifications",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.list_notifications"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_github.list_notifications_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0029728200000000006,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_humanizer_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:humanizer#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:humanizer",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:humanizer"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    8
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_humanizer_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0032820500000000008,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_wikipedia.get_summary_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:wikipedia.get_summary#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:wikipedia.get_summary",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:wikipedia.get_summary",
+    "tool:wikipedia.get_article"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9,
+    16
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_wikipedia.get_summary_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00405752,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_yahoo-finance.get_current_stock_price_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:yahoo-finance.get_current_stock_price#0",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:yahoo-finance.get_current_stock_price",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:yahoo-finance.get_current_stock_price"
+   ],
+   "builtins": [
+    "ToolSearch",
+    "WebSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_yahoo-finance.get_current_stock_price_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0033922500000000003,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_wikipedia.get_summary_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:wikipedia.get_summary#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:wikipedia.get_summary",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:wikipedia.get_summary"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9,
+    14
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_wikipedia.get_summary_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00332555,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_json-canvas_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:json-canvas#1",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:json-canvas",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:json-canvas"
+   ],
+   "builtins": [
+    "Glob",
+    "Read"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_json-canvas_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00363052,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_humanizer_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:humanizer#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:humanizer",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "no_tool_call",
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [],
+   "builtins": [],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_humanizer_2__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00220737,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__skill_copywriting_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "skill:copywriting#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:copywriting",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:copywriting"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    6
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__skill_copywriting_0__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.0032560999999999996,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_github.create_issue_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:github.create_issue#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.create_issue",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.create_issue"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    9,
+    15
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_github.create_issue_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00473273,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__tool_github.create_issue_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "tool:github.create_issue#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.create_issue",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:github.create_issue",
+    "tool:github.search_issues"
+   ],
+   "builtins": [
+    "ToolSearch"
+   ],
+   "evidence_lines": [
+    13
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__tool_github.create_issue_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.004592120000000001,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_github.search_code_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:github.search_code#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:github.search_code",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:github.search_code"
+   ],
+   "builtins": [
+    "ToolSearch",
+    "WebSearch"
+   ],
+   "evidence_lines": [
+    9,
+    11,
+    13,
+    28
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_github.search_code_1__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00393783,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_grill-me_0__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:grill-me#0",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:grill-me",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "skill:grill-me"
+   ],
+   "builtins": [
+    "Glob"
+   ],
+   "evidence_lines": [
+    13
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_grill-me_0__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0038489299999999995,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_fetch.fetch_1__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:fetch.fetch#1",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:fetch.fetch",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "completed",
+   "components": [
+    "tool:fetch.fetch"
+   ],
+   "builtins": [
+    "Agent",
+    "WebFetch"
+   ],
+   "evidence_lines": [
+    3
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_fetch.fetch_1__r0__a1.jsonl",
+   "lexical_overlap": false,
+   "cost_usd": 0.00380404,
+   "n_installed": 1,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__full__skill_json-canvas_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "request_id": "skill:json-canvas#2",
+   "rep": 0,
+   "kind": "skill",
+   "target": "skill:json-canvas",
+   "selected": false,
+   "first_batch_target": false,
+   "miss_class": "turn_limit_no_component",
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [],
+   "builtins": [
+    "Glob",
+    "Grep"
+   ],
+   "evidence_lines": [],
+   "raw_log": "raw/claude-code_haiku_t4__full__skill_json-canvas_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.00402811,
+   "n_installed": 60,
+   "target_not_exposed": false
+  },
+  {
+   "attempt_id": "claude-code_haiku_t4__alone__tool_yahoo-finance.get_current_stock_price_2__r0__a1",
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "request_id": "tool:yahoo-finance.get_current_stock_price#2",
+   "rep": 0,
+   "kind": "tool",
+   "target": "tool:yahoo-finance.get_current_stock_price",
+   "selected": true,
+   "first_batch_target": true,
+   "miss_class": null,
+   "correct_negative": null,
+   "termination": "turn_limit",
+   "components": [
+    "tool:yahoo-finance.get_current_stock_price"
+   ],
+   "builtins": [
+    "ToolSearch",
+    "WebSearch"
+   ],
+   "evidence_lines": [
+    9
+   ],
+   "raw_log": "raw/claude-code_haiku_t4__alone__tool_yahoo-finance.get_current_stock_price_2__r0__a1.jsonl",
+   "lexical_overlap": true,
+   "cost_usd": 0.0033838600000000003,
+   "n_installed": 1,
+   "target_not_exposed": false
+  }
+ ],
+ "audit": {
+  "schema": "fittingroom.audit/1",
+  "inputs": {
+   "skill_roots": [
+    "demo-report/inputs/skills"
+   ],
+   "tool_files": [
+    "demo-report/inputs/mcp_tools.json"
+   ],
+   "mcp_config_servers": [],
+   "catalog_sha256": "bdd6df787f2c5900428ab180b511e7c0ca0f636da66024446ada85783f015617"
+  },
+  "method": {
+   "token_estimate": "characters / 4",
+   "lookalike": "Jaccard overlap of description words (>2 chars, stopwords removed) >= 0.50, union >= 6 words",
+   "trigger_wording_regex": "\\b(when|whenever|use (?:this|it|for|to|if|on|with)|trigger(?:s|ed)?|if the user|for requests?|invoke|asks? (?:to|for|about)|wants? to)\\b"
+  },
+  "skills": {
+   "skill_files": 30,
+   "unique_skills": 30,
+   "per_skill": [
+    {
+     "id": "skill:ab-testing",
+     "name": "ab-testing",
+     "path": "demo-report/inputs/skills/ab-testing/SKILL.md",
+     "listing_chars": 119,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:animate",
+     "name": "animate",
+     "path": "demo-report/inputs/skills/animate/SKILL.md",
+     "listing_chars": 472,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:animation-performance",
+     "name": "animation-performance",
+     "path": "demo-report/inputs/skills/animation-performance/SKILL.md",
+     "listing_chars": 117,
+     "has_when_to_use_field": false,
+     "issues": [
+      "no-when-to-use-wording"
+     ]
+    },
+    {
+     "id": "skill:apple-design",
+     "name": "apple-design",
+     "path": "demo-report/inputs/skills/apple-design/SKILL.md",
+     "listing_chars": 124,
+     "has_when_to_use_field": false,
+     "issues": [
+      "no-when-to-use-wording"
+     ]
+    },
+    {
+     "id": "skill:churn-prevention",
+     "name": "churn-prevention",
+     "path": "demo-report/inputs/skills/churn-prevention/SKILL.md",
+     "listing_chars": 225,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:code-review-and-quality",
+     "name": "code-review-and-quality",
+     "path": "demo-report/inputs/skills/code-review-and-quality/SKILL.md",
+     "listing_chars": 237,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:cold-email",
+     "name": "cold-email",
+     "path": "demo-report/inputs/skills/cold-email/SKILL.md",
+     "listing_chars": 211,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:copywriting",
+     "name": "copywriting",
+     "path": "demo-report/inputs/skills/copywriting/SKILL.md",
+     "listing_chars": 478,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:defuddle",
+     "name": "defuddle",
+     "path": "demo-report/inputs/skills/defuddle/SKILL.md",
+     "listing_chars": 260,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:diagnosing-bugs",
+     "name": "diagnosing-bugs",
+     "path": "demo-report/inputs/skills/diagnosing-bugs/SKILL.md",
+     "listing_chars": 156,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:doubt-driven-development",
+     "name": "doubt-driven-development",
+     "path": "demo-report/inputs/skills/doubt-driven-development/SKILL.md",
+     "listing_chars": 91,
+     "has_when_to_use_field": false,
+     "issues": [
+      "no-when-to-use-wording"
+     ]
+    },
+    {
+     "id": "skill:frontend-ui-engineering",
+     "name": "frontend-ui-engineering",
+     "path": "demo-report/inputs/skills/frontend-ui-engineering/SKILL.md",
+     "listing_chars": 240,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:grill-me",
+     "name": "grill-me",
+     "path": "demo-report/inputs/skills/grill-me/SKILL.md",
+     "listing_chars": 51,
+     "has_when_to_use_field": false,
+     "issues": [
+      "no-when-to-use-wording"
+     ]
+    },
+    {
+     "id": "skill:handoff",
+     "name": "handoff",
+     "path": "demo-report/inputs/skills/handoff/SKILL.md",
+     "listing_chars": 86,
+     "has_when_to_use_field": false,
+     "issues": [
+      "no-when-to-use-wording"
+     ]
+    },
+    {
+     "id": "skill:humanizer",
+     "name": "humanizer",
+     "path": "demo-report/inputs/skills/humanizer/SKILL.md",
+     "listing_chars": 297,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:interview-me",
+     "name": "interview-me",
+     "path": "demo-report/inputs/skills/interview-me/SKILL.md",
+     "listing_chars": 139,
+     "has_when_to_use_field": false,
+     "issues": [
+      "no-when-to-use-wording"
+     ]
+    },
+    {
+     "id": "skill:json-canvas",
+     "name": "json-canvas",
+     "path": "demo-report/inputs/skills/json-canvas/SKILL.md",
+     "listing_chars": 225,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:marketing-ideas",
+     "name": "marketing-ideas",
+     "path": "demo-report/inputs/skills/marketing-ideas/SKILL.md",
+     "listing_chars": 142,
+     "has_when_to_use_field": false,
+     "issues": [
+      "no-when-to-use-wording"
+     ]
+    },
+    {
+     "id": "skill:obsidian-markdown",
+     "name": "obsidian-markdown",
+     "path": "demo-report/inputs/skills/obsidian-markdown/SKILL.md",
+     "listing_chars": 262,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:onboarding",
+     "name": "onboarding",
+     "path": "demo-report/inputs/skills/onboarding/SKILL.md",
+     "listing_chars": 112,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:product-marketing",
+     "name": "product-marketing",
+     "path": "demo-report/inputs/skills/product-marketing/SKILL.md",
+     "listing_chars": 81,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:public-relations",
+     "name": "public-relations",
+     "path": "demo-report/inputs/skills/public-relations/SKILL.md",
+     "listing_chars": 137,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:remove-animations",
+     "name": "remove-animations",
+     "path": "demo-report/inputs/skills/remove-animations/SKILL.md",
+     "listing_chars": 115,
+     "has_when_to_use_field": false,
+     "issues": [
+      "no-when-to-use-wording"
+     ]
+    },
+    {
+     "id": "skill:review-animations",
+     "name": "review-animations",
+     "path": "demo-report/inputs/skills/review-animations/SKILL.md",
+     "listing_chars": 111,
+     "has_when_to_use_field": false,
+     "issues": [
+      "no-when-to-use-wording"
+     ]
+    },
+    {
+     "id": "skill:security-and-hardening",
+     "name": "security-and-hardening",
+     "path": "demo-report/inputs/skills/security-and-hardening/SKILL.md",
+     "listing_chars": 600,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:seo-audit",
+     "name": "seo-audit",
+     "path": "demo-report/inputs/skills/seo-audit/SKILL.md",
+     "listing_chars": 405,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:spec-driven-development",
+     "name": "spec-driven-development",
+     "path": "demo-report/inputs/skills/spec-driven-development/SKILL.md",
+     "listing_chars": 202,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:tdd",
+     "name": "tdd",
+     "path": "demo-report/inputs/skills/tdd/SKILL.md",
+     "listing_chars": 149,
+     "has_when_to_use_field": false,
+     "issues": []
+    },
+    {
+     "id": "skill:teach",
+     "name": "teach",
+     "path": "demo-report/inputs/skills/teach/SKILL.md",
+     "listing_chars": 61,
+     "has_when_to_use_field": false,
+     "issues": [
+      "no-when-to-use-wording"
+     ]
+    },
+    {
+     "id": "skill:test-driven-development",
+     "name": "test-driven-development",
+     "path": "demo-report/inputs/skills/test-driven-development/SKILL.md",
+     "listing_chars": 121,
+     "has_when_to_use_field": false,
+     "issues": [
+      "no-when-to-use-wording"
+     ]
+    }
+   ],
+   "issue_counts": {
+    "no-when-to-use-wording": 11
+   }
+  },
+  "harness_budgets": {
+   "claude-code": {
+    "listing_chars": 6567,
+    "listing_tokens_est": 1642,
+    "budget_chars": 8000,
+    "budget_tokens_est": 2000,
+    "fits": true,
+    "descriptions_truncated_by_cap": 0,
+    "overflow_rule": "descriptions of the least-used skills are dropped; names stay listed",
+    "source": "https://code.claude.com/docs/en/skills.md (checked 2026-11-20)",
+    "context_window_tokens": 200000
+   },
+   "codex": {
+    "listing_chars": 6567,
+    "listing_tokens_est": 1642,
+    "budget_tokens": 5440,
+    "budget_chars_est": 21760,
+    "fits": true,
+    "overflow_rule": "descriptions are shortened first, then omitted",
+    "source": "https://learn.chatgpt.com/docs/build-skills (checked 2026-11-20)",
+    "context_window_tokens": 272000
+   }
+  },
+  "mcp": {
+   "servers": 7,
+   "tools": 30,
+   "definition_tokens_est": 5502,
+   "share_of_claude_window_pct": 2.75,
+   "share_of_codex_window_pct": 2.02,
+   "per_server": [
+    {
+     "server": "fetch",
+     "tools": 1,
+     "definition_chars": 874,
+     "definition_tokens_est": 219,
+     "largest": [
+      [
+       "fetch",
+       874
+      ]
+     ]
+    },
+    {
+     "server": "filesystem",
+     "tools": 5,
+     "definition_chars": 2660,
+     "definition_tokens_est": 665,
+     "largest": [
+      [
+       "read_file",
+       752
+      ],
+      [
+       "search_files",
+       577
+      ],
+      [
+       "directory_tree",
+       491
+      ]
+     ]
+    },
+    {
+     "server": "git",
+     "tools": 5,
+     "definition_chars": 1084,
+     "definition_tokens_est": 271,
+     "largest": [
+      [
+       "git_diff",
+       290
+      ],
+      [
+       "git_log",
+       217
+      ],
+      [
+       "git_commit",
+       210
+      ]
+     ]
+    },
+    {
+     "server": "github",
+     "tools": 12,
+     "definition_chars": 15767,
+     "definition_tokens_est": 3942,
+     "largest": [
+      [
+       "list_issues",
+       2295
+      ],
+      [
+       "search_issues",
+       1904
+      ],
+      [
+       "list_notifications",
+       1758
+      ]
+     ]
+    },
+    {
+     "server": "wikipedia",
+     "tools": 3,
+     "definition_chars": 583,
+     "definition_tokens_est": 146,
+     "largest": [
+      [
+       "search_wikipedia",
+       244
+      ],
+      [
+       "get_article",
+       173
+      ],
+      [
+       "get_summary",
+       166
+      ]
+     ]
+    },
+    {
+     "server": "yahoo-finance",
+     "tools": 3,
+     "definition_chars": 742,
+     "definition_tokens_est": 186,
+     "largest": [
+      [
+       "get_stock_price_by_date",
+       315
+      ],
+      [
+       "get_current_stock_price",
+       229
+      ],
+      [
+       "get_news",
+       198
+      ]
+     ]
+    },
+    {
+     "server": "youtube-transcript",
+     "tools": 1,
+     "definition_chars": 291,
+     "definition_tokens_est": 73,
+     "largest": [
+      [
+       "get_transcript",
+       291
+      ]
+     ]
+    }
+   ],
+   "config_servers_without_definitions": [],
+   "note": "Claude Code 2.1.328 deferred MCP definitions behind ToolSearch in the study; Codex appeared to load them in full (unverified). The estimate is the size of the full definitions."
+  },
+  "duplicates": {
+   "skill_names": {},
+   "builtin_name_clashes": [],
+   "tool_ids": [],
+   "claude_tool_name_collisions": []
+  },
+  "lookalikes": []
+ },
+ "verification": {
+  "checked": 120,
+  "matching": 120,
+  "mismatches": [],
+  "without_raw_log": 0,
+  "raw_hash_mismatch": []
+ }
+}

@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "skillcheck"
+name = "fittingroom"
 version = "0.1.0"
 description = "Measure how often an AI agent selects the right skill or tool, and how that changes as more are installed."
 readme = "README.md"
@@ -23,7 +23,7 @@ test = ["pytest>=7"]
 langgraph = ["langgraph>=0.2", "langchain-core>=0.3"]
 
 [project.scripts]
-skillcheck = "skillcheck.cli:main"
+fittingroom = "fittingroom.cli:main"
 
 [project.urls]
 Study = "https://galinaalperovich.github.io/closet-full-of-skills/"
@@ -33,7 +33,7 @@ Data = "https://github.com/galinaalperovich/closet-full-of-skills"
 where = ["src"]
 
 [tool.setuptools.package-data]
-skillcheck = ["py.typed"]
+fittingroom = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

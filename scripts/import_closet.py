@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert Experiment 1 records of the closet-full-of-skills study into a skillcheck run folder.
+"""Convert Experiment 1 records of the closet-full-of-skills study into a fittingroom run folder.
 
     python3 scripts/import_closet.py <closet-full-of-skills dir> haiku <out dir>
 
@@ -7,7 +7,7 @@ The study kept summaries, not raw logs, so the imported runs have no raw log and
 approximations, both flagged in plan.json: `first_batch_target` (first recorded skill == target)
 and the miss class "builtin_only" vs "no_tool_call" (from the recorded first tool). The primary
 metric (`selected` = the study's `hit`) and termination are exact. The test suite checks that
-skillcheck's analysis reproduces the published rates and intervals from this import.
+fittingroom's analysis reproduces the published rates and intervals from this import.
 """
 import hashlib
 import json
@@ -16,7 +16,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "src"))
-from skillcheck.requests import freeze, normalize_rows  # noqa: E402
+from fittingroom import __version__  # noqa: E402
+from fittingroom.requests import freeze, normalize_rows  # noqa: E402
 
 COND = {"alone": "alone", "pack20": "n20", "crowd200": "n220", "crowd1000": "n1020"}
 SIZES = {"alone": 1, "n20": 20, "n220": 220, "n1020": 1020}
@@ -57,7 +58,7 @@ def main(src, model, out):
             else:
                 miss = "no_tool_call"
             cond = COND[r["cond"]]
-            rec = {"schema": "skillcheck.run/1", "attempt_id": "closet_%s_%d" % (model, ln), "config": cfg, "adapter": "claude-code",
+            rec = {"schema": "fittingroom.run/1", "attempt_id": "closet_%s_%d" % (model, ln), "config": cfg, "adapter": "claude-code",
                    "condition": cond, "request_id": "%s#%d" % (t, r["i"]), "rep": r.get("rep", 0), "attempt": 1, "kind": "skill",
                    "target": t, "accept": [t], "lexical_overlap": [], "n_installed": {"skills": SIZES[cond], "tools": 0},
                    "raw_log": None, "source": {"file": os.path.basename(path), "line": ln, "sha256": sha},
@@ -70,7 +71,7 @@ def main(src, model, out):
                              "n_skill_reads": len(comps), "miss_class": miss},
                    "usage": None, "cost_usd": r.get("cost"), "cost_basis": "claude-code total_cost_usd (as recorded by the study)", "info": {}}
             fh.write(json.dumps(rec) + "\n"); n += 1
-    plan = {"schema": "skillcheck.plan/1", "created": "2026-11-20", "skillcheck_version": "import", "seed": 20261120,
+    plan = {"schema": "fittingroom.plan/1", "created": "2026-11-20", "fittingroom_version": __version__, "seed": 20261120,
             "conditions": ["alone", "n20", "n220", "n1020"], "condition_sizes": SIZES, "reps": 1 if model == "haiku" else 3,
             "stubs": {"style": "terminal"},
             "requests": {"path": "requests.frozen.json", "sha256": doc["sha256"], "n": doc["n_requests"], "source": doc["source"], "kinds": {"skill": doc["n_requests"]}},

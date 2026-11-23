@@ -1,5 +1,0 @@
-config,requests,condition,installed,k,n,rate,wilson_lo,wilson_hi,n_requests,ci_lo,ci_hi,ci_method,first_batch_k,first_batch_rate,turn_limited,turn_limited_with_target,target_not_exposed
-claude-code/haiku/t3,all,alone,1,94,120,0.783333,0.701455,0.847634,120,0.708333,0.85,"request-cluster bootstrap (B=2000, seed=20261120)",94,0.783333,13,8,0
-claude-code/haiku/t3,all,n20,20,57,120,0.475,0.387819,0.563732,120,0.383333,0.566667,"request-cluster bootstrap (B=2000, seed=20261120)",56,0.466667,32,6,0
-claude-code/haiku/t3,all,n220,220,30,120,0.25,0.181097,0.334413,120,0.183125,0.325,"request-cluster bootstrap (B=2000, seed=20261120)",29,0.241667,53,6,0
-claude-code/haiku/t3,all,n1020,1020,19,120,0.158333,0.103769,0.234095,120,0.091667,0.225,"request-cluster bootstrap (B=2000, seed=20261120)",19,0.158333,60,4,0

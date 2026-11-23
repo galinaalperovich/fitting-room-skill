@@ -1,5 +1,0 @@
-config,condition,attempts,retained,infra_failed_attempts,jobs_without_valid_attempt,completed,turn_limit,by_termination
-claude-code/haiku/t3,alone,120,120,0,0,107,13,"{""completed"": 107, ""turn_limit"": 13}"
-claude-code/haiku/t3,n20,120,120,0,0,88,32,"{""completed"": 88, ""turn_limit"": 32}"
-claude-code/haiku/t3,n220,120,120,0,0,67,53,"{""completed"": 67, ""turn_limit"": 53}"
-claude-code/haiku/t3,n1020,120,120,0,0,60,60,"{""completed"": 60, ""turn_limit"": 60}"

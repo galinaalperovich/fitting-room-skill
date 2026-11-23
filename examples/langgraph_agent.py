@@ -1,6 +1,6 @@
 """Example custom adapter: a LangGraph tool-calling agent.
 
-    skillcheck run --adapter custom --agent examples/langgraph_agent.py:run \
+    fittingroom run --adapter custom --agent examples/langgraph_agent.py:run \
         --agent-python /path/to/env-with-langgraph/bin/python \
         --model claude-haiku-5-5 --agent-option provider=anthropic ...
 
@@ -98,7 +98,7 @@ def make_model(ctx):
 
 
 def run(request, catalog, ctx, model=None):
-    """skillcheck entry point. `model` can be injected (tests use a scripted fake model)."""
+    """fittingroom entry point. `model` can be injected (tests use a scripted fake model)."""
     tools = build_tools(catalog)
     graph = build_graph(model or make_model(ctx), tools)
     term = capture(graph, request, ctx, ctx.max_steps)

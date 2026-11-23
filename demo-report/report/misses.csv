@@ -1,0 +1,3 @@
+config,condition,n,selected,other_skill,other_tool,turn_limit_no_component,builtin_only,no_tool_call
+claude-code/haiku/t4,alone,60,52,0,0,1,5,2
+claude-code/haiku/t4,full,60,43,0,0,2,12,3

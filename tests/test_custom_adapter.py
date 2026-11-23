@@ -4,11 +4,11 @@ import os
 import sys
 import textwrap
 
-from skillcheck.adapters import build_index
-from skillcheck.adapters.base import read_raw, run_logged
-from skillcheck.adapters.custom import CustomAdapter, parse_events
-from skillcheck.agent_api import AgentCatalog
-from skillcheck.score import score
+from fittingroom.adapters import build_index
+from fittingroom.adapters.base import read_raw, run_logged
+from fittingroom.adapters.custom import CustomAdapter, parse_events
+from fittingroom.agent_api import AgentCatalog
+from fittingroom.score import score
 
 
 def test_resolution_rules(demo_catalog):

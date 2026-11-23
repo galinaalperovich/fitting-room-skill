@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Source of docs/hero-light.png and docs/hero-dark.png (rendered at 1280x440, 2x, light and dark color scheme). -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+:root { --bg: #f6f7f9; --ink: #1a1e26; --muted: #5a6271; --accent: #2e5a88; --chip: #e6edf5; --line: #dde1e8; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #121418; --ink: #e8ebf0; --muted: #9aa3b1; --accent: #8db2dc; --chip: #1f2a38; --line: #2b3039; }
+}
+html, body { margin: 0; }
+body { width: 1280px; height: 440px; background: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  display: flex; align-items: center; justify-content: center; }
+.wrap { width: 1080px; display: flex; flex-direction: column; gap: 22px; }
+.mark { display: flex; align-items: center; gap: 22px; }
+.mark svg { width: 96px; height: 64px; flex: none; }
+.mark svg path { fill: none; stroke: var(--accent); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+h1 { font-size: 76px; letter-spacing: -0.025em; margin: 0; line-height: 1; }
+.tag { font-size: 34px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+.desc { font-size: 22px; color: var(--muted); margin: 0; max-width: 980px; line-height: 1.45; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.chips span { font-size: 17px; background: var(--chip); color: var(--ink); padding: 7px 14px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mark">
+    <svg viewBox="0 0 120 80" aria-hidden="true">
+      <path d="M60 28 V22 a8 8 0 1 1 8 -8"/>
+      <path d="M60 28 L110 64 Q114 68 108 68 H12 Q6 68 10 64 Z"/>
+    </svg>
+    <h1>Fitting Room</h1>
+  </div>
+  <p class="tag">Try your skills on before your agent has to.</p>
+  <p class="desc">The more skills and MCP tools you install, the less often your agent picks the right one. Fitting Room measures that on your own collection.</p>
+  <div class="chips">
+    <span>Claude Code · Codex · your own agent</span>
+    <span>No model of its own</span>
+    <span>One dependency</span>
+    <span>Every number traced to a log line</span>
+  </div>
+</div>
+</body>
+</html>

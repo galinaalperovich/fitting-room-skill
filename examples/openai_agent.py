@@ -1,9 +1,9 @@
 """Example custom adapter: a plain function-calling loop on the OpenAI Chat Completions API.
 
-    skillcheck run --adapter custom --agent examples/openai_agent.py:run \
+    fittingroom run --adapter custom --agent examples/openai_agent.py:run \
         --model <model id> --prices prices.json --allow-paid --max-spend-usd 2 ...
 
-Billed per token: use --allow-paid and a cap, and give skillcheck a price for the model (--prices).
+Billed per token: use --allow-paid and a cap, and give fittingroom a price for the model (--prices).
 Same pattern as anthropic_agent.py: load_skill + one function per MCP tool, the skill listing in the
 system message, stub results only, every tool call recorded with the loop iteration as its step.
 

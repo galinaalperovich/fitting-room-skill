@@ -8,10 +8,10 @@ import sys
 import pytest
 from conftest import DEMO
 
-from skillcheck.adapters import CodexAdapter, CustomAdapter, MockAdapter
-from skillcheck.catalog import Catalog
-from skillcheck.requests import freeze, normalize_rows, _rows_from_file
-from skillcheck.runner import Runner, components_for, filler_order, parse_conditions
+from fittingroom.adapters import CodexAdapter, CustomAdapter, MockAdapter
+from fittingroom.catalog import Catalog
+from fittingroom.requests import freeze, normalize_rows, _rows_from_file
+from fittingroom.runner import Runner, components_for, filler_order, parse_conditions
 
 
 @pytest.fixture
@@ -96,8 +96,8 @@ def test_dry_run_estimate(tmp_path, demo_catalog, frozen):
 
 
 def test_stub_server_and_snapshot(tmp_path):
-    from skillcheck.mcp_snapshot import snapshot
-    from skillcheck.workspace import STUB_SERVER
+    from fittingroom.mcp_snapshot import snapshot
+    from fittingroom.workspace import STUB_SERVER
     tools = [{"name": "get_forecast", "description": "d", "inputSchema": {"type": "object", "properties": {}}}]
     tp = tmp_path / "t.json"; tp.write_text(json.dumps(tools))
     log = tmp_path / "calls.jsonl"
@@ -115,7 +115,7 @@ def test_stub_server_and_snapshot(tmp_path):
 
 
 def test_stub_server_logs_tools_list(tmp_path, demo_catalog):
-    from skillcheck.workspace import read_server_connections, write_mcp
+    from fittingroom.workspace import read_server_connections, write_mcp
     cfg = str(tmp_path / "cfg")
     servers = write_mcp(cfg, demo_catalog.subset(["tool:weather.get_forecast"]).tools, "stub")
     assert read_server_connections(cfg) == []

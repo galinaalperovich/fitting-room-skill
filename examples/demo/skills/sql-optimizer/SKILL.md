@@ -6,4 +6,4 @@ when_to_use: Use when a database query is slow or the user shares an EXPLAIN pla
 
 # sql-optimizer
 
-(Example skill written for the skillcheck demo. Its body is never shown to agents during a run.)
+(Example skill written for the fittingroom demo. Its body is never shown to agents during a run.)

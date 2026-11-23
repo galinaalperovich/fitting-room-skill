@@ -1,5 +1,5 @@
-from skillcheck.adapters.base import Call, Trace
-from skillcheck.score import score
+from fittingroom.adapters.base import Call, Trace
+from fittingroom.score import score
 
 
 def tr(calls, term="completed"):

@@ -1,12 +1,12 @@
 """Example custom adapter: a plain tool-use loop on the Claude Messages API (Anthropic Python SDK).
 
-    skillcheck run --adapter custom --agent examples/anthropic_agent.py:run \
+    fittingroom run --adapter custom --agent examples/anthropic_agent.py:run \
         --model claude-haiku-5-5 --allow-paid --max-spend-usd 2 ...
 
 Billed per token on your API key: use --allow-paid and a cap. The catalog is exposed as tools
 (load_skill + one tool per MCP definition) and the skill listing goes in the system prompt, as
 Claude Code does. Every tool_use block is recorded with the loop iteration as its step; tool results
-are stubs from AgentCatalog.call, so nothing real runs. Usage is reported, and skillcheck prices it.
+are stubs from AgentCatalog.call, so nothing real runs. Usage is reported, and fittingroom prices it.
 
 No server-side `fallbacks`: a fallback would let a different model answer some requests, which
 would mix two models in one measured configuration. A refusal is recorded as it happened.

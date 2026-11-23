@@ -1,5 +1,5 @@
 {
- "schema": "skillcheck.requests/1",
+ "schema": "fittingroom.requests/1",
  "frozen_at": "2026-11-20T00:00:00+00:00",
  "source": "closet-full-of-skills/prompts.json",
  "note": "imported from the published study (Experiment 1)",

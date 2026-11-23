@@ -4,11 +4,11 @@ import json
 import pytest
 from conftest import lines
 
-from skillcheck.adapters.base import Trace
-from skillcheck.adapters.codex import CodexAdapter, parse_jsonl
-from skillcheck.cost import PRICES, cost_from_usage
-from skillcheck.runner import Runner
-from skillcheck.score import score
+from fittingroom.adapters.base import Trace
+from fittingroom.adapters.codex import CodexAdapter, parse_jsonl
+from fittingroom.cost import PRICES, cost_from_usage
+from fittingroom.runner import Runner
+from fittingroom.score import score
 
 BLOCKED = "failed: MCP tool call requires approval, but approval policy is never"
 

@@ -15,5 +15,5 @@ def lines(name):
 
 @pytest.fixture
 def demo_catalog():
-    from skillcheck.catalog import Catalog
+    from fittingroom.catalog import Catalog
     return Catalog.load([os.path.join(DEMO, "skills")], [os.path.join(DEMO, "mcp_tools.json")])

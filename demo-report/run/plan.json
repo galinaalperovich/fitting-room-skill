@@ -1,0 +1,76 @@
+{
+ "schema": "fittingroom.plan/1",
+ "created": "2026-11-23T23:03:29+00:00",
+ "fittingroom_version": "0.1.0",
+ "python": "3.13.1",
+ "platform": "macOS-26.5.2",
+ "fingerprint": {
+  "seed": 20261120,
+  "conditions": [
+   "alone",
+   "full"
+  ],
+  "reps": 1,
+  "stub_sha256": [
+   "0d9496364509bdb69db59371740d426df70ba265cc839d06c3e832bbf63cceeb",
+   "dc20bf20a8852e1fb79f6e6e96f7b8f616908286f443e992b297a7221852504f"
+  ],
+  "requests_sha256": "c2a87b0324a0eb67f205f854147e9159c9211838bfe3800b7d91b4ca27decd4d",
+  "catalog_sha256": "bdd6df787f2c5900428ab180b511e7c0ca0f636da66024446ada85783f015617",
+  "configs": [
+   "claude-code/haiku/t4"
+  ]
+ },
+ "conditions": [
+  "alone",
+  "full"
+ ],
+ "condition_sizes": {
+  "alone": 1,
+  "full": 60
+ },
+ "reps": 1,
+ "seed": 20261120,
+ "filler_order_sha256": "e32e62f795bb52289d7e22ca1c23c53f206a4d568e2c273125624b655fb76fde",
+ "stubs": {
+  "style": "neutral",
+  "skill_body": "This is a placeholder for the '{name}' skill in a selection test; its real instructions are not installed. Continue with the request using your general abilities.",
+  "tool_result": "Test environment: the call to {tool} was received and accepted. No real action was taken and no data is available.",
+  "skill_body_sha256": "0d9496364509bdb69db59371740d426df70ba265cc839d06c3e832bbf63cceeb",
+  "tool_result_sha256": "dc20bf20a8852e1fb79f6e6e96f7b8f616908286f443e992b297a7221852504f"
+ },
+ "requests": {
+  "path": "requests.frozen.json",
+  "sha256": "c2a87b0324a0eb67f205f854147e9159c9211838bfe3800b7d91b4ca27decd4d",
+  "n": 60,
+  "source": "requests.json",
+  "kinds": {
+   "skill": 30,
+   "tool": 30
+  }
+ },
+ "catalog": {
+  "sha256": "bdd6df787f2c5900428ab180b511e7c0ca0f636da66024446ada85783f015617",
+  "n_skills": 30,
+  "n_tools": 30
+ },
+ "configs": {
+  "claude-code/haiku/t4": {
+   "adapter": "claude-code",
+   "model_requested": "haiku",
+   "turn_cap": 4,
+   "observation_window": "--max-turns 4",
+   "disallowed_tools": "Bash",
+   "timeout_s": 300,
+   "skill_layout": ".claude/skills/<name>/SKILL.md",
+   "detector": "Skill tool_use = skill invocation attempt; mcp__<server>__<tool> tool_use = MCP call",
+   "stub_mcp_allowed": true,
+   "extra_args": [],
+   "harness_version": "2.1.328 (Claude Code)"
+  }
+ },
+ "n_jobs": 120,
+ "skipped_requests": [],
+ "spend_cap_usd": 2.0,
+ "selection_label": "selection within the observation window, not answer quality"
+}

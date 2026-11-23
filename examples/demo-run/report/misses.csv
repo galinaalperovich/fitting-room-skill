@@ -1,4 +1,0 @@
-config,condition,n,selected,other_skill,other_tool,turn_limit_no_component,builtin_only,no_tool_call
-mock/default/s4,alone,26,20,0,0,0,6,0
-mock/default/s4,n6,26,20,2,2,0,2,0
-mock/default/s4,full,26,12,2,4,2,6,0

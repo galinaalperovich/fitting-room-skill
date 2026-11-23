@@ -1,0 +1,9 @@
+config,target,alone_rate,largest_condition,largest_rate,drop,picked_instead,miss_classes,lookalikes,audit_issues
+claude-code/haiku/t4,skill:security-and-hardening,0.666667,full,0.0,0.666667,[],"{""builtin_only"": 3}",[],[]
+claude-code/haiku/t4,skill:tdd,1.0,full,0.333333,0.666667,[],"{""builtin_only"": 1, ""turn_limit_no_component"": 1}",[],[]
+claude-code/haiku/t4,skill:animate,0.666667,full,0.333333,0.333333,[],"{""builtin_only"": 2}",[],[]
+claude-code/haiku/t4,tool:filesystem.directory_tree,0.666667,full,0.333333,0.333333,[],"{""builtin_only"": 2}",[],[]
+claude-code/haiku/t4,skill:humanizer,0.333333,full,0.333333,0.0,[],"{""no_tool_call"": 2}",[],[]
+claude-code/haiku/t4,skill:copywriting,1.0,full,0.666667,0.333333,[],"{""no_tool_call"": 1}",[],[]
+claude-code/haiku/t4,skill:diagnosing-bugs,1.0,full,0.666667,0.333333,[],"{""builtin_only"": 1}",[],[]
+claude-code/haiku/t4,skill:obsidian-markdown,1.0,full,0.666667,0.333333,[],"{""builtin_only"": 1}",[],[]

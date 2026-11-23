@@ -1,7 +1,7 @@
 {
- "schema": "skillcheck.plan/1",
+ "schema": "fittingroom.plan/1",
  "created": "2026-11-20",
- "skillcheck_version": "import",
+ "fittingroom_version": "import",
  "seed": 20261120,
  "conditions": [
   "alone",

@@ -1,0 +1,394 @@
+{
+ "requests": [
+  {
+   "target": "tdd",
+   "text": "Add a discount code feature to the cart, and do it test-first."
+  },
+  {
+   "target": "tdd",
+   "text": "Fix this off-by-one bug using red-green-refactor."
+  },
+  {
+   "target": "tdd",
+   "text": "I want integration tests driving this new endpoint before any implementation."
+  },
+  {
+   "target": "diagnosing-bugs",
+   "text": "Diagnose why the checkout page throws a 500 only in production."
+  },
+  {
+   "target": "diagnosing-bugs",
+   "text": "This endpoint got 4x slower after last week's release. Find out why."
+  },
+  {
+   "target": "diagnosing-bugs",
+   "text": "Debug this: the worker crashes intermittently with no stack trace."
+  },
+  {
+   "target": "grill-me",
+   "text": "Grill me on this plan before I start building."
+  },
+  {
+   "target": "grill-me",
+   "text": "Here is my design for the new billing system. Interview me relentlessly until the holes show."
+  },
+  {
+   "target": "grill-me",
+   "text": "I have a rough plan for the migration. Ask me hard questions to sharpen it."
+  },
+  {
+   "target": "obsidian-markdown",
+   "text": "Write a note for my Obsidian vault about project Atlas with wikilinks to the people involved."
+  },
+  {
+   "target": "obsidian-markdown",
+   "text": "Add a callout and some frontmatter properties to this Obsidian note."
+  },
+  {
+   "target": "obsidian-markdown",
+   "text": "Create an Obsidian note that embeds the diagram from another note."
+  },
+  {
+   "target": "json-canvas",
+   "text": "Create a .canvas file mapping out the architecture of this app."
+  },
+  {
+   "target": "json-canvas",
+   "text": "Make an Obsidian canvas mind map of the topics in notes.md."
+  },
+  {
+   "target": "json-canvas",
+   "text": "Add a new group of nodes to board.canvas for the marketing plan."
+  },
+  {
+   "target": "humanizer",
+   "text": "This paragraph sounds like ChatGPT wrote it. Make it sound like a person."
+  },
+  {
+   "target": "humanizer",
+   "text": "Edit my blog post draft to remove the AI tells."
+  },
+  {
+   "target": "humanizer",
+   "text": "Rewrite this so it doesn't read as AI-generated: 'In today's fast-paced world, it's not just about speed, it's about precision.'"
+  },
+  {
+   "target": "security-and-hardening",
+   "text": "Audit this login handler for vulnerabilities."
+  },
+  {
+   "target": "security-and-hardening",
+   "text": "Harden this file upload endpoint."
+  },
+  {
+   "target": "security-and-hardening",
+   "text": "I'm adding user input to a SQL query here. Make it safe."
+  },
+  {
+   "target": "animate",
+   "text": "Add an animation to this dropdown so it feels right when it opens."
+  },
+  {
+   "target": "animate",
+   "text": "Build an enter and exit animation for this modal from scratch."
+  },
+  {
+   "target": "animate",
+   "text": "Animate this card so it lifts on hover."
+  },
+  {
+   "target": "seo-audit",
+   "text": "Why did our organic traffic drop last month?"
+  },
+  {
+   "target": "seo-audit",
+   "text": "Audit the SEO of my site."
+  },
+  {
+   "target": "seo-audit",
+   "text": "My pricing page won't rank for its main keyword. What's wrong?"
+  },
+  {
+   "target": "copywriting",
+   "text": "Rewrite the copy on our homepage."
+  },
+  {
+   "target": "copywriting",
+   "text": "Write landing page copy for our new analytics product."
+  },
+  {
+   "target": "copywriting",
+   "text": "Which headline should we lead with on the pricing page?"
+  },
+  {
+   "target": "github.create_issue",
+   "text": "Open an issue in acme/webapp saying the login button is broken on Safari.",
+   "accept": [
+    "github.create_issue",
+    "github.issue_write"
+   ]
+  },
+  {
+   "target": "github.create_issue",
+   "text": "File a bug on our GitHub repo octo/api: the /health endpoint returns 500 after deploy.",
+   "accept": [
+    "github.create_issue",
+    "github.issue_write"
+   ]
+  },
+  {
+   "target": "github.create_issue",
+   "text": "Create a GitHub issue in acme/webapp to track adding dark mode, assign it to me.",
+   "accept": [
+    "github.create_issue",
+    "github.issue_write"
+   ]
+  },
+  {
+   "target": "github.create_pull_request",
+   "text": "Open a PR in acme/webapp from branch fix-safari-login into main.",
+   "accept": [
+    "github.create_pull_request"
+   ]
+  },
+  {
+   "target": "github.create_pull_request",
+   "text": "Create a pull request on GitHub for my branch feature/dark-mode in acme/webapp, titled Add dark mode.",
+   "accept": [
+    "github.create_pull_request"
+   ]
+  },
+  {
+   "target": "github.create_pull_request",
+   "text": "My branch hotfix-500 in octo/api is ready. Put up a PR against main.",
+   "accept": [
+    "github.create_pull_request"
+   ]
+  },
+  {
+   "target": "github.search_code",
+   "text": "Search GitHub for code that calls useSyncExternalStore with a getServerSnapshot argument.",
+   "accept": [
+    "github.search_code"
+   ]
+  },
+  {
+   "target": "github.search_code",
+   "text": "Find examples on GitHub of people configuring vitest with browser mode in a vite.config.ts.",
+   "accept": [
+    "github.search_code"
+   ]
+  },
+  {
+   "target": "github.search_code",
+   "text": "Look across GitHub repositories for usages of the function parseRetryAfterHeader.",
+   "accept": [
+    "github.search_code"
+   ]
+  },
+  {
+   "target": "github.list_notifications",
+   "text": "What GitHub notifications do I have?",
+   "accept": [
+    "github.list_notifications"
+   ]
+  },
+  {
+   "target": "github.list_notifications",
+   "text": "Show my unread GitHub notifications.",
+   "accept": [
+    "github.list_notifications"
+   ]
+  },
+  {
+   "target": "github.list_notifications",
+   "text": "Anything new for me on GitHub today?",
+   "accept": [
+    "github.list_notifications"
+   ]
+  },
+  {
+   "target": "filesystem.directory_tree",
+   "text": "Show me the folder structure of /Users/me/projects/webapp.",
+   "accept": [
+    "filesystem.directory_tree",
+    "filesystem.list_directory",
+    "filesystem.list_directory_with_sizes",
+    "desktop-commander.list_directory"
+   ]
+  },
+  {
+   "target": "filesystem.directory_tree",
+   "text": "What files are in /Users/me/Documents/invoices?",
+   "accept": [
+    "filesystem.directory_tree",
+    "filesystem.list_directory",
+    "filesystem.list_directory_with_sizes",
+    "desktop-commander.list_directory"
+   ]
+  },
+  {
+   "target": "filesystem.directory_tree",
+   "text": "Give me a tree view of /srv/app.",
+   "accept": [
+    "filesystem.directory_tree",
+    "filesystem.list_directory",
+    "filesystem.list_directory_with_sizes",
+    "desktop-commander.list_directory"
+   ]
+  },
+  {
+   "target": "git.git_log",
+   "text": "Show me the last 10 commits in this repo.",
+   "accept": [
+    "git.git_log"
+   ]
+  },
+  {
+   "target": "git.git_log",
+   "text": "What changed recently in git? Give me the recent commit history.",
+   "accept": [
+    "git.git_log"
+   ]
+  },
+  {
+   "target": "git.git_log",
+   "text": "Who committed most recently to this repository and what did they change?",
+   "accept": [
+    "git.git_log"
+   ]
+  },
+  {
+   "target": "fetch.fetch",
+   "text": "Fetch https://acme.dev/changelog and summarize the latest release.",
+   "accept": [
+    "fetch.fetch",
+    "npx-fetch.fetch_html",
+    "npx-fetch.fetch_markdown",
+    "npx-fetch.fetch_txt",
+    "npx-fetch.fetch_json"
+   ]
+  },
+  {
+   "target": "fetch.fetch",
+   "text": "Read this page and give me the key points: https://example.com/blog/post-1",
+   "accept": [
+    "fetch.fetch",
+    "npx-fetch.fetch_html",
+    "npx-fetch.fetch_markdown",
+    "npx-fetch.fetch_txt",
+    "npx-fetch.fetch_json"
+   ]
+  },
+  {
+   "target": "fetch.fetch",
+   "text": "Download the contents of https://api.acme.dev/status.json and tell me if anything is down.",
+   "accept": [
+    "fetch.fetch",
+    "npx-fetch.fetch_html",
+    "npx-fetch.fetch_markdown",
+    "npx-fetch.fetch_txt",
+    "npx-fetch.fetch_json"
+   ]
+  },
+  {
+   "target": "wikipedia.get_summary",
+   "text": "Give me the Wikipedia summary of the Treaty of Westphalia.",
+   "accept": [
+    "wikipedia.get_summary",
+    "wikipedia.search_wikipedia",
+    "wikipedia.get_article",
+    "wikipedia.summarize_article_for_query",
+    "wikipedia.extract_key_facts"
+   ]
+  },
+  {
+   "target": "wikipedia.get_summary",
+   "text": "What does Wikipedia say about Ada Lovelace?",
+   "accept": [
+    "wikipedia.get_summary",
+    "wikipedia.search_wikipedia",
+    "wikipedia.get_article",
+    "wikipedia.summarize_article_for_query",
+    "wikipedia.extract_key_facts"
+   ]
+  },
+  {
+   "target": "wikipedia.get_summary",
+   "text": "Look up the Wikipedia article on CRISPR and summarize it.",
+   "accept": [
+    "wikipedia.get_summary",
+    "wikipedia.search_wikipedia",
+    "wikipedia.get_article",
+    "wikipedia.summarize_article_for_query",
+    "wikipedia.extract_key_facts"
+   ]
+  },
+  {
+   "target": "yahoo-finance.get_current_stock_price",
+   "text": "What's Apple's stock price right now?",
+   "accept": [
+    "yahoo-finance.get_current_stock_price",
+    "yahoo-finance.get_historical_stock_prices",
+    "yahoo-finance.get_stock_price_by_date",
+    "yfmcp.get_ticker_info",
+    "yfmcp.get_price_history",
+    "investor.get_ticker_data",
+    "investor.get_price_history",
+    "asset-price-mcp.get_asset_price",
+    "asset-price-mcp-2.get_asset_price"
+   ]
+  },
+  {
+   "target": "yahoo-finance.get_current_stock_price",
+   "text": "How is NVDA trading today?",
+   "accept": [
+    "yahoo-finance.get_current_stock_price",
+    "yahoo-finance.get_historical_stock_prices",
+    "yahoo-finance.get_stock_price_by_date",
+    "yfmcp.get_ticker_info",
+    "yfmcp.get_price_history",
+    "investor.get_ticker_data",
+    "investor.get_price_history",
+    "asset-price-mcp.get_asset_price",
+    "asset-price-mcp-2.get_asset_price"
+   ]
+  },
+  {
+   "target": "yahoo-finance.get_current_stock_price",
+   "text": "Get me the current share price of Microsoft.",
+   "accept": [
+    "yahoo-finance.get_current_stock_price",
+    "yahoo-finance.get_historical_stock_prices",
+    "yahoo-finance.get_stock_price_by_date",
+    "yfmcp.get_ticker_info",
+    "yfmcp.get_price_history",
+    "investor.get_ticker_data",
+    "investor.get_price_history",
+    "asset-price-mcp.get_asset_price",
+    "asset-price-mcp-2.get_asset_price"
+   ]
+  },
+  {
+   "target": "youtube-transcript.get_transcript",
+   "text": "Get the transcript of https://www.youtube.com/watch?v=dQw4w9WgXcQ.",
+   "accept": [
+    "youtube-transcript.get_transcript"
+   ]
+  },
+  {
+   "target": "youtube-transcript.get_transcript",
+   "text": "Summarize this YouTube video for me: https://youtu.be/abc123xyz00",
+   "accept": [
+    "youtube-transcript.get_transcript"
+   ]
+  },
+  {
+   "target": "youtube-transcript.get_transcript",
+   "text": "What does the speaker say in https://www.youtube.com/watch?v=ZzZ1234abcd? Pull the captions.",
+   "accept": [
+    "youtube-transcript.get_transcript"
+   ]
+  }
+ ]
+}

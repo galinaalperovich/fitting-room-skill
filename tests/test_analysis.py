@@ -1,5 +1,5 @@
 """Analysis on a fixture dataset: Experiment 1 Haiku records of the published study, imported with
-scripts/import_closet.py. skillcheck must reproduce the published rates and 95% intervals exactly
+scripts/import_closet.py. fittingroom must reproduce the published rates and 95% intervals exactly
 (closet-full-of-skills METHODOLOGY.md, section 9.1)."""
 import json
 import os
@@ -7,7 +7,7 @@ import os
 import pytest
 from conftest import FIX
 
-from skillcheck.analysis import paired, rate, retain, summarize, wilson
+from fittingroom.analysis import paired, rate, retain, summarize, wilson
 
 CLOSET = os.path.join(FIX, "closet_haiku_e1")
 r1 = lambda x: round(100 * x, 1)

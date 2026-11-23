@@ -4,11 +4,11 @@ import os
 
 from conftest import DEMO, FIX
 
-from skillcheck.adapters import MockAdapter
-from skillcheck.audit import run_audit
-from skillcheck.report import write_report
-from skillcheck.requests import _rows_from_file, freeze, normalize_rows
-from skillcheck.runner import Runner
+from fittingroom.adapters import MockAdapter
+from fittingroom.audit import run_audit
+from fittingroom.report import write_report
+from fittingroom.requests import _rows_from_file, freeze, normalize_rows
+from fittingroom.runner import Runner
 
 
 def test_report_from_mock_run(tmp_path, demo_catalog):
@@ -19,9 +19,9 @@ def test_report_from_mock_run(tmp_path, demo_catalog):
     res = write_report(str(tmp_path / "run"))
     assert res["verification"]["checked"] == 30 and not res["verification"]["mismatches"]
     html = open(os.path.join(res["out_dir"], "index.html")).read()
-    assert "Selection within the observation window, not answer quality." in html
+    assert "What this measures:" in html and "Not whether the answer was good" in html
     assert "<script src" not in html and "<link" not in html  # self-contained
-    assert "Controls" in html and "raw logs" in html
+    assert "Control requests" in html and "raw logs" in html and "re-checked against their raw logs" in html
     for f in ("rates.csv", "paired.csv", "misses.csv", "per_target.csv", "runs.csv", "summary.json"):
         assert os.path.exists(os.path.join(res["out_dir"], f))
     s = json.load(open(os.path.join(res["out_dir"], "summary.json")))

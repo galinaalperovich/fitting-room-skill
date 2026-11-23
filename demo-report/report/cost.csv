@@ -1,0 +1,3 @@
+config,condition,attempts,with_cost,total_usd,mean_usd,bases
+claude-code/haiku/t4,alone,60,60,0.204791,0.003413,"[""claude-code total_cost_usd (list-price estimate; not billed per token on a Claude plan)""]"
+claude-code/haiku/t4,full,60,60,0.246709,0.004112,"[""claude-code total_cost_usd (list-price estimate; not billed per token on a Claude plan)""]"

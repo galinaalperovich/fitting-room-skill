@@ -8,6 +8,7 @@ from __future__ import annotations
 import csv
 import html
 import json
+import math
 import os
 from typing import List, Optional
 
@@ -180,6 +181,14 @@ details{border-top:1px solid var(--rule);margin:0;padding:10px 0}details:last-of
 summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:14px}.fold{padding-top:10px}
 .dumb{stroke:var(--muted);stroke-width:2}.dot-alone{fill:var(--surface);stroke:var(--s0);stroke-width:2.5}.dot-full{fill:var(--s0);stroke:var(--surface);stroke-width:2}
 .val{fill:var(--ink);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.lbl.strong{fill:var(--ink);font-weight:600;font-size:13px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}.zero{stroke:var(--muted);stroke-width:1.5}
+.whisk{stroke:var(--s0);stroke-width:2.5;stroke-linecap:round;opacity:.45}.fdot{fill:var(--s0);stroke:var(--surface);stroke-width:2}
+.fdot.same{fill:var(--muted)}.fdot.up{fill:var(--surface);stroke:var(--s0);stroke-width:2.5}.pts{font-weight:600;fill:var(--ink)}.row:hover>rect{fill:var(--grid)}
+.card.scroll{overflow-x:auto}.chart.wide{min-width:560px}
+.tcard{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin:12px 0}
+.thead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.thead code{font-size:14px;font-weight:600;background:none;padding:0}.thead .frac{color:var(--ink2);font-size:14px;font-variant-numeric:tabular-nums}
+.desc{font-size:13px;color:var(--ink2);margin:6px 0 10px}table.reqs{font-size:13px}table.reqs td{padding:6px 10px 6px 0}table.reqs th.c,table.reqs td.c{text-align:center;white-space:nowrap;padding-right:14px}
+.yes{color:var(--s5);font-weight:700}.no{color:var(--s7);font-weight:700}table.reqs a{color:var(--muted);font-size:12px}
 @media (max-width:600px){h1{font-size:22px}.big{font-size:34px}table{font-size:12px}}
 """
 
@@ -242,6 +251,138 @@ def dumbbell_chart(rows: List[dict], a: str, b: str, sizes: dict) -> str:
                 out.append('<text class="val" x="%.1f" y="%.1f" text-anchor="end" dy="4">%s</text>' % (x(lo) - 12, yy, pc0(lo)))
     out.append("</svg>")
     return "\n".join(out)
+
+
+def _pts(v: float) -> str:
+    """Change in percentage points with a real minus sign: −67, 0, +33."""
+    n = round(100 * v)
+    return "0" if n == 0 else ("+%d" % n if n > 0 else "−%d" % -n)
+
+
+def change_forest(rows: List[dict], largest: str, sizes: dict) -> str:
+    """Forest plot: one row per skill or tool, the change alone -> largest on its own requests, 95% interval whisker.
+    Skills and MCP tools in separate groups, each sorted by the drop (largest first)."""
+    W, R, rh = 720, 130, 24
+    L = min(300, max(150, int(7.3 * max(len(_strip(r["target"])) for r in rows)) + 18))  # room for the longest name (12px mono)
+    lo = min(-0.25, min(r["change_lo"] for r in rows))
+    hi = max(0.0, max(r["change_hi"] for r in rows))
+    lo, hi = math.floor(lo * 4 + 1e-9) / 4, math.ceil(hi * 4 - 1e-9) / 4
+    x0, x1 = L + 8, W - R - 8
+    x = lambda v: x0 + (x1 - x0) * (v - lo) / (hi - lo)
+    groups = []
+    for kind, title in (("skill", "Skills"), ("tool", "MCP tools")):
+        g = [r for r in rows if r["target"].startswith(kind + ":")]
+        if g:
+            g.sort(key=lambda r: (r["change"], -_frac_rate(r.get("alone")), r["target"]))
+            groups.append((title, g))
+    body, y = [], 34
+    for title, g in groups:
+        body.append('<text class="lbl strong" x="%d" y="%d">%s</text>' % (12, y + 4, E(title)))
+        y += 22
+        for r in g:
+            name = _strip(r["target"])
+            a, b_ = r.get("alone", "?"), r.get(largest, "?")
+            tip = "%s: alone %s, with %s installed %s. Change %s points (95%% interval %s to %s), %d request%s." % (
+                name, _of(a), _n_label(largest, sizes), _of(b_), _pts(r["change"]), _pts(r["change_lo"]), _pts(r["change_hi"]),
+                r["change_pairs"], "" if r["change_pairs"] == 1 else "s")
+            cls = "fdot" if r["change"] < 0 else ("fdot up" if r["change"] > 0 else "fdot same")
+            body.append('<g class="hit row" data-tip="%s"><rect x="0" y="%.1f" width="%d" height="%d" rx="4" fill="transparent"/>' % (E(tip), y - rh / 2, W, rh))
+            body.append('<text class="lbl mono" x="%d" y="%.1f" text-anchor="end" dy="4">%s</text>' % (L - 10, y, E(name)))
+            if r["change_hi"] > r["change_lo"]:
+                body.append('<line class="whisk" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/>' % (x(r["change_lo"]), x(r["change_hi"]), y, y))
+            body.append('<circle class="%s" cx="%.1f" cy="%.1f" r="5.5"/>' % (cls, x(r["change"]), y))
+            body.append('<text class="lbl" x="%d" y="%.1f" dy="4"><tspan class="pts">%s</tspan>  %s → %s</text></g>'
+                        % (W - R + 8, y, _pts(r["change"]), E(str(a)), E(str(b_))))
+            y += rh
+        y += 10
+    top, bottom = 22, y - 8
+    ticks = []
+    v = lo
+    while v <= hi + 1e-9:
+        ticks.append('<line class="%s" x1="%.1f" x2="%.1f" y1="%d" y2="%d"/>' % ("zero" if abs(v) < 1e-9 else "grid", x(v), x(v), top, bottom))
+        ticks.append('<text class="axis" x="%.1f" y="14" text-anchor="middle">%s</text>' % (x(v), _pts(v)))
+        v += 0.25
+    ticks.append('<text class="axis" x="%d" y="14">alone → %s</text>' % (W - R + 8, E(_n_label(largest, sizes))))
+    H = y + 18
+    cap = '<text class="axis" x="%.1f" y="%d" text-anchor="middle">change in percentage points, on the same requests</text>' % ((x0 + x1) / 2, y + 8)
+    return ('<svg class="chart wide" viewBox="0 0 %d %d" role="img" aria-label="Change in how often each skill and tool was picked, alone versus with %s installed, sorted by the drop">'
+            % (W, H, E(_n_label(largest, sizes))) + "".join(ticks) + "".join(body) + cap + "</svg>")
+
+
+def _frac_rate(v) -> float:
+    try:
+        k, n = (int(x) for x in str(v).split("/"))
+        return k / n if n else 0.0
+    except ValueError:
+        return 0.0
+
+
+def _of(v) -> str:
+    try:
+        k, n = (int(x) for x in str(v).split("/"))
+        return "%d of %d" % (k, n)
+    except ValueError:
+        return str(v)
+
+
+def _excerpt(text: str, n: int = 260) -> str:
+    text = " ".join((text or "").split())
+    if len(text) <= n:
+        return text
+    cut = text[:n].rsplit(" ", 1)[0].rstrip(",.;:")
+    return cut + "…"
+
+
+def _run_what(r: dict, target: str, lookalike: set) -> str:
+    """What one missed run did instead, in words (HTML)."""
+    others = [x for x in r["components"] if x != target]
+    if others:
+        lk = " (look-alike)" if (target, others[0]) in lookalike else ""
+        return "picked <code>%s</code>%s" % (E(_strip(others[0])), lk)
+    if r["miss_class"] == "builtin_only" and r.get("builtins"):
+        return "used built-in tools only (%s)" % E(", ".join(sorted(set(r["builtins"]))[:4]))
+    if r["miss_class"] == "turn_limit_no_component" and r.get("builtins"):
+        return "ran out of turns using %s" % E(", ".join(sorted(set(r["builtins"]))[:4]))
+    return E(MISS_LABELS.get(r["miss_class"] or "", r["miss_class"] or "?"))
+
+
+def request_card(t: dict, ka: int, na: int, kb: int, nb: int, runs: List[dict], largest: str, sizes: dict,
+                 texts: dict, descs: dict, lookalike: set, raw_prefix: str, multi: bool) -> str:
+    """One skill or tool: its description, then every request with a mark for alone and for the largest set."""
+    tid, cfg = t["target"], t["config"]
+    mine = [r for r in runs if r["config"] == cfg and r["target"] == tid and r["condition"] in ("alone", largest)]
+    req_ids = sorted({r["request_id"] for r in mine}, key=lambda q: (len(q), q))
+    look = sorted({b for a, b in lookalike if a == tid})
+    head = '<div class="thead"><code>%s</code><span class="frac">alone %s → %s %s</span>%s%s</div>' % (
+        E(_strip(tid)), "%d of %d" % (ka, na), E(_n_label(largest, sizes)), "%d of %d" % (kb, nb),
+        ('<span class="tag">look-alike: %s</span>' % ", ".join("<code>%s</code>" % E(_strip(x)) for x in look)) if look else "",
+        (' <span class="tag">%s</span>' % E(cfg)) if multi else "")
+    d = descs.get(tid, "")
+    desc = ('<p class="desc" title="%s">“%s”</p>' % (E(" ".join(d.split())), E(_excerpt(d)))) if d else ""
+
+    def mark(rs):
+        if not rs:
+            return "—"
+        k = sum(1 for r in rs if r["selected"])
+        if len(rs) == 1:
+            return '<span class="yes" title="picked">✓</span>' if k else '<span class="no" title="not picked">✗</span>'
+        return "%d/%d" % (k, len(rs))
+
+    rows = []
+    for q in req_ids:
+        ra = [r for r in mine if r["request_id"] == q and r["condition"] == "alone"]
+        rb = [r for r in mine if r["request_id"] == q and r["condition"] == largest]
+        what = []
+        for label, rs in (("alone", ra), (_n_label(largest, sizes), rb)):
+            for r in rs:
+                if not r["selected"]:
+                    log = (' <a href="%s/%s">log</a>' % (E(raw_prefix), E(r["raw_log"]))) if r.get("raw_log") else ""
+                    what.append("%s%s%s" % (("%s: " % E(label)) if ra and rb else "", _run_what(r, tid, lookalike), log))
+        rows.append('<tr><td>%s</td><td class="c">%s</td><td class="c">%s</td><td>%s</td></tr>' % (
+            E(texts.get(q, q)), mark(ra), mark(rb), "<br>".join(what) or '<span class="small">picked both times</span>'))
+    tbl = ('<div class="tw"><table class="reqs"><tr><th>request</th><th class="c">alone</th><th class="c">%s</th><th>when missed</th></tr>%s</table></div>'
+           % (E(_n_label(largest, sizes)), "".join(rows)))
+    return '<div class="tcard">%s%s%s</div>' % (head, desc, tbl)
 
 
 def pc0(x) -> str:
@@ -333,6 +474,20 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
             P.append('<div class="legend">%s</div>' % "".join('<span class="key"><i class="seriesKey" style="background:var(--s%d)"></i>%s</span>' % (i % 8, E(c)) for i, c in enumerate(configs)))
         P.append('<div class="card">%s</div>' % rate_chart(s["rates"], conds, sizes, configs))
 
+    # ---------------------------------------------------------------- skill by skill (forest plot)
+    if "alone" in conds and largest and largest != "alone":
+        for cfg in configs:
+            rows_f = [t for t in s["per_target"] if t["config"] == cfg and "change" in t]
+            if len(rows_f) >= 2:
+                P.append("<h2>Skill by skill%s</h2>" % (" · %s" % E(_agent_text(cfg, plan)) if multi else ""))
+                per = sorted({t["change_pairs"] for t in rows_f})
+                P.append('<p class="note">How much each one\'s pick rate changed between installed alone and %s, on the same requests. '
+                         'Biggest drop first. The line is the 95%% interval%s.</p>'
+                         % (E(_cond_words(largest, sizes)),
+                            (": with only %d requests each, one request changing moves a row by %d points, so the lines are wide" % (per[0], round(100 / per[0])))
+                            if len(per) == 1 and per[0] <= 5 else ""))
+                P.append('<div class="card scroll">%s</div>' % change_forest(rows_f, largest, sizes))
+
     # ---------------------------------------------------------------- what got worse / weak alone
     if "alone" in conds and largest and largest != "alone":
         def frac(v):
@@ -385,6 +540,14 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
                             for t, ka, na, kb, nb in sorted(weak, key=lambda w: w[0]["target"])], cls="main"))
         if held:
             P.append('<p class="small">The other %d held up: picked as often or more often with everything installed.</p>' % held)
+        if worse or weak:
+            texts, descs = s.get("request_texts") or {}, s.get("descriptions") or {}
+            P.append("<h2>The requests behind these numbers</h2>")
+            P.append('<p class="note">Each request, whether the agent picked the right one, and what it did when it did not. '
+                     'The description is the text the agent chose from.</p>')
+            cards = [(w[0], w[1], w[2], w[3], w[4]) for w in worse] + sorted(weak, key=lambda w: w[0]["target"])
+            for t, ka, na, kb, nb in cards:
+                P.append(request_card(t, ka, na, kb, nb, runs, largest, sizes, texts, descs, lookalike, raw_prefix, multi))
 
     # ---------------------------------------------------------------- what happened in misses
     if s["misses"]:

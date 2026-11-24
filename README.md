@@ -26,7 +26,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/report-dark.png">
-  <img src="docs/report-light.png" alt="The top of a Fitting Room report: the share of requests where Claude Haiku picked the right skill or tool, alone and with all 60 installed, a chart for skills and MCP tools, and the list of skills it picked less often with everything installed." width="900">
+  <img src="docs/report-light.png" alt="The top of a Fitting Room report: the share of requests where Claude Haiku picked the right skill or tool, alone and with all 60 installed, a chart for skills and MCP tools, and a forest plot of how much each skill and tool changed, biggest drop first." width="900">
 </picture>
 
 <sub>The top of the demo report: 120 real Claude Code runs with Haiku on a collection of 30 skills and 30 MCP tools. The full report, with every run and its raw log, is in <a href="demo-report/">demo-report/</a>.</sub>
@@ -142,8 +142,10 @@ One page, `report/index.html`, that opens offline:
 
 - **The answer.** How often the agent picked the right one alone and with everything installed, and how many requests got worse.
 - **One chart.** Skills and MCP tools, alone and with everything installed.
+- **Skill by skill.** A forest plot of how much each skill and tool changed on its own requests, biggest drop first, with 95% intervals.
 - **Picked less often with everything installed.** The skills and tools that lost out, and what the agent did instead, often a look-alike.
 - **Missed even when installed alone.** Descriptions that do not match how people ask.
+- **The requests behind these numbers.** For each one that lost out: its description, every request, a mark for alone and for everything installed, and what the agent did instead, with a link to the raw log.
 - **What the agent did when it missed.** Picked another skill or tool, used only its built-in tools, ran out of turns, or answered without any tool.
 - **Quick checks.** What the free audit found.
 - **Details, folded.** Every number with 95% intervals, every skill, how runs ended, cost, versions and hashes, method and limits, and every run with a link to its raw log.

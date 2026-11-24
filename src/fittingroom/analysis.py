@@ -212,7 +212,7 @@ def summarize(run_dir: str, seed: int = SEED, b: int = B, at_risk_rate: float = 
                                   turn_limit=sum(1 for r in ret if r["termination"] == "turn_limit"),
                                   by_termination=dict(sorted(tc.items()))))
 
-    per_target, at_risk = per_target_tables(nat, configs, conds, order, rows, audit, at_risk_rate, at_risk_drop)
+    per_target, at_risk = per_target_tables(nat, configs, conds, order, rows, audit, at_risk_rate, at_risk_drop, seed, b)
     controls = control_tables(rows, configs, conds, order, seed, b)
     cost = cost_tables(retained, attempts, configs, conds, run_dir)
     return {"label": LABEL, "run_dir": os.path.basename(os.path.abspath(run_dir)), "plan": plan, "seed": seed, "bootstrap_resamples": b,
@@ -220,10 +220,28 @@ def summarize(run_dir: str, seed: int = SEED, b: int = B, at_risk_rate: float = 
                        "natural_requests_runs": len(nat), "configs": configs, "conditions": conds},
             "rates": rates, "rates_first_batch": rates_first, "paired": paired_rows, "misses": misses,
             "termination": term_rows, "lexical_overlap": overlap_rows, "per_target": per_target, "at_risk": at_risk,
-            "controls": controls, "cost": cost, "runs": rows, "audit": audit}
+            "controls": controls, "cost": cost, "runs": rows, "audit": audit,
+            "request_texts": request_texts(run_dir), "descriptions": descriptions(run_dir)}
 
 
-def per_target_tables(nat, configs, conds, order, rows, audit, thr_rate, thr_drop):
+def request_texts(run_dir: str) -> Dict[str, str]:
+    """Request id -> the request as typed, from requests.frozen.json (for the report's request-by-request view)."""
+    doc = _load_json(os.path.join(run_dir, "requests.frozen.json")) or {}
+    return {r["id"]: r.get("text", "") for r in doc.get("requests", []) if r.get("id")}
+
+
+def descriptions(run_dir: str) -> Dict[str, str]:
+    """Component id -> its description as the agent saw it, from catalog.json."""
+    doc = _load_json(os.path.join(run_dir, "catalog.json")) or {}
+    out = {}
+    for s_ in doc.get("skills", []):
+        out["skill:" + s_["name"]] = " ".join(x for x in (s_.get("description", ""), s_.get("when_to_use", "")) if x)
+    for t in doc.get("tools", []):
+        out["tool:%s.%s" % (t["server"], t["name"])] = t.get("description", "")
+    return out
+
+
+def per_target_tables(nat, configs, conds, order, rows, audit, thr_rate, thr_drop, seed=SEED, b=B):
     out, risk = [], []
     largest = [c for c in conds if c != "none"][-1] if conds else None
     lookalikes = defaultdict(list)
@@ -242,6 +260,13 @@ def per_target_tables(nat, configs, conds, order, rows, audit, thr_rate, thr_dro
                 if rs:
                     k = sum(r["selected"] for r in rs)
                     row[c] = "%d/%d" % (k, len(rs)); rates_[c] = k / len(rs)
+            if "alone" in rates_ and largest in rates_ and largest != "alone":
+                # paired change alone -> largest on this target's own requests (few requests, so wide intervals)
+                pick = lambda c: [r for r in nat if r["config"] == cfg and r["target"] == t and r["condition"] == c]
+                p = paired(pick("alone"), pick(largest), "selected", order, seed, b)
+                if p.get("n_pairs"):
+                    row.update(change=p["diff"], change_lo=p["ci_lo"], change_hi=p["ci_hi"], change_pairs=p["n_pairs"],
+                               requests_worse=p["requests_worse"], requests_better=p["requests_better"])
             out.append(row)
             if "alone" in rates_ and largest in rates_ and largest != "alone":
                 drop = rates_["alone"] - rates_[largest]

@@ -109,3 +109,19 @@ def test_what_to_try_follows_the_evidence():
     assert "<code>b</code>" in what_to_try("skill:a", 3, 3, [other], "full", None, set(), "")
     assert "already says when" in what_to_try("skill:a", 3, 3, [miss], "full", None, set(), "Use when the user asks")
     assert "Start the description" in what_to_try("tool:s.t", 3, 3, [miss], "full", None, set(), "Lists files.")
+
+
+def test_confirm_flips_adds_runs_only_for_changed_requests(tmp_path, demo_catalog):
+    import json as _j
+    from fittingroom.adapters import MockAdapter
+    from fittingroom.requests import _rows_from_file, freeze, normalize_rows
+    from fittingroom.runner import Runner
+    doc = freeze(normalize_rows(_rows_from_file(os.path.join(DEMO, "requests.json"))), "demo")
+    p = tmp_path / "req.json"; p.write_text(_j.dumps(doc))
+    r = Runner(str(tmp_path / "run"), demo_catalog, doc, str(p), [MockAdapter()], ["alone", "full"], log=lambda *a: None, confirm=2)
+    r.run()
+    recs = [_j.loads(x) for x in open(tmp_path / "run" / "runs.jsonl")]
+    first = {(x["condition"], x["request_id"]): x["score"]["selected"] for x in recs if x["rep"] == 0}
+    flipped = {rid for (c, rid), s in first.items() if c == "full" and ("alone", rid) in first and s != first[("alone", rid)]}
+    extra = {(x["condition"], x["request_id"], x["rep"]) for x in recs if x["rep"] > 0}
+    assert extra == {(c, rid, k) for rid in flipped for c in ("alone", "full") for k in (1, 2)}

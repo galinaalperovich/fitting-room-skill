@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fittingroom"
-version = "0.1.0"
-description = "Measure how often an AI agent selects the right skill or tool, and how that changes as more are installed."
+version = "0.2.0"
+description = "Check whether your AI agent still picks the right skill or MCP tool once many are installed. Claude Code, Codex CLI or your own agent."
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
@@ -16,6 +16,9 @@ classifiers = [
   "Programming Language :: Python :: 3",
   "License :: OSI Approved :: MIT License",
   "Topic :: Software Development :: Testing",
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Environment :: Console",
 ]
 
 [project.optional-dependencies]
@@ -26,6 +29,8 @@ langgraph = ["langgraph>=0.2", "langchain-core>=0.3"]
 fittingroom = "fittingroom.cli:main"
 
 [project.urls]
+Homepage = "https://github.com/galinaalperovich/fitting-room"
+Issues = "https://github.com/galinaalperovich/fitting-room/issues"
 Study = "https://galinaalperovich.github.io/closet-full-of-skills/"
 Data = "https://github.com/galinaalperovich/closet-full-of-skills"
 

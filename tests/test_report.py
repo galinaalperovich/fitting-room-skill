@@ -46,19 +46,22 @@ def test_report_from_imported_study(tmp_path):
 
 
 def test_demo_report_has_skill_by_skill_view(tmp_path):
-    """The committed 30 + 30 demo: a forest plot sorted by the drop, and request cards for the ones that lost out."""
+    """The committed 30 + 30 demo: a forest plot sorted by the drop, request cards, and request-weighted rates."""
     run = os.path.join(os.path.dirname(__file__), "..", "demo-report", "run")
     res = write_report(run, str(tmp_path / "rep"))
-    assert res["verification"]["matching"] == 120 and not res["verification"]["mismatches"]
+    assert res["verification"]["matching"] == res["retained"] and not res["verification"]["mismatches"]
     html = open(tmp_path / "rep" / "index.html").read()
     forest = html[html.index("<h2>Skill by skill</h2>"):html.index("<h2>Picked less often")]
     # biggest drop first among skills; unchanged ones after
-    assert forest.index(">tdd<") < forest.index(">copywriting<") < forest.index(">seo-audit<")
-    assert "−67" in forest and "3/3 → 1/3" in forest
+    assert forest.index(">tdd<") < forest.index(">grill-me<") < forest.index(">json-canvas<")
     cards = html[html.index("<h2>The requests behind these numbers</h2>"):]
     assert "Add a discount code feature to the cart, and do it test-first." in cards
     assert "Test-driven development." in cards  # the description the agent saw
+    assert "What to try:" in cards and "Shown to the agent" in cards
     assert 'href="' in cards and "/raw/" in cards  # links to the raw logs of misses
     s = json.load(open(tmp_path / "rep" / "summary.json"))
     tdd = next(t for t in s["per_target"] if t["target"] == "skill:tdd")
-    assert abs(tdd["change"] + 2 / 3) < 1e-9 and tdd["change_pairs"] == 3 and tdd["change_lo"] <= tdd["change"] <= tdd["change_hi"]
+    assert tdd["change_pairs"] == 6 and tdd["change_lo"] <= tdd["change"] <= tdd["change_hi"] < 0
+    # extra runs for changed requests must not pull the headline outside its own interval
+    for r in s["rates"]:
+        assert r["ci_lo"] - 1e-9 <= r["rate"] <= r["ci_hi"] + 1e-9, r

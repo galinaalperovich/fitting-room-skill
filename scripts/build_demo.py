@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the inputs of the demo in demo-report/: a collection of 30 skills and 30 MCP tools, with
-3 requests for each of 20 targets, all taken from the closet-full-of-skills study.
+6 requests for each of 20 targets, all taken from the closet-full-of-skills study.
 
     python3 scripts/build_demo.py <closet-full-of-skills dir> <skills pool dir> demo-report/inputs
 
@@ -11,7 +11,7 @@ The collection mimics a real setup: skills come from six MIT-licensed skill repo
 MCP tools from seven servers. Ten skills and ten tools are targets; the other 20 of each are
 siblings from the same repositories and servers, so some of them look alike on purpose
 (tdd and test-driven-development, grill-me and interview-me, animate and animation-performance).
-Requests are the study's own, the first three written for each target.
+Requests are the study's own: all six written for each target.
 """
 import json
 import os
@@ -41,7 +41,7 @@ TOOLS = {  # server -> (targets, fillers)
     "yahoo-finance": (["get_current_stock_price"], ["get_stock_price_by_date", "get_news"]),
     "youtube-transcript": (["get_transcript"], []),
 }
-PER_TARGET = 3
+PER_TARGET = 6
 
 
 def frontmatter(path):
@@ -54,7 +54,7 @@ def frontmatter(path):
 
 def main(closet, pool, out):
     os.makedirs(os.path.join(out, "skills"), exist_ok=True)
-    prompts = json.load(open(os.path.join(closet, "prompts.json"), encoding="utf-8"))
+    prompts = json.load(open(os.path.join(closet, "skills", "prompts.json") if os.path.exists(os.path.join(closet, "skills", "prompts.json")) else os.path.join(closet, "prompts.json"), encoding="utf-8"))
     by_name = {k.split(":")[1]: v for k, v in prompts.items()}
     requests, sources = [], []
 

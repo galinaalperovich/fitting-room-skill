@@ -1,10 +1,9 @@
 {
  "schema": "fittingroom.listing/1",
- "captured": "2026-11-27T21:19:14+00:00",
- "note": "captured after the runs, with the same command and collection",
+ "captured": "2026-11-27T21:36:55+00:00",
  "rows": [
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "alone",
    "target": "skill:animate",
    "status": "described",
@@ -19,7 +18,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "alone",
    "target": "skill:copywriting",
    "status": "described",
@@ -34,7 +33,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "alone",
    "target": "skill:diagnosing-bugs",
    "status": "described",
@@ -49,7 +48,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "alone",
    "target": "skill:grill-me",
    "status": "described",
@@ -64,7 +63,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "alone",
    "target": "skill:humanizer",
    "status": "described",
@@ -79,7 +78,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "alone",
    "target": "skill:json-canvas",
    "status": "described",
@@ -94,7 +93,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "alone",
    "target": "skill:obsidian-markdown",
    "status": "described",
@@ -109,7 +108,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "alone",
    "target": "skill:security-and-hardening",
    "status": "described",
@@ -124,7 +123,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "alone",
    "target": "skill:seo-audit",
    "status": "described",
@@ -139,7 +138,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "alone",
    "target": "skill:tdd",
    "status": "described",
@@ -154,7 +153,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "full",
    "target": "skill:animate",
    "status": "described",
@@ -169,7 +168,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "full",
    "target": "skill:copywriting",
    "status": "described",
@@ -184,7 +183,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "full",
    "target": "skill:diagnosing-bugs",
    "status": "described",
@@ -199,7 +198,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "full",
    "target": "skill:grill-me",
    "status": "described",
@@ -214,7 +213,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "full",
    "target": "skill:humanizer",
    "status": "described",
@@ -229,7 +228,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "full",
    "target": "skill:json-canvas",
    "status": "described",
@@ -244,7 +243,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "full",
    "target": "skill:obsidian-markdown",
    "status": "described",
@@ -259,7 +258,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "full",
    "target": "skill:security-and-hardening",
    "status": "described",
@@ -274,7 +273,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "full",
    "target": "skill:seo-audit",
    "status": "described",
@@ -289,7 +288,7 @@
    }
   },
   {
-   "config": "claude-code/haiku/t4",
+   "config": "claude-code/haiku/t8",
    "condition": "full",
    "target": "skill:tdd",
    "status": "described",

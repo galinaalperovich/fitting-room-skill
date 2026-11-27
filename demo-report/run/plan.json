@@ -1,6 +1,6 @@
 {
  "schema": "fittingroom.plan/1",
- "created": "2026-11-23T23:03:29+00:00",
+ "created": "2026-11-27T21:36:41+00:00",
  "fittingroom_version": "0.1.0",
  "python": "3.13.1",
  "platform": "macOS-26.5.2",
@@ -15,11 +15,12 @@
    "0d9496364509bdb69db59371740d426df70ba265cc839d06c3e832bbf63cceeb",
    "dc20bf20a8852e1fb79f6e6e96f7b8f616908286f443e992b297a7221852504f"
   ],
-  "requests_sha256": "c2a87b0324a0eb67f205f854147e9159c9211838bfe3800b7d91b4ca27decd4d",
+  "requests_sha256": "67e619cae3c6f1ab41fb5e034a14077afcaf4f0cd79bc019a93d42ab4d4eb7b5",
   "catalog_sha256": "bdd6df787f2c5900428ab180b511e7c0ca0f636da66024446ada85783f015617",
   "configs": [
-   "claude-code/haiku/t4"
-  ]
+   "claude-code/haiku/t8"
+  ],
+  "confirm_flips": 2
  },
  "conditions": [
   "alone",
@@ -41,12 +42,12 @@
  },
  "requests": {
   "path": "requests.frozen.json",
-  "sha256": "c2a87b0324a0eb67f205f854147e9159c9211838bfe3800b7d91b4ca27decd4d",
-  "n": 60,
+  "sha256": "67e619cae3c6f1ab41fb5e034a14077afcaf4f0cd79bc019a93d42ab4d4eb7b5",
+  "n": 120,
   "source": "requests.json",
   "kinds": {
-   "skill": 30,
-   "tool": 30
+   "skill": 60,
+   "tool": 60
   }
  },
  "catalog": {
@@ -55,22 +56,24 @@
   "n_tools": 30
  },
  "configs": {
-  "claude-code/haiku/t4": {
+  "claude-code/haiku/t8": {
    "adapter": "claude-code",
    "model_requested": "haiku",
-   "turn_cap": 4,
-   "observation_window": "--max-turns 4",
+   "turn_cap": 8,
+   "observation_window": "--max-turns 8",
    "disallowed_tools": "Bash",
    "timeout_s": 300,
    "skill_layout": ".claude/skills/<name>/SKILL.md",
    "detector": "Skill tool_use = skill invocation attempt; mcp__<server>__<tool> tool_use = MCP call",
    "stub_mcp_allowed": true,
    "extra_args": [],
+   "listing_budget": "harness default",
+   "usage_record": "your real record, shared (picks during the test add to it)",
    "harness_version": "2.1.328 (Claude Code)"
   }
  },
- "n_jobs": 120,
+ "n_jobs": 240,
  "skipped_requests": [],
- "spend_cap_usd": 2.0,
+ "spend_cap_usd": 3.0,
  "selection_label": "selection within the observation window, not answer quality"
 }

@@ -10,7 +10,7 @@ The [README](../README.md) is the short version. This page has every option, rul
 
 It grew out of the study [*A Closet Full of Skills and Nothing to Wear*](https://galinaalperovich.github.io/closet-full-of-skills/) ([code and data](https://github.com/galinaalperovich/closet-full-of-skills)): 4,674 runs in which designated-skill selection fell from 78–100% with the skill alone to 10–34% with about 1,000 skills installed. `fittingroom` packages that method so you can run it on your own collection, and fixes what the study could not check (no raw logs, stubs that ended episodes early, unrecorded observation windows).
 
-Status: v0.1. The analysis reproduces the study's published Haiku numbers exactly (see [Reproducing the study](#reproducing-the-study)).
+Status: v0.2. The analysis reproduces the study's published Haiku numbers exactly (see [Reproducing the study](#reproducing-the-study)).
 
 ---
 
@@ -222,7 +222,7 @@ python3 scripts/import_closet.py ../closet-full-of-skills haiku runs/closet-haik
 fittingroom report runs/closet-haiku
 ```
 
-[`scripts/import_closet_mcp.py`](../scripts/import_closet_mcp.py) does the same for the MCP-tool experiment of the study's v3 rerun, which kept raw logs: it rewrites each of the 480 Haiku runs into Fitting Room's raw format and re-scores it with Fitting Room's own Claude Code parser. All 480 agree with the study's strict hits (79.2% alone → 68.3% with 791 tools).
+[`scripts/import_closet_mcp.py`](../scripts/import_closet_mcp.py) does the same for the study's published MCP-tool runs (round 3), which kept raw logs: it rewrites each of the 480 Haiku runs into Fitting Room's raw format and re-scores it with Fitting Room's own Claude Code parser. All 480 agree with the study's strict hits (82.5% alone, 75.8% with 20 tools, 80.8% with ~220, 79.2% with 791). The study's runner ended each run at the first accepted call; the imported logs say so in their footer, and those runs count as completed.
 
 ```bash
 python3 scripts/import_closet_mcp.py ../closet-full-of-skills haiku runs/closet-mcp-haiku

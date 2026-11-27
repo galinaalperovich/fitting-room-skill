@@ -67,7 +67,13 @@ def cmd_requests(a):
         if ov:
             print("%d requests share a word with their target's name (flagged; reported separately)" % ov)
         if doc.get("targets_not_in_catalog"):
-            print("targets not found in the catalog: %s" % ", ".join(doc["targets_not_in_catalog"]))
+            targets = {r["target"] for r in rows if r.get("target")}
+            miss_t = [x for x in doc["targets_not_in_catalog"] if x in targets]
+            miss_a = [x for x in doc["targets_not_in_catalog"] if x not in targets]
+            if miss_t:
+                print("WARNING: these targets are not in the collection, so their requests will be skipped: %s" % ", ".join(miss_t))
+            if miss_a:
+                print("%d alternatives listed under `accept` are not installed (fine: they only count if present)" % len(miss_a))
         return 0
     if a.req_cmd == "generate":
         cat = _catalog(a)
@@ -138,13 +144,16 @@ def cmd_run(a):
     r = Runner(a.out, cat, doc, a.requests, adapters, parse_conditions(a.conditions), reps=a.reps, seed=a.seed,
                stub_style=a.stub_style, parallel=a.parallel, max_spend_usd=a.max_spend_usd, allow_paid=a.allow_paid,
                est_override=est, stop_on_rate_limit=not a.no_stop_on_rate_limit, keep_workspaces=a.keep_workspaces,
-               limit=a.limit, prices=load_prices(a.prices), audit=audit, capture_listing=not a.no_listing_capture)
+               limit=a.limit, prices=load_prices(a.prices), audit=audit, capture_listing=not a.no_listing_capture,
+               confirm=a.confirm_flips, log=lambda *x: print(*x, flush=True))
     e = r.estimate()
     print("Plan: %d runs over %s; seed %d; requests sha256 %s" % (e["runs"], ", ".join(r.conditions), a.seed, doc["sha256"][:12]))
     for row in e["rows"]:
         print("  %-28s %-6s %6s installed  %5d runs  %s" % (row["config"], row["condition"], row["installed"], row["runs"],
               ("$%.3f-$%.3f per run, $%.2f-$%.2f total" % (row["usd_per_run"][0], row["usd_per_run"][1], row["usd_total"][0], row["usd_total"][1]))
               if row["usd_per_run"] else "cost unknown"))
+    if a.confirm_flips:
+        print("  plus %d extra runs in both setups for each request whose result changes (usually a few)" % a.confirm_flips)
     if e["usd_total"]:
         print("Estimated total: $%.2f-$%.2f (basis: %s)" % (e["usd_total"][0], e["usd_total"][1], e["rows"][0]["basis"] if e["rows"] else ""))
     if a.max_spend_usd is not None and e["usd_total"] and e["usd_total"][1] > a.max_spend_usd:
@@ -275,6 +284,9 @@ def build_parser():
     p.add_argument("--listing-budget", type=int, help="raise the skill listing budget: characters for Claude Code "
                    "(SLASH_COMMAND_TOOL_CHAR_BUDGET), tokens for Codex (skills.max_context_tokens, at most 10,000)")
     p.add_argument("--codex-web-search", action="store_true", help="leave Codex's built-in web search on (default: off)")
+    p.add_argument("--confirm-flips", type=int, default=2, metavar="N",
+                   help="run a request N more times in both setups when its first run came out differently alone and "
+                        "with more installed (default 2; 0 turns it off)")
     p.add_argument("--no-listing-capture", action="store_true", help="skip the free check of what the harness shows its model")
     p.add_argument("--preset", choices=["closet-study"], help="the settings of the study behind the tool: its stand-in texts, "
                    "3 turns for skill requests and 8 for tool requests, Codex's bundled skills left on")

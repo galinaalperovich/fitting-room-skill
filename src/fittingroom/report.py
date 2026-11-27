@@ -240,7 +240,7 @@ def dumbbell_chart(rows: List[dict], a: str, b: str, sizes: dict) -> str:
         out.append('<text class="lbl strong" x="%d" y="%.1f" text-anchor="end" dy="4">%s</text>' % (L - 14, yy, E(label)))
         out.append('<line class="dumb" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/>' % (x(ra["rate"]), x(rb["rate"]), yy, yy))
         for r, cls, cond in ((ra, "dot-alone", a), (rb, "dot-full", b)):
-            tip = "%s, %s: %s (%d of %d runs), 95%% interval %s to %s" % (label, _cond_words(cond, sizes), pc(r["rate"]), r["k"], r["n"], pc(r["ci_lo"]), pc(r["ci_hi"]))
+            tip = "%s, %s: %s (%d requests, %d runs), 95%% interval %s to %s" % (label, _cond_words(cond, sizes), pc(r["rate"]), r.get("n_requests", 0), r["n"], pc(r["ci_lo"]), pc(r["ci_hi"]))
             out.append('<g class="hit" data-tip="%s"><circle class="%s" cx="%.1f" cy="%.1f" r="7"/><rect x="%.1f" y="%.1f" width="24" height="24" fill="transparent"/></g>'
                        % (E(tip), cls, x(r["rate"]), yy, x(r["rate"]) - 12, yy - 12))
         lo, hi = sorted([ra["rate"], rb["rate"]])
@@ -358,7 +358,7 @@ def request_card(t: dict, ka: int, na: int, kb: int, nb: int, runs: List[dict], 
     mine = [r for r in runs if r["config"] == cfg and r["target"] == tid and r["condition"] in ("alone", largest)]
     req_ids = sorted({r["request_id"] for r in mine}, key=lambda q: (len(q), q))
     look = sorted({b for a, b in lookalike if a == tid})
-    head = '<div class="thead"><code>%s</code><span class="frac">alone %s → %s %s</span>%s%s</div>' % (
+    head = '<div class="thead"><code>%s</code><span class="frac">picked alone in %s → with %s in %s runs</span>%s%s</div>' % (
         E(_strip(tid)), "%d of %d" % (ka, na), E(_n_label(largest, sizes)), "%d of %d" % (kb, nb),
         ('<span class="tag">look-alike: %s</span>' % ", ".join("<code>%s</code>" % E(_strip(x)) for x in look)) if look else "",
         (' <span class="tag">%s</span>' % E(cfg)) if multi else "")
@@ -481,8 +481,13 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
         if ra and rb and largest != "alone":
             P.append('<div class="nums"><div><span class="big">%s</span><span class="cap">alone</span></div><div class="arrow">→</div>'
                      '<div><span class="big">%s</span><span class="cap">%s</span></div></div>' % (pc0(ra["rate"]), pc0(rb["rate"]), E(_cond_words(largest, sizes))))
-            txt = ("When the right skill or tool was the only one installed, the agent picked it in %d of %d runs. "
-                   "%s, in %d of %d." % (ra["k"], ra["n"], _cond_words(largest, sizes).capitalize(), rb["k"], rb["n"]))
+            if ra.get("equal_runs_per_request", True) and rb.get("equal_runs_per_request", True):
+                txt = ("When the right skill or tool was the only one installed, the agent picked it in %d of %d runs. "
+                       "%s, in %d of %d." % (ra["k"], ra["n"], _cond_words(largest, sizes).capitalize(), rb["k"], rb["n"]))
+            else:
+                txt = ("Across %d requests, the agent picked the right skill or tool for %s of them when it was the only one installed, "
+                       "and for %s %s. Requests whose first result changed got two more runs, and their share counts as one request."
+                       % (ra.get("n_requests", 0), pc0(ra["rate"]), pc0(rb["rate"]), _cond_words(largest, sizes)))
             if pr:
                 txt += " Request by request, %d got worse and %d got better." % (pr["requests_worse"], pr["requests_better"])
             P.append("<p>%s</p>" % E(txt))
@@ -568,17 +573,20 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
                 held += 1
         def instead(t):
             ms = [r for r in runs if r["config"] == t["config"] and r["target"] == t["target"] and r["condition"] == largest and not r["selected"]]
-            c = {}
+            c, bi = {}, set()
             for r in ms:
                 others = [x for x in r["components"] if x != t["target"]]
                 if others:
                     keys = others[:1]
                 elif r["miss_class"] == "builtin_only" and r.get("builtins"):
-                    keys = ["used built-in tools only (%s)" % ", ".join(sorted(set(r["builtins"]))[:3])]
+                    keys = ["\x00builtin"]
+                    bi |= set(r["builtins"])
                 else:
                     keys = [MISS_LABELS.get(r["miss_class"] or "", r["miss_class"] or "?")]
                 for k in keys:
                     c[k] = c.get(k, 0) + 1
+            if "\x00builtin" in c:
+                c["used built-in tools only (%s)" % ", ".join(sorted(bi)[:4])] = c.pop("\x00builtin")
             parts = []
             for k, n in sorted(c.items(), key=lambda kv: (-kv[1], kv[0])):
                 if ":" in k:
@@ -592,15 +600,18 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
             P.append("<h2>Picked less often with everything installed</h2>")
             P.append(table(["skill or tool", "alone", _cond_words(largest, sizes), "what the agent did instead"],
                            [["<code>%s</code>%s" % (E(_strip(t["target"])), (' <span class="tag">%s</span>' % E(t["config"])) if multi else ""),
-                             "%d of %d" % (ka, na), "%d of %d" % (kb, nb), instead(t)] for t, ka, na, kb, nb, _ in worse], cls="main"))
+                             nw("%d of %d" % (ka, na)), nw("%d of %d" % (kb, nb)), instead(t)] for t, ka, na, kb, nb, _ in worse], cls="main"))
         if weak:
             P.append("<h2>Missed even when installed alone</h2>")
             P.append("<p>These were rarely picked even with nothing else installed, so the description itself may not match how people ask.</p>")
             P.append(table(["skill or tool", "alone", _cond_words(largest, sizes), "what the agent did instead"],
-                           [["<code>%s</code>" % E(_strip(t["target"])), "%d of %d" % (ka, na), "%d of %d" % (kb, nb), instead(t)]
+                           [["<code>%s</code>" % E(_strip(t["target"])), nw("%d of %d" % (ka, na)), nw("%d of %d" % (kb, nb)), instead(t)]
                             for t, ka, na, kb, nb in sorted(weak, key=lambda w: w[0]["target"])], cls="main"))
         if held:
             P.append('<p class="small">The other %d held up: picked as often or more often with everything installed.</p>' % held)
+        if any(r["rep"] > 0 for r in runs):
+            P.append('<p class="small">Counts are runs: one per request, plus extra runs in both setups for requests whose first result '
+                     'changed between them, so one lucky or unlucky run weighs less.</p>')
         if worse or weak:
             texts, descs = s.get("request_texts") or {}, s.get("descriptions") or {}
             P.append("<h2>The requests behind these numbers</h2>")

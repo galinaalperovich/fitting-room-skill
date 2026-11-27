@@ -104,6 +104,11 @@ def rate(rows: List[dict], metric: str, order: Dict[str, tuple], seed: int = SEE
     m = req_means(rows, metric, order)
     keys = sorted(m)
     res["n_requests"] = len(keys)
+    if keys:
+        # Every request weighs the same, however many runs it had (extra runs for changed requests must not
+        # count three times). With the same number of runs per request this equals k / n.
+        res["rate"] = sum(m.values()) / len(keys)
+        res["equal_runs_per_request"] = len(set(Counter(r["request_id"] for r in rows).values())) == 1
     if n == 0:
         res.update(ci_lo=float("nan"), ci_hi=float("nan"), ci_method="no runs")
     elif k in (0, n):

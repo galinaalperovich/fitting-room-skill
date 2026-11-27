@@ -290,8 +290,8 @@
   "claude-code": {
    "listing_chars": 6567,
    "listing_tokens_est": 1642,
-   "budget_chars": 8000,
-   "budget_tokens_est": 2000,
+   "budget_chars": 24000,
+   "budget_tokens_est": 6000,
    "fits": true,
    "descriptions_truncated_by_cap": 0,
    "overflow_rule": "descriptions of the least-used skills are dropped; names stay listed",

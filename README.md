@@ -29,7 +29,7 @@
   <img src="docs/report-light.png" alt="The top of a Fitting Room report: the share of requests where Claude Haiku picked the right skill or tool, alone and with all 60 installed, a chart for skills and MCP tools, and a forest plot of how much each skill and tool changed, biggest drop first." width="900">
 </picture>
 
-<sub>The top of the demo report: 120 real Claude Code runs with Haiku on a collection of 30 skills and 30 MCP tools. The full report, with every run and its raw log, is in <a href="demo-report/">demo-report/</a>.</sub>
+<sub>The top of the demo report: 324 real Claude Code runs with Haiku on a collection of 30 skills and 30 MCP tools. The full report, with every run and its raw log, is in <a href="demo-report/">demo-report/</a>.</sub>
 
 </div>
 
@@ -90,7 +90,7 @@ It reports the size of the listing, look-alike skills, duplicate names, and desc
 
 ## Your first real run
 
-Six steps. With Claude Code and Haiku, 10 skills with six requests each is 120 runs: a few minutes, and usually under a dollar at list price, covered by your Claude plan.
+Six steps. With Claude Code and Haiku, 10 skills with six requests each is 120 runs plus a few extra: about 10 minutes, and usually under a dollar at list price, covered by your Claude plan.
 
 **1. Try the mechanics for free.** A small demo collection and a stand-in agent that matches words instead of calling a model:
 
@@ -169,6 +169,7 @@ Options for `run` worth knowing:
 | --- | --- |
 | `--conditions alone,20,full` | Which collection sizes to test. Default `alone,full` |
 | `--listing-budget N` | Raise the skill listing budget: characters for Claude Code, tokens for Codex. Run once without and once with, and compare |
+| `--confirm-flips 2` | Run a request twice more in both setups when its first result changed. Default 2; `0` turns it off |
 | `--reps 3` | Run every request more than once, to see how much is luck |
 | `--max-turns 8` | How many turns Claude Code gets before the run is cut off. Default 8 |
 | `--max-spend-usd 5` | Stop before the recorded cost can pass this |
@@ -283,7 +284,7 @@ Cursor, Gemini CLI, OpenCode and others are not supported yet. Each needs a smal
 | Codex CLI | your OpenAI key | about $0.20 to $0.35 |
 | Your own agent | your API account | what your calls cost |
 
-The number of runs is requests × collection sizes × repetitions: 10 skills with 6 requests each, alone and full, is 120 runs. The demo, 120 runs with Haiku, came to $0.45 at list price and took about 7 minutes. The dry run prints the estimate for your plan before anything starts.
+The number of runs is requests × collection sizes × repetitions: 10 skills with 6 requests each, alone and full, is 120 runs, plus two more in both setups for each request whose result changes. The demo, 120 requests and 324 runs with Haiku (including the extra runs for changed requests), came to $1.35 at list price and took about 22 minutes. The dry run prints the estimate for your plan before anything starts.
 
 ## Safe and light
 

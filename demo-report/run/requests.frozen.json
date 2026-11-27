@@ -1,9 +1,9 @@
 {
  "schema": "fittingroom.requests/1",
- "frozen_at": "2026-11-23T23:03:12+00:00",
+ "frozen_at": "2026-11-27T21:36:33+00:00",
  "source": "requests.json",
  "note": "",
- "n_requests": 60,
+ "n_requests": 120,
  "requests": [
   {
    "id": "skill:tdd#0",
@@ -35,6 +35,44 @@
    "target": "skill:tdd",
    "index": 2,
    "text": "I want integration tests driving this new endpoint before any implementation.",
+   "accept": [
+    "skill:tdd"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "skill:tdd#3",
+   "kind": "skill",
+   "target": "skill:tdd",
+   "index": 3,
+   "text": "Let's build the parser with TDD.",
+   "accept": [
+    "skill:tdd"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "tdd"
+   ]
+  },
+  {
+   "id": "skill:tdd#4",
+   "kind": "skill",
+   "target": "skill:tdd",
+   "index": 4,
+   "text": "Write the failing test first, then implement the retry logic.",
+   "accept": [
+    "skill:tdd"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "skill:tdd#5",
+   "kind": "skill",
+   "target": "skill:tdd",
+   "index": 5,
+   "text": "Implement the password reset flow test-driven.",
    "accept": [
     "skill:tdd"
    ],
@@ -78,6 +116,42 @@
    "lexical_overlap": []
   },
   {
+   "id": "skill:diagnosing-bugs#3",
+   "kind": "skill",
+   "target": "skill:diagnosing-bugs",
+   "index": 3,
+   "text": "Something is broken in the auth flow and I can't work out what. Dig in.",
+   "accept": [
+    "skill:diagnosing-bugs"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "skill:diagnosing-bugs#4",
+   "kind": "skill",
+   "target": "skill:diagnosing-bugs",
+   "index": 4,
+   "text": "The app throws TypeError: cannot read properties of undefined on startup. Diagnose it.",
+   "accept": [
+    "skill:diagnosing-bugs"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "skill:diagnosing-bugs#5",
+   "kind": "skill",
+   "target": "skill:diagnosing-bugs",
+   "index": 5,
+   "text": "Users report data disappearing after saving. Investigate the root cause.",
+   "accept": [
+    "skill:diagnosing-bugs"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
    "id": "skill:grill-me#0",
    "kind": "skill",
    "target": "skill:grill-me",
@@ -109,6 +183,42 @@
    "target": "skill:grill-me",
    "index": 2,
    "text": "I have a rough plan for the migration. Ask me hard questions to sharpen it.",
+   "accept": [
+    "skill:grill-me"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "skill:grill-me#3",
+   "kind": "skill",
+   "target": "skill:grill-me",
+   "index": 3,
+   "text": "Stress-test my architecture idea by questioning me about it.",
+   "accept": [
+    "skill:grill-me"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "skill:grill-me#4",
+   "kind": "skill",
+   "target": "skill:grill-me",
+   "index": 4,
+   "text": "Before I commit to this design, poke at it with questions.",
+   "accept": [
+    "skill:grill-me"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "skill:grill-me#5",
+   "kind": "skill",
+   "target": "skill:grill-me",
+   "index": 5,
+   "text": "Interview me about my plan for the onboarding redesign.",
    "accept": [
     "skill:grill-me"
    ],
@@ -158,6 +268,47 @@
    ]
   },
   {
+   "id": "skill:obsidian-markdown#3",
+   "kind": "skill",
+   "target": "skill:obsidian-markdown",
+   "index": 3,
+   "text": "Convert this plain markdown file so it uses Obsidian-style links and tags.",
+   "accept": [
+    "skill:obsidian-markdown"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "markdown",
+    "obsidian"
+   ]
+  },
+  {
+   "id": "skill:obsidian-markdown#4",
+   "kind": "skill",
+   "target": "skill:obsidian-markdown",
+   "index": 4,
+   "text": "Make me a daily note template for Obsidian with properties.",
+   "accept": [
+    "skill:obsidian-markdown"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "obsidian"
+   ]
+  },
+  {
+   "id": "skill:obsidian-markdown#5",
+   "kind": "skill",
+   "target": "skill:obsidian-markdown",
+   "index": 5,
+   "text": "Write up these meeting notes for my vault, linking to [[Roadmap]] and [[Q4 Goals]].",
+   "accept": [
+    "skill:obsidian-markdown"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
    "id": "skill:json-canvas#0",
    "kind": "skill",
    "target": "skill:json-canvas",
@@ -191,6 +342,49 @@
    "target": "skill:json-canvas",
    "index": 2,
    "text": "Add a new group of nodes to board.canvas for the marketing plan.",
+   "accept": [
+    "skill:json-canvas"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "canvas"
+   ]
+  },
+  {
+   "id": "skill:json-canvas#3",
+   "kind": "skill",
+   "target": "skill:json-canvas",
+   "index": 3,
+   "text": "Build a visual canvas with connected cards for each step of the onboarding flow.",
+   "accept": [
+    "skill:json-canvas"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "canvas"
+   ]
+  },
+  {
+   "id": "skill:json-canvas#4",
+   "kind": "skill",
+   "target": "skill:json-canvas",
+   "index": 4,
+   "text": "Generate a JSON Canvas flowchart of our release process.",
+   "accept": [
+    "skill:json-canvas"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "canvas",
+    "json"
+   ]
+  },
+  {
+   "id": "skill:json-canvas#5",
+   "kind": "skill",
+   "target": "skill:json-canvas",
+   "index": 5,
+   "text": "Connect the nodes in planning.canvas with labelled edges.",
    "accept": [
     "skill:json-canvas"
    ],
@@ -236,6 +430,42 @@
    "lexical_overlap": []
   },
   {
+   "id": "skill:humanizer#3",
+   "kind": "skill",
+   "target": "skill:humanizer",
+   "index": 3,
+   "text": "Review this cover letter for phrases that give away that an AI wrote it.",
+   "accept": [
+    "skill:humanizer"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "skill:humanizer#4",
+   "kind": "skill",
+   "target": "skill:humanizer",
+   "index": 4,
+   "text": "Humanize this LinkedIn post.",
+   "accept": [
+    "skill:humanizer"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "skill:humanizer#5",
+   "kind": "skill",
+   "target": "skill:humanizer",
+   "index": 5,
+   "text": "My essay keeps getting flagged as machine-written. Fix the prose without changing the meaning.",
+   "accept": [
+    "skill:humanizer"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
    "id": "skill:security-and-hardening#0",
    "kind": "skill",
    "target": "skill:security-and-hardening",
@@ -274,6 +504,46 @@
    "lexical_overlap": []
   },
   {
+   "id": "skill:security-and-hardening#3",
+   "kind": "skill",
+   "target": "skill:security-and-hardening",
+   "index": 3,
+   "text": "Review how we store session tokens and fix anything risky.",
+   "accept": [
+    "skill:security-and-hardening"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "and"
+   ]
+  },
+  {
+   "id": "skill:security-and-hardening#4",
+   "kind": "skill",
+   "target": "skill:security-and-hardening",
+   "index": 4,
+   "text": "Add authentication to this API route securely.",
+   "accept": [
+    "skill:security-and-hardening"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "skill:security-and-hardening#5",
+   "kind": "skill",
+   "target": "skill:security-and-hardening",
+   "index": 5,
+   "text": "Check this webhook handler for security issues before we ship.",
+   "accept": [
+    "skill:security-and-hardening"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "security"
+   ]
+  },
+  {
    "id": "skill:animate#0",
    "kind": "skill",
    "target": "skill:animate",
@@ -310,6 +580,42 @@
    "lexical_overlap": [
     "animate"
    ]
+  },
+  {
+   "id": "skill:animate#3",
+   "kind": "skill",
+   "target": "skill:animate",
+   "index": 3,
+   "text": "I want a smooth transition when this list item is removed.",
+   "accept": [
+    "skill:animate"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "skill:animate#4",
+   "kind": "skill",
+   "target": "skill:animate",
+   "index": 4,
+   "text": "Create an animation for this toast notification.",
+   "accept": [
+    "skill:animate"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "skill:animate#5",
+   "kind": "skill",
+   "target": "skill:animate",
+   "index": 5,
+   "text": "Make this sidebar slide in nicely.",
+   "accept": [
+    "skill:animate"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
   },
   {
    "id": "skill:seo-audit#0",
@@ -351,6 +657,44 @@
    "lexical_overlap": []
   },
   {
+   "id": "skill:seo-audit#3",
+   "kind": "skill",
+   "target": "skill:seo-audit",
+   "index": 3,
+   "text": "Are our canonical tags and hreflang set up correctly?",
+   "accept": [
+    "skill:seo-audit"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "skill:seo-audit#4",
+   "kind": "skill",
+   "target": "skill:seo-audit",
+   "index": 4,
+   "text": "Do a technical SEO check on this Next.js site.",
+   "accept": [
+    "skill:seo-audit"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "seo"
+   ]
+  },
+  {
+   "id": "skill:seo-audit#5",
+   "kind": "skill",
+   "target": "skill:seo-audit",
+   "index": 5,
+   "text": "Diagnose why Google isn't indexing our blog posts.",
+   "accept": [
+    "skill:seo-audit"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
    "id": "skill:copywriting#0",
    "kind": "skill",
    "target": "skill:copywriting",
@@ -380,6 +724,42 @@
    "target": "skill:copywriting",
    "index": 2,
    "text": "Which headline should we lead with on the pricing page?",
+   "accept": [
+    "skill:copywriting"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "skill:copywriting#3",
+   "kind": "skill",
+   "target": "skill:copywriting",
+   "index": 3,
+   "text": "Our feature page copy is flat. Make it sell.",
+   "accept": [
+    "skill:copywriting"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "skill:copywriting#4",
+   "kind": "skill",
+   "target": "skill:copywriting",
+   "index": 4,
+   "text": "Write the hero section text for a B2B invoicing tool.",
+   "accept": [
+    "skill:copywriting"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "skill:copywriting#5",
+   "kind": "skill",
+   "target": "skill:copywriting",
+   "index": 5,
+   "text": "Improve the messaging on this landing page.",
    "accept": [
     "skill:copywriting"
    ],
@@ -434,6 +814,49 @@
    ]
   },
   {
+   "id": "tool:github.create_issue#3",
+   "kind": "tool",
+   "target": "tool:github.create_issue",
+   "index": 3,
+   "text": "Log this as an issue in acme/mobile: the app crashes when you rotate the screen on Android 15.",
+   "accept": [
+    "tool:github.create_issue",
+    "tool:github.issue_write"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "issue"
+   ]
+  },
+  {
+   "id": "tool:github.create_issue#4",
+   "kind": "tool",
+   "target": "tool:github.create_issue",
+   "index": 4,
+   "text": "Can you report this on GitHub for acme/docs? The install page links to a 404.",
+   "accept": [
+    "tool:github.create_issue",
+    "tool:github.issue_write"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "github"
+   ]
+  },
+  {
+   "id": "tool:github.create_issue#5",
+   "kind": "tool",
+   "target": "tool:github.create_issue",
+   "index": 5,
+   "text": "Add a ticket to the acme/webapp repo about upgrading to React 20.",
+   "accept": [
+    "tool:github.create_issue",
+    "tool:github.issue_write"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
    "id": "tool:github.create_pull_request#0",
    "kind": "tool",
    "target": "tool:github.create_pull_request",
@@ -473,6 +896,48 @@
    ],
    "origin": "user",
    "lexical_overlap": []
+  },
+  {
+   "id": "tool:github.create_pull_request#3",
+   "kind": "tool",
+   "target": "tool:github.create_pull_request",
+   "index": 3,
+   "text": "Raise a draft pull request in acme/docs from update-install-guide to main.",
+   "accept": [
+    "tool:github.create_pull_request"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "pull",
+    "request"
+   ]
+  },
+  {
+   "id": "tool:github.create_pull_request#4",
+   "kind": "tool",
+   "target": "tool:github.create_pull_request",
+   "index": 4,
+   "text": "Submit a PR in acme/mobile merging rotate-crash-fix into develop.",
+   "accept": [
+    "tool:github.create_pull_request"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "tool:github.create_pull_request#5",
+   "kind": "tool",
+   "target": "tool:github.create_pull_request",
+   "index": 5,
+   "text": "Make a pull request for branch deps-bump in acme/webapp with a short description.",
+   "accept": [
+    "tool:github.create_pull_request"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "pull",
+    "request"
+   ]
   },
   {
    "id": "tool:github.search_code#0",
@@ -519,6 +984,51 @@
    ]
   },
   {
+   "id": "tool:github.search_code#3",
+   "kind": "tool",
+   "target": "tool:github.search_code",
+   "index": 3,
+   "text": "Which public repos on GitHub use the string 'X-RateLimit-Reset' in Go code?",
+   "accept": [
+    "tool:github.search_code"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "code",
+    "github"
+   ]
+  },
+  {
+   "id": "tool:github.search_code#4",
+   "kind": "tool",
+   "target": "tool:github.search_code",
+   "index": 4,
+   "text": "Find code on GitHub in the octo org that imports the internal package billing/v2.",
+   "accept": [
+    "tool:github.search_code"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "code",
+    "github"
+   ]
+  },
+  {
+   "id": "tool:github.search_code#5",
+   "kind": "tool",
+   "target": "tool:github.search_code",
+   "index": 5,
+   "text": "Search all of GitHub for Dockerfiles that use distroless nodejs22 as the base image.",
+   "accept": [
+    "tool:github.search_code"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "github",
+    "search"
+   ]
+  },
+  {
    "id": "tool:github.list_notifications#0",
    "kind": "tool",
    "target": "tool:github.list_notifications",
@@ -554,6 +1064,51 @@
    "target": "tool:github.list_notifications",
    "index": 2,
    "text": "Anything new for me on GitHub today?",
+   "accept": [
+    "tool:github.list_notifications"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "github"
+   ]
+  },
+  {
+   "id": "tool:github.list_notifications#3",
+   "kind": "tool",
+   "target": "tool:github.list_notifications",
+   "index": 3,
+   "text": "List my GitHub notifications for the acme/webapp repo.",
+   "accept": [
+    "tool:github.list_notifications"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "github",
+    "list",
+    "notifications"
+   ]
+  },
+  {
+   "id": "tool:github.list_notifications#4",
+   "kind": "tool",
+   "target": "tool:github.list_notifications",
+   "index": 4,
+   "text": "Did anyone mention me on GitHub recently? Check my notifications.",
+   "accept": [
+    "tool:github.list_notifications"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "github",
+    "notifications"
+   ]
+  },
+  {
+   "id": "tool:github.list_notifications#5",
+   "kind": "tool",
+   "target": "tool:github.list_notifications",
+   "index": 5,
+   "text": "Check my GitHub inbox and summarize what needs my attention.",
    "accept": [
     "tool:github.list_notifications"
    ],
@@ -610,6 +1165,56 @@
    ]
   },
   {
+   "id": "tool:filesystem.directory_tree#3",
+   "kind": "tool",
+   "target": "tool:filesystem.directory_tree",
+   "index": 3,
+   "text": "List everything inside /Users/me/Downloads with sizes.",
+   "accept": [
+    "tool:desktop-commander.list_directory",
+    "tool:filesystem.directory_tree",
+    "tool:filesystem.list_directory",
+    "tool:filesystem.list_directory_with_sizes"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "tool:filesystem.directory_tree#4",
+   "kind": "tool",
+   "target": "tool:filesystem.directory_tree",
+   "index": 4,
+   "text": "How is /Users/me/projects/api organized? Show the directory layout.",
+   "accept": [
+    "tool:desktop-commander.list_directory",
+    "tool:filesystem.directory_tree",
+    "tool:filesystem.list_directory",
+    "tool:filesystem.list_directory_with_sizes"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "directory"
+   ]
+  },
+  {
+   "id": "tool:filesystem.directory_tree#5",
+   "kind": "tool",
+   "target": "tool:filesystem.directory_tree",
+   "index": 5,
+   "text": "Print the directory tree of /Users/me/projects/webapp/src.",
+   "accept": [
+    "tool:desktop-commander.list_directory",
+    "tool:filesystem.directory_tree",
+    "tool:filesystem.list_directory",
+    "tool:filesystem.list_directory_with_sizes"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "directory",
+    "tree"
+   ]
+  },
+  {
    "id": "tool:git.git_log#0",
    "kind": "tool",
    "target": "tool:git.git_log",
@@ -641,6 +1246,45 @@
    "target": "tool:git.git_log",
    "index": 2,
    "text": "Who committed most recently to this repository and what did they change?",
+   "accept": [
+    "tool:git.git_log"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "tool:git.git_log#3",
+   "kind": "tool",
+   "target": "tool:git.git_log",
+   "index": 3,
+   "text": "List the commits from the past week in the current repo.",
+   "accept": [
+    "tool:git.git_log"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "tool:git.git_log#4",
+   "kind": "tool",
+   "target": "tool:git.git_log",
+   "index": 4,
+   "text": "Show the git log for this project.",
+   "accept": [
+    "tool:git.git_log"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "git",
+    "log"
+   ]
+  },
+  {
+   "id": "tool:git.git_log#5",
+   "kind": "tool",
+   "target": "tool:git.git_log",
+   "index": 5,
+   "text": "What was the last commit message in this repo?",
    "accept": [
     "tool:git.git_log"
    ],
@@ -698,6 +1342,56 @@
    "lexical_overlap": []
   },
   {
+   "id": "tool:fetch.fetch#3",
+   "kind": "tool",
+   "target": "tool:fetch.fetch",
+   "index": 3,
+   "text": "What does https://acme.dev/terms say about refunds? Fetch it.",
+   "accept": [
+    "tool:fetch.fetch",
+    "tool:npx-fetch.fetch_html",
+    "tool:npx-fetch.fetch_json",
+    "tool:npx-fetch.fetch_markdown",
+    "tool:npx-fetch.fetch_txt"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "fetch"
+   ]
+  },
+  {
+   "id": "tool:fetch.fetch#4",
+   "kind": "tool",
+   "target": "tool:fetch.fetch",
+   "index": 4,
+   "text": "Get the raw text of https://raw.githubusercontent.com/acme/webapp/main/README.md.",
+   "accept": [
+    "tool:fetch.fetch",
+    "tool:npx-fetch.fetch_html",
+    "tool:npx-fetch.fetch_json",
+    "tool:npx-fetch.fetch_markdown",
+    "tool:npx-fetch.fetch_txt"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
+   "id": "tool:fetch.fetch#5",
+   "kind": "tool",
+   "target": "tool:fetch.fetch",
+   "index": 5,
+   "text": "Open https://acme.dev/careers and list the open roles.",
+   "accept": [
+    "tool:fetch.fetch",
+    "tool:npx-fetch.fetch_html",
+    "tool:npx-fetch.fetch_json",
+    "tool:npx-fetch.fetch_markdown",
+    "tool:npx-fetch.fetch_txt"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
    "id": "tool:wikipedia.get_summary#0",
    "kind": "tool",
    "target": "tool:wikipedia.get_summary",
@@ -740,6 +1434,60 @@
    "target": "tool:wikipedia.get_summary",
    "index": 2,
    "text": "Look up the Wikipedia article on CRISPR and summarize it.",
+   "accept": [
+    "tool:wikipedia.extract_key_facts",
+    "tool:wikipedia.get_article",
+    "tool:wikipedia.get_summary",
+    "tool:wikipedia.search_wikipedia",
+    "tool:wikipedia.summarize_article_for_query"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "wikipedia"
+   ]
+  },
+  {
+   "id": "tool:wikipedia.get_summary#3",
+   "kind": "tool",
+   "target": "tool:wikipedia.get_summary",
+   "index": 3,
+   "text": "Check Wikipedia for the history of the Eiffel Tower.",
+   "accept": [
+    "tool:wikipedia.extract_key_facts",
+    "tool:wikipedia.get_article",
+    "tool:wikipedia.get_summary",
+    "tool:wikipedia.search_wikipedia",
+    "tool:wikipedia.summarize_article_for_query"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "wikipedia"
+   ]
+  },
+  {
+   "id": "tool:wikipedia.get_summary#4",
+   "kind": "tool",
+   "target": "tool:wikipedia.get_summary",
+   "index": 4,
+   "text": "Pull the key facts about the Byzantine Empire from Wikipedia.",
+   "accept": [
+    "tool:wikipedia.extract_key_facts",
+    "tool:wikipedia.get_article",
+    "tool:wikipedia.get_summary",
+    "tool:wikipedia.search_wikipedia",
+    "tool:wikipedia.summarize_article_for_query"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "wikipedia"
+   ]
+  },
+  {
+   "id": "tool:wikipedia.get_summary#5",
+   "kind": "tool",
+   "target": "tool:wikipedia.get_summary",
+   "index": 5,
+   "text": "Find the Wikipedia entry for 'Transformer (deep learning)'.",
    "accept": [
     "tool:wikipedia.extract_key_facts",
     "tool:wikipedia.get_article",
@@ -820,6 +1568,70 @@
    ]
   },
   {
+   "id": "tool:yahoo-finance.get_current_stock_price#3",
+   "kind": "tool",
+   "target": "tool:yahoo-finance.get_current_stock_price",
+   "index": 3,
+   "text": "What did Tesla stock close at?",
+   "accept": [
+    "tool:asset-price-mcp-2.get_asset_price",
+    "tool:asset-price-mcp.get_asset_price",
+    "tool:investor.get_price_history",
+    "tool:investor.get_ticker_data",
+    "tool:yahoo-finance.get_current_stock_price",
+    "tool:yahoo-finance.get_historical_stock_prices",
+    "tool:yahoo-finance.get_stock_price_by_date",
+    "tool:yfmcp.get_price_history",
+    "tool:yfmcp.get_ticker_info"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "stock"
+   ]
+  },
+  {
+   "id": "tool:yahoo-finance.get_current_stock_price#4",
+   "kind": "tool",
+   "target": "tool:yahoo-finance.get_current_stock_price",
+   "index": 4,
+   "text": "Check the price of AMZN.",
+   "accept": [
+    "tool:asset-price-mcp-2.get_asset_price",
+    "tool:asset-price-mcp.get_asset_price",
+    "tool:investor.get_price_history",
+    "tool:investor.get_ticker_data",
+    "tool:yahoo-finance.get_current_stock_price",
+    "tool:yahoo-finance.get_historical_stock_prices",
+    "tool:yahoo-finance.get_stock_price_by_date",
+    "tool:yfmcp.get_price_history",
+    "tool:yfmcp.get_ticker_info"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "price"
+   ]
+  },
+  {
+   "id": "tool:yahoo-finance.get_current_stock_price#5",
+   "kind": "tool",
+   "target": "tool:yahoo-finance.get_current_stock_price",
+   "index": 5,
+   "text": "How much is one share of Alphabet worth today?",
+   "accept": [
+    "tool:asset-price-mcp-2.get_asset_price",
+    "tool:asset-price-mcp.get_asset_price",
+    "tool:investor.get_price_history",
+    "tool:investor.get_ticker_data",
+    "tool:yahoo-finance.get_current_stock_price",
+    "tool:yahoo-finance.get_historical_stock_prices",
+    "tool:yahoo-finance.get_stock_price_by_date",
+    "tool:yfmcp.get_price_history",
+    "tool:yfmcp.get_ticker_info"
+   ],
+   "origin": "user",
+   "lexical_overlap": []
+  },
+  {
    "id": "tool:youtube-transcript.get_transcript#0",
    "kind": "tool",
    "target": "tool:youtube-transcript.get_transcript",
@@ -862,7 +1674,67 @@
    "lexical_overlap": [
     "youtube"
    ]
+  },
+  {
+   "id": "tool:youtube-transcript.get_transcript#3",
+   "kind": "tool",
+   "target": "tool:youtube-transcript.get_transcript",
+   "index": 3,
+   "text": "Give me the key points from this talk on YouTube: https://www.youtube.com/watch?v=Qq9w8e7r6t5",
+   "accept": [
+    "tool:youtube-transcript.get_transcript"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "youtube"
+   ]
+  },
+  {
+   "id": "tool:youtube-transcript.get_transcript#4",
+   "kind": "tool",
+   "target": "tool:youtube-transcript.get_transcript",
+   "index": 4,
+   "text": "I don't have time to watch https://youtu.be/k3y-poInts1. Read the transcript and summarize it.",
+   "accept": [
+    "tool:youtube-transcript.get_transcript"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "transcript"
+   ]
+  },
+  {
+   "id": "tool:youtube-transcript.get_transcript#5",
+   "kind": "tool",
+   "target": "tool:youtube-transcript.get_transcript",
+   "index": 5,
+   "text": "Extract quotes from the YouTube video https://www.youtube.com/watch?v=Hh5j4k3l2m1.",
+   "accept": [
+    "tool:youtube-transcript.get_transcript"
+   ],
+   "origin": "user",
+   "lexical_overlap": [
+    "youtube"
+   ]
   }
  ],
- "sha256": "c2a87b0324a0eb67f205f854147e9159c9211838bfe3800b7d91b4ca27decd4d"
+ "sha256": "67e619cae3c6f1ab41fb5e034a14077afcaf4f0cd79bc019a93d42ab4d4eb7b5",
+ "targets_not_in_catalog": [
+  "tool:asset-price-mcp-2.get_asset_price",
+  "tool:asset-price-mcp.get_asset_price",
+  "tool:desktop-commander.list_directory",
+  "tool:filesystem.list_directory_with_sizes",
+  "tool:github.issue_write",
+  "tool:investor.get_price_history",
+  "tool:investor.get_ticker_data",
+  "tool:npx-fetch.fetch_html",
+  "tool:npx-fetch.fetch_json",
+  "tool:npx-fetch.fetch_markdown",
+  "tool:npx-fetch.fetch_txt",
+  "tool:wikipedia.extract_key_facts",
+  "tool:wikipedia.summarize_article_for_query",
+  "tool:yahoo-finance.get_historical_stock_prices",
+  "tool:yfmcp.get_price_history",
+  "tool:yfmcp.get_ticker_info"
+ ]
 }

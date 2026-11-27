@@ -124,7 +124,7 @@ class Runner:
                  parallel: int = 4, max_spend_usd: Optional[float] = 10.0, allow_paid: bool = False,
                  est_override: Optional[Tuple[float, float]] = None, stop_on_rate_limit: bool = True,
                  keep_workspaces: bool = False, limit: Optional[int] = None, prices: Optional[dict] = None,
-                 audit: Optional[dict] = None, log=print, capture_listing: bool = False):
+                 audit: Optional[dict] = None, log=print, capture_listing: bool = False, confirm: int = 0):
         self.out = out_dir
         self.catalog = catalog
         self.req_doc = requests_doc
@@ -148,6 +148,7 @@ class Runner:
         self.audit = audit
         self.log = log
         self.capture_listing = capture_listing
+        self.confirm = max(0, int(confirm))
         self.order = filler_order(catalog, seed)
         self.index = build_index(catalog)
         self.lock = threading.Lock()
@@ -169,7 +170,34 @@ class Runner:
                         jobs.append({"config": cfg, "condition": cond, "request_id": rid, "rep": rep})
         uniq_skipped = {s["request_id"]: s for s in skipped}
         random.Random(self.seed).shuffle(jobs)
+        if self.confirm:
+            jobs += self._confirm_jobs()
         return jobs, list(uniq_skipped.values())
+
+    def _confirm_jobs(self) -> List[dict]:
+        """Extra repetitions for requests whose first run came out differently alone and with more installed.
+        One run per request cannot tell a real change from luck; a few more on exactly those requests can."""
+        p = os.path.join(self.out, "runs.jsonl")
+        if not os.path.exists(p):
+            return []
+        first = {}
+        for line in open(p, encoding="utf-8"):
+            r = json.loads(line)
+            if r["rep"] != 0 or r["infra_fail"] or not r.get("target"):
+                continue
+            first.setdefault((r["config"], r["condition"], r["request_id"]), r["score"].get("selected"))
+        out, seen = [], set()
+        for (cfg, cond, rid), sel in sorted(first.items()):
+            if cond == "alone" or (cfg, "alone", rid) not in first:
+                continue
+            if bool(sel) != bool(first[(cfg, "alone", rid)]):
+                for c in ("alone", cond):
+                    for rep in range(1, self.confirm + 1):
+                        k = (cfg, c, rid, rep)
+                        if k not in seen:
+                            seen.add(k)
+                            out.append({"config": cfg, "condition": c, "request_id": rid, "rep": rep})
+        return out
 
     def condition_sizes(self) -> Dict[str, int]:
         n = len(self.catalog.ids)
@@ -182,7 +210,7 @@ class Runner:
         return {"seed": self.seed, "conditions": self.conditions, "reps": self.reps,
                 "stub_sha256": [self.stubs["skill_body_sha256"], self.stubs["tool_result_sha256"]],
                 "requests_sha256": self.req_doc["sha256"], "catalog_sha256": self.catalog.manifest()["sha256"],
-                "configs": sorted(self.adapters)}
+                "configs": sorted(self.adapters), "confirm_flips": self.confirm}
 
     def plan(self) -> dict:
         jobs, skipped = self.jobs()
@@ -284,6 +312,15 @@ class Runner:
                     json.dump(scrub_home(self.audit), fh, indent=1)
 
         self._before_runs()
+        res = self._pass()
+        if self.confirm and not res.get("stopped"):
+            more = self._pass(confirming=True)
+            res = dict(more, ran=res["ran"] + more["ran"], infra_failures=res["infra_failures"] + more["infra_failures"])
+        return res
+
+    def _pass(self, confirming: bool = False) -> dict:
+        if confirming:
+            self.log("extra runs for requests that came out differently alone and with more installed ...")
         runs_path = os.path.join(self.out, "runs.jsonl")
         done, attempts = set(), defaultdict(int)
         if os.path.exists(runs_path):

@@ -183,6 +183,11 @@ def finalize_termination(trace: Trace, footer: dict) -> Trace:
         trace.termination = "timeout"
         trace.error = trace.error or "timed out after %ss" % footer.get("duration_s")
         return trace
+    if footer.get("stopped_on_hit") and trace.termination not in ("completed", "turn_limit"):
+        # the runner that recorded this log ended the run at the first accepted call (imported study runs)
+        trace.termination = "completed"
+        trace.info["stopped_on_hit"] = True
+        return trace
     if trace.termination == "unknown":
         tail = footer.get("stderr_tail") or ""
         if RATE_LIMIT_RE.search(tail):

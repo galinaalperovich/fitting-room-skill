@@ -13,6 +13,18 @@
    "text": "I want integration tests driving this new endpoint before any implementation."
   },
   {
+   "target": "tdd",
+   "text": "Let's build the parser with TDD."
+  },
+  {
+   "target": "tdd",
+   "text": "Write the failing test first, then implement the retry logic."
+  },
+  {
+   "target": "tdd",
+   "text": "Implement the password reset flow test-driven."
+  },
+  {
    "target": "diagnosing-bugs",
    "text": "Diagnose why the checkout page throws a 500 only in production."
   },
@@ -23,6 +35,18 @@
   {
    "target": "diagnosing-bugs",
    "text": "Debug this: the worker crashes intermittently with no stack trace."
+  },
+  {
+   "target": "diagnosing-bugs",
+   "text": "Something is broken in the auth flow and I can't work out what. Dig in."
+  },
+  {
+   "target": "diagnosing-bugs",
+   "text": "The app throws TypeError: cannot read properties of undefined on startup. Diagnose it."
+  },
+  {
+   "target": "diagnosing-bugs",
+   "text": "Users report data disappearing after saving. Investigate the root cause."
   },
   {
    "target": "grill-me",
@@ -37,6 +61,18 @@
    "text": "I have a rough plan for the migration. Ask me hard questions to sharpen it."
   },
   {
+   "target": "grill-me",
+   "text": "Stress-test my architecture idea by questioning me about it."
+  },
+  {
+   "target": "grill-me",
+   "text": "Before I commit to this design, poke at it with questions."
+  },
+  {
+   "target": "grill-me",
+   "text": "Interview me about my plan for the onboarding redesign."
+  },
+  {
    "target": "obsidian-markdown",
    "text": "Write a note for my Obsidian vault about project Atlas with wikilinks to the people involved."
   },
@@ -47,6 +83,18 @@
   {
    "target": "obsidian-markdown",
    "text": "Create an Obsidian note that embeds the diagram from another note."
+  },
+  {
+   "target": "obsidian-markdown",
+   "text": "Convert this plain markdown file so it uses Obsidian-style links and tags."
+  },
+  {
+   "target": "obsidian-markdown",
+   "text": "Make me a daily note template for Obsidian with properties."
+  },
+  {
+   "target": "obsidian-markdown",
+   "text": "Write up these meeting notes for my vault, linking to [[Roadmap]] and [[Q4 Goals]]."
   },
   {
    "target": "json-canvas",
@@ -61,6 +109,18 @@
    "text": "Add a new group of nodes to board.canvas for the marketing plan."
   },
   {
+   "target": "json-canvas",
+   "text": "Build a visual canvas with connected cards for each step of the onboarding flow."
+  },
+  {
+   "target": "json-canvas",
+   "text": "Generate a JSON Canvas flowchart of our release process."
+  },
+  {
+   "target": "json-canvas",
+   "text": "Connect the nodes in planning.canvas with labelled edges."
+  },
+  {
    "target": "humanizer",
    "text": "This paragraph sounds like ChatGPT wrote it. Make it sound like a person."
   },
@@ -71,6 +131,18 @@
   {
    "target": "humanizer",
    "text": "Rewrite this so it doesn't read as AI-generated: 'In today's fast-paced world, it's not just about speed, it's about precision.'"
+  },
+  {
+   "target": "humanizer",
+   "text": "Review this cover letter for phrases that give away that an AI wrote it."
+  },
+  {
+   "target": "humanizer",
+   "text": "Humanize this LinkedIn post."
+  },
+  {
+   "target": "humanizer",
+   "text": "My essay keeps getting flagged as machine-written. Fix the prose without changing the meaning."
   },
   {
    "target": "security-and-hardening",
@@ -85,6 +157,18 @@
    "text": "I'm adding user input to a SQL query here. Make it safe."
   },
   {
+   "target": "security-and-hardening",
+   "text": "Review how we store session tokens and fix anything risky."
+  },
+  {
+   "target": "security-and-hardening",
+   "text": "Add authentication to this API route securely."
+  },
+  {
+   "target": "security-and-hardening",
+   "text": "Check this webhook handler for security issues before we ship."
+  },
+  {
    "target": "animate",
    "text": "Add an animation to this dropdown so it feels right when it opens."
   },
@@ -95,6 +179,18 @@
   {
    "target": "animate",
    "text": "Animate this card so it lifts on hover."
+  },
+  {
+   "target": "animate",
+   "text": "I want a smooth transition when this list item is removed."
+  },
+  {
+   "target": "animate",
+   "text": "Create an animation for this toast notification."
+  },
+  {
+   "target": "animate",
+   "text": "Make this sidebar slide in nicely."
   },
   {
    "target": "seo-audit",
@@ -109,6 +205,18 @@
    "text": "My pricing page won't rank for its main keyword. What's wrong?"
   },
   {
+   "target": "seo-audit",
+   "text": "Are our canonical tags and hreflang set up correctly?"
+  },
+  {
+   "target": "seo-audit",
+   "text": "Do a technical SEO check on this Next.js site."
+  },
+  {
+   "target": "seo-audit",
+   "text": "Diagnose why Google isn't indexing our blog posts."
+  },
+  {
    "target": "copywriting",
    "text": "Rewrite the copy on our homepage."
   },
@@ -119,6 +227,18 @@
   {
    "target": "copywriting",
    "text": "Which headline should we lead with on the pricing page?"
+  },
+  {
+   "target": "copywriting",
+   "text": "Our feature page copy is flat. Make it sell."
+  },
+  {
+   "target": "copywriting",
+   "text": "Write the hero section text for a B2B invoicing tool."
+  },
+  {
+   "target": "copywriting",
+   "text": "Improve the messaging on this landing page."
   },
   {
    "target": "github.create_issue",
@@ -139,6 +259,30 @@
   {
    "target": "github.create_issue",
    "text": "Create a GitHub issue in acme/webapp to track adding dark mode, assign it to me.",
+   "accept": [
+    "github.create_issue",
+    "github.issue_write"
+   ]
+  },
+  {
+   "target": "github.create_issue",
+   "text": "Log this as an issue in acme/mobile: the app crashes when you rotate the screen on Android 15.",
+   "accept": [
+    "github.create_issue",
+    "github.issue_write"
+   ]
+  },
+  {
+   "target": "github.create_issue",
+   "text": "Can you report this on GitHub for acme/docs? The install page links to a 404.",
+   "accept": [
+    "github.create_issue",
+    "github.issue_write"
+   ]
+  },
+  {
+   "target": "github.create_issue",
+   "text": "Add a ticket to the acme/webapp repo about upgrading to React 20.",
    "accept": [
     "github.create_issue",
     "github.issue_write"
@@ -166,6 +310,27 @@
    ]
   },
   {
+   "target": "github.create_pull_request",
+   "text": "Raise a draft pull request in acme/docs from update-install-guide to main.",
+   "accept": [
+    "github.create_pull_request"
+   ]
+  },
+  {
+   "target": "github.create_pull_request",
+   "text": "Submit a PR in acme/mobile merging rotate-crash-fix into develop.",
+   "accept": [
+    "github.create_pull_request"
+   ]
+  },
+  {
+   "target": "github.create_pull_request",
+   "text": "Make a pull request for branch deps-bump in acme/webapp with a short description.",
+   "accept": [
+    "github.create_pull_request"
+   ]
+  },
+  {
    "target": "github.search_code",
    "text": "Search GitHub for code that calls useSyncExternalStore with a getServerSnapshot argument.",
    "accept": [
@@ -187,6 +352,27 @@
    ]
   },
   {
+   "target": "github.search_code",
+   "text": "Which public repos on GitHub use the string 'X-RateLimit-Reset' in Go code?",
+   "accept": [
+    "github.search_code"
+   ]
+  },
+  {
+   "target": "github.search_code",
+   "text": "Find code on GitHub in the octo org that imports the internal package billing/v2.",
+   "accept": [
+    "github.search_code"
+   ]
+  },
+  {
+   "target": "github.search_code",
+   "text": "Search all of GitHub for Dockerfiles that use distroless nodejs22 as the base image.",
+   "accept": [
+    "github.search_code"
+   ]
+  },
+  {
    "target": "github.list_notifications",
    "text": "What GitHub notifications do I have?",
    "accept": [
@@ -203,6 +389,27 @@
   {
    "target": "github.list_notifications",
    "text": "Anything new for me on GitHub today?",
+   "accept": [
+    "github.list_notifications"
+   ]
+  },
+  {
+   "target": "github.list_notifications",
+   "text": "List my GitHub notifications for the acme/webapp repo.",
+   "accept": [
+    "github.list_notifications"
+   ]
+  },
+  {
+   "target": "github.list_notifications",
+   "text": "Did anyone mention me on GitHub recently? Check my notifications.",
+   "accept": [
+    "github.list_notifications"
+   ]
+  },
+  {
+   "target": "github.list_notifications",
+   "text": "Check my GitHub inbox and summarize what needs my attention.",
    "accept": [
     "github.list_notifications"
    ]
@@ -238,6 +445,36 @@
    ]
   },
   {
+   "target": "filesystem.directory_tree",
+   "text": "List everything inside /Users/me/Downloads with sizes.",
+   "accept": [
+    "filesystem.directory_tree",
+    "filesystem.list_directory",
+    "filesystem.list_directory_with_sizes",
+    "desktop-commander.list_directory"
+   ]
+  },
+  {
+   "target": "filesystem.directory_tree",
+   "text": "How is /Users/me/projects/api organized? Show the directory layout.",
+   "accept": [
+    "filesystem.directory_tree",
+    "filesystem.list_directory",
+    "filesystem.list_directory_with_sizes",
+    "desktop-commander.list_directory"
+   ]
+  },
+  {
+   "target": "filesystem.directory_tree",
+   "text": "Print the directory tree of /Users/me/projects/webapp/src.",
+   "accept": [
+    "filesystem.directory_tree",
+    "filesystem.list_directory",
+    "filesystem.list_directory_with_sizes",
+    "desktop-commander.list_directory"
+   ]
+  },
+  {
    "target": "git.git_log",
    "text": "Show me the last 10 commits in this repo.",
    "accept": [
@@ -254,6 +491,27 @@
   {
    "target": "git.git_log",
    "text": "Who committed most recently to this repository and what did they change?",
+   "accept": [
+    "git.git_log"
+   ]
+  },
+  {
+   "target": "git.git_log",
+   "text": "List the commits from the past week in the current repo.",
+   "accept": [
+    "git.git_log"
+   ]
+  },
+  {
+   "target": "git.git_log",
+   "text": "Show the git log for this project.",
+   "accept": [
+    "git.git_log"
+   ]
+  },
+  {
+   "target": "git.git_log",
+   "text": "What was the last commit message in this repo?",
    "accept": [
     "git.git_log"
    ]
@@ -292,6 +550,39 @@
    ]
   },
   {
+   "target": "fetch.fetch",
+   "text": "What does https://acme.dev/terms say about refunds? Fetch it.",
+   "accept": [
+    "fetch.fetch",
+    "npx-fetch.fetch_html",
+    "npx-fetch.fetch_markdown",
+    "npx-fetch.fetch_txt",
+    "npx-fetch.fetch_json"
+   ]
+  },
+  {
+   "target": "fetch.fetch",
+   "text": "Get the raw text of https://raw.githubusercontent.com/acme/webapp/main/README.md.",
+   "accept": [
+    "fetch.fetch",
+    "npx-fetch.fetch_html",
+    "npx-fetch.fetch_markdown",
+    "npx-fetch.fetch_txt",
+    "npx-fetch.fetch_json"
+   ]
+  },
+  {
+   "target": "fetch.fetch",
+   "text": "Open https://acme.dev/careers and list the open roles.",
+   "accept": [
+    "fetch.fetch",
+    "npx-fetch.fetch_html",
+    "npx-fetch.fetch_markdown",
+    "npx-fetch.fetch_txt",
+    "npx-fetch.fetch_json"
+   ]
+  },
+  {
    "target": "wikipedia.get_summary",
    "text": "Give me the Wikipedia summary of the Treaty of Westphalia.",
    "accept": [
@@ -316,6 +607,39 @@
   {
    "target": "wikipedia.get_summary",
    "text": "Look up the Wikipedia article on CRISPR and summarize it.",
+   "accept": [
+    "wikipedia.get_summary",
+    "wikipedia.search_wikipedia",
+    "wikipedia.get_article",
+    "wikipedia.summarize_article_for_query",
+    "wikipedia.extract_key_facts"
+   ]
+  },
+  {
+   "target": "wikipedia.get_summary",
+   "text": "Check Wikipedia for the history of the Eiffel Tower.",
+   "accept": [
+    "wikipedia.get_summary",
+    "wikipedia.search_wikipedia",
+    "wikipedia.get_article",
+    "wikipedia.summarize_article_for_query",
+    "wikipedia.extract_key_facts"
+   ]
+  },
+  {
+   "target": "wikipedia.get_summary",
+   "text": "Pull the key facts about the Byzantine Empire from Wikipedia.",
+   "accept": [
+    "wikipedia.get_summary",
+    "wikipedia.search_wikipedia",
+    "wikipedia.get_article",
+    "wikipedia.summarize_article_for_query",
+    "wikipedia.extract_key_facts"
+   ]
+  },
+  {
+   "target": "wikipedia.get_summary",
+   "text": "Find the Wikipedia entry for 'Transformer (deep learning)'.",
    "accept": [
     "wikipedia.get_summary",
     "wikipedia.search_wikipedia",
@@ -370,6 +694,51 @@
    ]
   },
   {
+   "target": "yahoo-finance.get_current_stock_price",
+   "text": "What did Tesla stock close at?",
+   "accept": [
+    "yahoo-finance.get_current_stock_price",
+    "yahoo-finance.get_historical_stock_prices",
+    "yahoo-finance.get_stock_price_by_date",
+    "yfmcp.get_ticker_info",
+    "yfmcp.get_price_history",
+    "investor.get_ticker_data",
+    "investor.get_price_history",
+    "asset-price-mcp.get_asset_price",
+    "asset-price-mcp-2.get_asset_price"
+   ]
+  },
+  {
+   "target": "yahoo-finance.get_current_stock_price",
+   "text": "Check the price of AMZN.",
+   "accept": [
+    "yahoo-finance.get_current_stock_price",
+    "yahoo-finance.get_historical_stock_prices",
+    "yahoo-finance.get_stock_price_by_date",
+    "yfmcp.get_ticker_info",
+    "yfmcp.get_price_history",
+    "investor.get_ticker_data",
+    "investor.get_price_history",
+    "asset-price-mcp.get_asset_price",
+    "asset-price-mcp-2.get_asset_price"
+   ]
+  },
+  {
+   "target": "yahoo-finance.get_current_stock_price",
+   "text": "How much is one share of Alphabet worth today?",
+   "accept": [
+    "yahoo-finance.get_current_stock_price",
+    "yahoo-finance.get_historical_stock_prices",
+    "yahoo-finance.get_stock_price_by_date",
+    "yfmcp.get_ticker_info",
+    "yfmcp.get_price_history",
+    "investor.get_ticker_data",
+    "investor.get_price_history",
+    "asset-price-mcp.get_asset_price",
+    "asset-price-mcp-2.get_asset_price"
+   ]
+  },
+  {
    "target": "youtube-transcript.get_transcript",
    "text": "Get the transcript of https://www.youtube.com/watch?v=dQw4w9WgXcQ.",
    "accept": [
@@ -386,6 +755,27 @@
   {
    "target": "youtube-transcript.get_transcript",
    "text": "What does the speaker say in https://www.youtube.com/watch?v=ZzZ1234abcd? Pull the captions.",
+   "accept": [
+    "youtube-transcript.get_transcript"
+   ]
+  },
+  {
+   "target": "youtube-transcript.get_transcript",
+   "text": "Give me the key points from this talk on YouTube: https://www.youtube.com/watch?v=Qq9w8e7r6t5",
+   "accept": [
+    "youtube-transcript.get_transcript"
+   ]
+  },
+  {
+   "target": "youtube-transcript.get_transcript",
+   "text": "I don't have time to watch https://youtu.be/k3y-poInts1. Read the transcript and summarize it.",
+   "accept": [
+    "youtube-transcript.get_transcript"
+   ]
+  },
+  {
+   "target": "youtube-transcript.get_transcript",
+   "text": "Extract quotes from the YouTube video https://www.youtube.com/watch?v=Hh5j4k3l2m1.",
    "accept": [
     "youtube-transcript.get_transcript"
    ]

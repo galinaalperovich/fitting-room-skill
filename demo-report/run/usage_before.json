@@ -1,0 +1,71 @@
+{
+ "saved": "2026-11-27T21:36:41+00:00",
+ "skills": {
+  "ab-testing": null,
+  "animate": {
+   "usageCount": 76,
+   "lastUsedAt": 1795739054457
+  },
+  "animation-performance": null,
+  "apple-design": null,
+  "churn-prevention": null,
+  "code-review-and-quality": null,
+  "cold-email": null,
+  "copywriting": {
+   "usageCount": 119,
+   "lastUsedAt": 1795739163810
+  },
+  "defuddle": null,
+  "diagnosing-bugs": {
+   "usageCount": 108,
+   "lastUsedAt": 1795738785771
+  },
+  "doubt-driven-development": null,
+  "frontend-ui-engineering": null,
+  "grill-me": {
+   "usageCount": 155,
+   "lastUsedAt": 1795738860431
+  },
+  "handoff": null,
+  "humanizer": {
+   "usageCount": 63,
+   "lastUsedAt": 1795738976762
+  },
+  "interview-me": {
+   "usageCount": 9,
+   "lastUsedAt": 1795738965628
+  },
+  "json-canvas": {
+   "usageCount": 182,
+   "lastUsedAt": 1795739010321
+  },
+  "marketing-ideas": null,
+  "obsidian-markdown": {
+   "usageCount": 109,
+   "lastUsedAt": 1795738920166
+  },
+  "onboarding": null,
+  "product-marketing": null,
+  "public-relations": null,
+  "remove-animations": null,
+  "review-animations": null,
+  "security-and-hardening": {
+   "usageCount": 48,
+   "lastUsedAt": 1795738863595
+  },
+  "seo-audit": {
+   "usageCount": 109,
+   "lastUsedAt": 1795739091123
+  },
+  "spec-driven-development": null,
+  "tdd": {
+   "usageCount": 134,
+   "lastUsedAt": 1795738820907
+  },
+  "teach": null,
+  "test-driven-development": {
+   "usageCount": 3,
+   "lastUsedAt": 1795180376462
+  }
+ }
+}

@@ -221,7 +221,8 @@ def summarize(run_dir: str, seed: int = SEED, b: int = B, at_risk_rate: float = 
             "rates": rates, "rates_first_batch": rates_first, "paired": paired_rows, "misses": misses,
             "termination": term_rows, "lexical_overlap": overlap_rows, "per_target": per_target, "at_risk": at_risk,
             "controls": controls, "cost": cost, "runs": rows, "audit": audit,
-            "request_texts": request_texts(run_dir), "descriptions": descriptions(run_dir)}
+            "request_texts": request_texts(run_dir), "descriptions": descriptions(run_dir),
+            "listing": (_load_json(os.path.join(run_dir, "listing.json")) or {}).get("rows", [])}
 
 
 def request_texts(run_dir: str) -> Dict[str, str]:

@@ -120,7 +120,8 @@ class CodexAdapter(Adapter):
 
     def __init__(self, model: Optional[str] = None, effort: str = "medium", codex_home: Optional[str] = None,
                  codex_bin: Optional[str] = None, timeout: int = 300, ignore_user_config: bool = True,
-                 extra_args: Optional[List[str]] = None):
+                 extra_args: Optional[List[str]] = None, web_search: bool = False, bundled_skills: bool = False,
+                 skill_tokens: Optional[int] = None):
         if not codex_home:
             raise ValueError("Codex needs --codex-home: a scratch CODEX_HOME logged in with an API key only, so your "
                              "own Codex settings, skills and MCP servers do not leak into the runs. "
@@ -133,6 +134,19 @@ class CodexAdapter(Adapter):
         self.timeout = timeout
         self.ignore_user_config = ignore_user_config
         self.extra = list(extra_args or [])
+        self.web_search = web_search
+        self.bundled_skills = bundled_skills
+        self.skill_tokens = skill_tokens
+
+    def capture_command(self, request: str, ws: str, cfg: str, port: int):
+        """The run command pointed at a local stand-in for the model API (see listing.py)."""
+        cmd, env, stdin = self.command(request, ws, cfg, {}, {})
+        req = cmd.pop()
+        cmd += ["-c", 'model_provider="capture"', "-c", 'model_providers.capture.name="capture"',
+                "-c", 'model_providers.capture.base_url="http://127.0.0.1:%d/v1"' % port,
+                "-c", 'model_providers.capture.wire_api="responses"',
+                "-c", "model_providers.capture.request_max_retries=0", "-c", "model_providers.capture.stream_max_retries=0", req]
+        return cmd, env, stdin
 
     def config_id(self) -> str:
         return "codex/%s/%s" % (self.model or "default", self.effort)
@@ -149,7 +163,9 @@ class CodexAdapter(Adapter):
                 "timeout_s": self.timeout, "codex_home": "scratch" if self.codex_home else "default (~/.codex)",
                 "skill_layout": ".agents/skills/<name>/SKILL.md",
                 "detector": "command reading skills/<name>/SKILL.md = skill selection (proxy); mcp_tool_call = MCP call",
-                "bundled_skills": "disabled (skills.bundled.enabled=false)",
+                "bundled_skills": "left on" if self.bundled_skills else "disabled (skills.bundled.enabled=false)",
+                "web_search": "on" if self.web_search else 'off (web_search="disabled")',
+                "listing_budget": ("%d tokens (skills.max_context_tokens)" % self.skill_tokens) if self.skill_tokens else "harness default",
                 "mcp_approval": "stub servers auto-approved (default_tools_approval_mode=approve)",
                 "extra_args": self.extra}
 
@@ -157,8 +173,13 @@ class CodexAdapter(Adapter):
         cmd = [self.bin, "exec", "--json", "--ephemeral", "--skip-git-repo-check"]
         if self.ignore_user_config:
             cmd.append("--ignore-user-config")
-        cmd += ["-s", "read-only", "-c", 'approval_policy="never"', "-c", 'model_reasoning_effort="%s"' % self.effort,
-                "-c", "skills.bundled.enabled=false"]
+        cmd += ["-s", "read-only", "-c", 'approval_policy="never"', "-c", 'model_reasoning_effort="%s"' % self.effort]
+        if not self.bundled_skills:
+            cmd += ["-c", "skills.bundled.enabled=false"]
+        if not self.web_search:
+            cmd += ["-c", 'web_search="disabled"']  # otherwise Codex answers lookups from the web and the MCP tool looks missed
+        if self.skill_tokens:
+            cmd += ["-c", "skills.max_context_tokens=%d" % self.skill_tokens]
         if self.model:
             cmd += ["-c", 'model="%s"' % self.model]
         for s, c in sorted(mcp_servers.items()):

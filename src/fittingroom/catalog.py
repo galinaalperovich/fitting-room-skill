@@ -184,6 +184,31 @@ def load_skill_files(roots: Iterable[str]) -> List[Skill]:
     return skills
 
 
+def installed_skill_roots(harness: str = "all", home: Optional[str] = None, cwd: str = ".") -> List[str]:
+    """Folders where a harness keeps the skills you have installed: this project's, your personal ones,
+    and (Claude Code) the plugins listed in installed_plugins.json. Only folders that exist are returned."""
+    home = home or os.path.expanduser("~")
+    roots: List[str] = []
+    if harness in ("claude-code", "all"):
+        roots += [os.path.join(cwd, ".claude", "skills"), os.path.join(home, ".claude", "skills")]
+        try:
+            with open(os.path.join(home, ".claude", "plugins", "installed_plugins.json"), encoding="utf-8") as fh:
+                for entries in (json.load(fh).get("plugins") or {}).values():
+                    for e in entries if isinstance(entries, list) else [entries]:
+                        if isinstance(e, dict) and e.get("installPath"):
+                            roots.append(os.path.join(e["installPath"], "skills"))
+        except Exception:
+            pass
+    if harness in ("codex", "all"):
+        roots += [os.path.join(cwd, ".agents", "skills"), os.path.join(home, ".agents", "skills"),
+                  os.path.join(os.environ.get("CODEX_HOME") or os.path.join(home, ".codex"), "skills")]
+    out = []
+    for r in roots:
+        if os.path.isdir(r) and os.path.abspath(r) not in [os.path.abspath(x) for x in out]:
+            out.append(r)
+    return out
+
+
 def load_tools(path: str) -> List[Tool]:
     """Read MCP tool definitions. Accepted shapes:
       {"<server>": [ {name, description, inputSchema}, ... ], ...}       (inventory, as in the study)

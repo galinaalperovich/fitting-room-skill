@@ -18,7 +18,10 @@ CHARS_PER_TOKEN = 4  # rough, model-independent; labelled "≈ tokens (chars/4)"
 HARNESS_LIMITS = {
     "claude-code": {
         "context_window_tokens": 200_000,
-        "listing_budget_pct": 1.0,          # skill listing gets 1% of the context window
+        "listing_budget_pct": 1.0,          # documented: 1% of the context window
+        # Measured with `fittingroom listing` on Claude Code 2.1.328 (Haiku and Sonnet): the whole listing is
+        # capped near 30,000 characters, of which the harness's own skills take about 5,600.
+        "listing_budget_chars": 24_000,
         "description_cap_chars": 1536,      # description + when_to_use, per skill
         "overflow": "descriptions of the least-used skills are dropped; names stay listed",
         "source": "https://code.claude.com/docs/en/skills.md (checked 2026-11-20)",
@@ -87,7 +90,8 @@ def claude_listing(skills, limits) -> dict:
     entries = [(len(s.name), min(cap, len(s.listing_text))) for s in skills]
     # one entry is "- name: description\n": count 4 chars of punctuation per entry
     total = sum(n + d + 4 for n, d in entries)
-    budget = int(limits["context_window_tokens"] * limits["listing_budget_pct"] / 100 * CHARS_PER_TOKEN)
+    budget = int(limits.get("listing_budget_chars") or
+                 limits["context_window_tokens"] * limits["listing_budget_pct"] / 100 * CHARS_PER_TOKEN)
     res = {"listing_chars": total, "listing_tokens_est": est_tokens(total), "budget_chars": budget,
            "budget_tokens_est": est_tokens(budget), "fits": total <= budget,
            "descriptions_truncated_by_cap": sum(1 for s in skills if len(s.listing_text) > cap),
@@ -227,9 +231,9 @@ def format_audit(a: dict) -> str:
     L = []
     sk = a["skills"]; cb = a["harness_budgets"]["claude-code"]; cx = a["harness_budgets"]["codex"]; m = a["mcp"]
     L.append("Skills: %d unique (%d SKILL.md files)" % (sk["unique_skills"], sk["skill_files"]))
-    L.append("Claude Code listing: %s chars (≈%s tokens) vs budget %s chars (1%% of %s-token window) -> %s"
+    L.append("Claude Code listing: %s chars (≈%s tokens) vs about %s chars of room (measured on Claude Code 2.1.328) -> %s"
              % (f'{cb["listing_chars"]:,}', f'{cb["listing_tokens_est"]:,}', f'{cb["budget_chars"]:,}',
-                f'{cb["context_window_tokens"]:,}', "fits" if cb["fits"] else "OVER BUDGET"))
+                "fits" if cb["fits"] else "OVER BUDGET"))
     if not cb["fits"]:
         L.append("  between %d and %d descriptions would be dropped (which ones depends on usage); names alone fit: %s"
                  % (cb["descriptions_dropped_min"], cb["descriptions_dropped_max"], cb["names_alone_fit"]))
@@ -239,8 +243,8 @@ def format_audit(a: dict) -> str:
                                                                   "fits" if cx["fits"] else "OVER BUDGET"))
     if not cx["fits"] and "avg_description_chars_if_shortened_evenly" in cx:
         L.append("  descriptions would average ≈%d chars if shortened evenly" % cx["avg_description_chars_if_shortened_evenly"])
-    L.append("MCP: %d servers, %d tools, ≈%s definition tokens (%.1f%% of the Claude window)"
-             % (m["servers"], m["tools"], f'{m["definition_tokens_est"]:,}', m["share_of_claude_window_pct"]))
+    L.append("MCP: %d servers, %d tools, ≈%s tokens of definitions if sent in full (harnesses may load them on demand instead)"
+             % (m["servers"], m["tools"], f'{m["definition_tokens_est"]:,}'))
     if m["config_servers_without_definitions"]:
         L.append("  no definitions for configured servers: %s (supply --mcp-tools or run `fittingroom mcp-snapshot`)"
                  % ", ".join(m["config_servers_without_definitions"]))
@@ -260,4 +264,5 @@ def format_audit(a: dict) -> str:
         L.append("Look-alike pairs (description overlap): %d" % len(a["lookalikes"]))
         for p in a["lookalikes"][:10]:
             L.append("  %.2f  %s  ~  %s   [%s]" % (p["jaccard"], p["a"], p["b"], " ".join(p["shared_words"][:6])))
+    L.append("These are estimates. `fittingroom listing` shows what the harness really sends, also for free.")
     return "\n".join(L)

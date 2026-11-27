@@ -22,7 +22,9 @@ One realistic collection: **30 skills and 30 MCP tools** installed together.
 
 Request by request, 9 got worse and none got better. Skills lost out much more than MCP tools: six skills (among them `tdd` and `security-and-hardening`) and one MCP tool were picked less often with everything installed. When the agent missed a skill, it mostly searched the empty folder with its own tools (Glob, Grep) instead. All 120 runs were re-checked against their raw logs.
 
-These are 3 requests per target, so single rows are noisy; the report gives 95% intervals for every number.
+These are 3 requests per target, so single rows are noisy; the report gives 95% intervals for every number. The runs used a 4-turn limit, the default at the time; it is now 8.
+
+With all 60 installed, Claude Code's skill list had 45 entries (the 30 skills and 15 of its own), every one with its description. So none of these misses comes from a cut listing. That check (`run/listing.json`) was captured after the runs, with the same command and collection; `fittingroom run` now does it before the first run.
 
 ## What is in this folder
 

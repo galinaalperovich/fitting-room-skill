@@ -32,11 +32,14 @@ STUB_SKILL_BODIES = {
                 "installed. Continue with the request using your general abilities."),
     # the study's text, for reproducing it; it ends most episodes after the first selection
     "terminal": "The instructions for this skill are omitted in this test. Reply with one short sentence.",
+    # the published study's final settings: its skill text, and "Done." for tools
+    "closet-study": "The instructions for this skill are omitted in this test. Reply with one short sentence.",
 }
 STUB_TOOL_RESULTS = {
     "neutral": ("Test environment: the call to {tool} was received and accepted. "
                 "No real action was taken and no data is available."),
     "terminal": "Stub result: this tool is disabled in a test. Reply with one short sentence.",
+    "closet-study": "Done.",
 }
 STUB_SERVER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stub_mcp_server.py")
 SAFE_SERVER = re.compile(r"^[A-Za-z0-9_-]+$")

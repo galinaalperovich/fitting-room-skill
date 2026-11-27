@@ -108,20 +108,20 @@ a { color: var(--accent); }
     </div>
     <div>
       <h3>You get a report</h3>
-      <p>The answer, one chart, the skills that lost out and what the agent did instead. Every number links to a raw log.</p>
+      <p>The answer, each skill's change, whether it was even shown to the agent, and one thing to try. Every number links to a raw log.</p>
     </div>
   </div>
 </section>
 
 <section>
   <h2>Try it</h2>
-  <pre><span class="c"># free: check your collection without running anything</span>
-fittingroom audit --skills .claude/skills --mcp-tools tools.json
+  <pre><span class="c"># free: what is your agent shown? which skills keep their description?</span>
+fittingroom listing --installed claude-code
 
 <span class="c"># lock your requests, see the plan and its cost, then run</span>
 fittingroom requests freeze requests.json
-fittingroom run --skills .claude/skills --mcp-tools tools.json --requests requests.frozen.json \
-  --adapter claude-code --model haiku --conditions alone,full --out runs/first --dry-run
+fittingroom run --installed claude-code --requests requests.frozen.json \
+  --adapter claude-code --model haiku --out runs/first --dry-run
 
 <span class="c"># the report: runs/first/report/index.html</span>
 fittingroom report runs/first</pre>
@@ -133,12 +133,13 @@ fittingroom report runs/first</pre>
     <dt>Works with</dt><dd>Claude Code, Codex CLI, or any Python agent (LangGraph, Anthropic and OpenAI examples included).</dd>
     <dt>Its own model</dt><dd>None. The model is your agent's; the audit, scoring and report are plain Python.</dd>
     <dt>Cost</dt><dd>Claude Code runs on your Claude plan. Codex and API agents bill your key, so they need a spend cap.</dd>
+    <dt>Free checks</dt><dd><code>listing</code> reads the skill list your harness really sends; <code>audit</code> checks the collection. No model is called.</dd>
     <dt>Measures</dt><dd>Whether the agent picked the right skill or tool within its turn limit. Not whether the answer was good.</dd>
   </dl>
 </section>
 
 <footer>
-  Fitting Room v0.1 · Python 3.9+, one dependency · MIT · grew out of the study <a href="https://galinaalperovich.github.io/closet-full-of-skills/">A Closet Full of Skills and Nothing to Wear</a>
+  Fitting Room v0.1 · Python 3.9+, one dependency · MIT · background: <a href="https://galinaalperovich.github.io/closet-full-of-skills/">A Closet Full of Skills and Nothing to Wear</a>
 </footer>
 
 </div>

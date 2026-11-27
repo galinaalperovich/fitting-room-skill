@@ -10,6 +10,7 @@ import html
 import json
 import math
 import os
+import re
 from typing import List, Optional
 
 from .analysis import LABEL, summarize, retain, load_attempts
@@ -187,7 +188,7 @@ summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:14px}.fold{pad
 .card.scroll{overflow-x:auto}.chart.wide{min-width:560px}
 .tcard{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin:12px 0}
 .thead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.thead code{font-size:14px;font-weight:600;background:none;padding:0}.thead .frac{color:var(--ink2);font-size:14px;font-variant-numeric:tabular-nums}
-.desc{font-size:13px;color:var(--ink2);margin:6px 0 10px}table.reqs{font-size:13px}table.reqs td{padding:6px 10px 6px 0}table.reqs th.c,table.reqs td.c{text-align:center;white-space:nowrap;padding-right:14px}
+.desc{font-size:13px;color:var(--ink2);margin:6px 0 10px}.try{font-size:13px;color:var(--ink);margin:10px 0 2px}table.reqs{font-size:13px}table.reqs td{padding:6px 10px 6px 0}table.reqs th.c,table.reqs td.c{text-align:center;white-space:nowrap;padding-right:14px}
 .yes{color:var(--s5);font-weight:700}.no{color:var(--s7);font-weight:700}table.reqs a{color:var(--muted);font-size:12px}
 @media (max-width:600px){h1{font-size:22px}.big{font-size:34px}table{font-size:12px}}
 """
@@ -259,11 +260,11 @@ def _pts(v: float) -> str:
     return "0" if n == 0 else ("+%d" % n if n > 0 else "−%d" % -n)
 
 
-def change_forest(rows: List[dict], largest: str, sizes: dict) -> str:
+def change_forest(rows: List[dict], largest: str, sizes: dict, shown: Optional[dict] = None) -> str:
     """Forest plot: one row per skill or tool, the change alone -> largest on its own requests, 95% interval whisker.
     Skills and MCP tools in separate groups, each sorted by the drop (largest first)."""
     W, R, rh = 720, 130, 24
-    L = min(300, max(150, int(7.3 * max(len(_strip(r["target"])) for r in rows)) + 18))  # room for the longest name (12px mono)
+    L = min(300, max(150, int(7.3 * max(len(_strip(r["target"])) for r in rows)) + 32))  # room for the longest name (12px mono)
     lo = min(-0.25, min(r["change_lo"] for r in rows))
     hi = max(0.0, max(r["change_hi"] for r in rows))
     lo, hi = math.floor(lo * 4 + 1e-9) / 4, math.ceil(hi * 4 - 1e-9) / 4
@@ -285,9 +286,13 @@ def change_forest(rows: List[dict], largest: str, sizes: dict) -> str:
             tip = "%s: alone %s, with %s installed %s. Change %s points (95%% interval %s to %s), %d request%s." % (
                 name, _of(a), _n_label(largest, sizes), _of(b_), _pts(r["change"]), _pts(r["change_lo"]), _pts(r["change_hi"]),
                 r["change_pairs"], "" if r["change_pairs"] == 1 else "s")
+            li = (shown or {}).get((r["config"], largest, r["target"]))
+            if li:
+                tip += " Shown to the agent: %s." % li["status"]
+            cut = bool(li and li["status"] != "described")
             cls = "fdot" if r["change"] < 0 else ("fdot up" if r["change"] > 0 else "fdot same")
             body.append('<g class="hit row" data-tip="%s"><rect x="0" y="%.1f" width="%d" height="%d" rx="4" fill="transparent"/>' % (E(tip), y - rh / 2, W, rh))
-            body.append('<text class="lbl mono" x="%d" y="%.1f" text-anchor="end" dy="4">%s</text>' % (L - 10, y, E(name)))
+            body.append('<text class="lbl mono" x="%d" y="%.1f" text-anchor="end" dy="4">%s%s</text>' % (L - 10, y, E(name), " *" if cut else ""))
             if r["change_hi"] > r["change_lo"]:
                 body.append('<line class="whisk" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/>' % (x(r["change_lo"]), x(r["change_hi"]), y, y))
             body.append('<circle class="%s" cx="%.1f" cy="%.1f" r="5.5"/>' % (cls, x(r["change"]), y))
@@ -347,7 +352,7 @@ def _run_what(r: dict, target: str, lookalike: set) -> str:
 
 
 def request_card(t: dict, ka: int, na: int, kb: int, nb: int, runs: List[dict], largest: str, sizes: dict,
-                 texts: dict, descs: dict, lookalike: set, raw_prefix: str, multi: bool) -> str:
+                 texts: dict, descs: dict, lookalike: set, raw_prefix: str, multi: bool, listed: Optional[dict] = None) -> str:
     """One skill or tool: its description, then every request with a mark for alone and for the largest set."""
     tid, cfg = t["target"], t["config"]
     mine = [r for r in runs if r["config"] == cfg and r["target"] == tid and r["condition"] in ("alone", largest)]
@@ -382,7 +387,43 @@ def request_card(t: dict, ka: int, na: int, kb: int, nb: int, runs: List[dict], 
             E(texts.get(q, q)), mark(ra), mark(rb), "<br>".join(what) or '<span class="small">picked both times</span>'))
     tbl = ('<div class="tw"><table class="reqs"><tr><th>request</th><th class="c">alone</th><th class="c">%s</th><th>when missed</th></tr>%s</table></div>'
            % (E(_n_label(largest, sizes)), "".join(rows)))
-    return '<div class="tcard">%s%s%s</div>' % (head, desc, tbl)
+    hint = '<p class="try"><b>What to try:</b> %s</p>' % what_to_try(tid, ka, na, mine, largest, listed, lookalike, d)
+    if listed:
+        desc += '<p class="desc">Shown to the agent with %s installed: <b>%s</b>%s.</p>' % (
+            E(_n_label(largest, sizes)), E(listed["status"]),
+            (" (%d of %d characters)" % (listed["chars_shown"], listed["chars_installed"])) if listed["status"] == "description cut" else "")
+    return '<div class="tcard">%s%s%s%s</div>' % (head, desc, tbl, hint)
+
+
+def what_to_try(tid: str, ka: int, na: int, mine: List[dict], largest: str, listed: Optional[dict], lookalike: set, desc: str = "") -> str:
+    """One plain suggestion per skill or tool, chosen from what the runs and the listing show."""
+    is_tool = tid.startswith("tool:")
+    thing = "tool" if is_tool else "skill"
+    misses = [r for r in mine if r["condition"] == largest and not r["selected"]]
+    others = {}
+    for r in misses:
+        for x in r["components"]:
+            if x != tid:
+                others[x] = others.get(x, 0) + 1
+    if listed and listed["status"] in ("name only", "not listed", "description cut"):
+        return ("With everything installed its description was not shown in full (%s), so the name has to do the work. "
+                "Name it for the action and the thing it acts on, turn off skills you do not use in this project, "
+                "or raise the listing budget (<code>--listing-budget</code>) and run again." % E(listed["status"]))
+    if na and ka / na < 0.5:
+        return ("It was missed even when installed alone, so the description does not match how people ask. "
+                "Put the words from the requests above into it and say when to use it (“Use when …”).")
+    if others:
+        top = max(others.items(), key=lambda kv: kv[1])[0]
+        return ("The agent picked <code>%s</code> instead. If the two do the same job, keep one. If not, make each description "
+                "say what it is for and what the other one is for." % E(_strip(top)))
+    says_when = bool(re.search(r"\b(use (this |it )?(when|for|if)|when (the user|you|asked)|trigger)", desc or "", re.I))
+    searched = any(set(r.get("builtins") or []) & {"Glob", "Grep", "Read", "LS"} for r in misses)
+    if says_when:
+        return ("Its description was available and already says when to use it, yet the agent did the work with its own tools%s. "
+                "Fewer competing skills in the project is the fix that helps most. If this %s must always run for such requests, call it by name."
+                % (", searching the (empty) test folder for the code the request mentions; try the same request in a real project too" if searched else "", thing))
+    return ("Its description was available, but the agent did the work with its own tools. Start the description with when to use it "
+            "(“Use when …”), in the words of the requests above. If this %s must always run for such requests, call it by name." % thing)
 
 
 def pc0(x) -> str:
@@ -453,7 +494,9 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
     win = next((d.get("observation_window") for d in (plan.get("configs") or {}).values() if d.get("observation_window")), "")
     turns = win.split()[-1] if str(win).startswith("--max-turns") else None
     P.append('<p class="note"><b>What this measures:</b> whether the agent called the right skill or MCP tool%s. '
-             'Not whether the answer was good: skills and tools were stand-ins, so nothing was actually done.</p>'
+             'Not whether the answer was good: skills and tools were stand-ins, so nothing was actually done. '
+             'Every run starts in an empty folder, so a request about “this file” has no file to find; '
+             'compare the two columns with each other, not with your daily use.</p>'
              % (" within %s turns" % turns if turns else " before the run ended"))
 
     # ---------------------------------------------------------------- one chart
@@ -474,6 +517,22 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
             P.append('<div class="legend">%s</div>' % "".join('<span class="key"><i class="seriesKey" style="background:var(--s%d)"></i>%s</span>' % (i % 8, E(c)) for i, c in enumerate(configs)))
         P.append('<div class="card">%s</div>' % rate_chart(s["rates"], conds, sizes, configs))
 
+    # ---------------------------------------------------------------- what the agent was shown
+    shown = {(r["config"], r["condition"], r["target"]): r for r in (s.get("listing") or [])}
+    if largest:
+        for cfg in configs:
+            rows_l = [r for (c, cond, _), r in shown.items() if c == cfg and cond == largest]
+            if rows_l:
+                bad = sorted(_strip(r["target"]) for r in rows_l if r["status"] != "described")
+                txt = ("<b>What the agent was shown:</b> %s, the skill list it received had %s entries, %s with a description. "
+                       % (E(_cond_words(largest, sizes)).capitalize(), "{:,}".format(rows_l[0]["entries"]), "{:,}".format(rows_l[0]["entries_with_description"])))
+                if bad:
+                    txt += ("%d of the %d tested skills had no full description in it: %s. A skill listed by name only can only be picked for its name."
+                            % (len(bad), len(rows_l), ", ".join("<code>%s</code>" % E(b) for b in bad[:12]) + (" and %d more" % (len(bad) - 12) if len(bad) > 12 else "")))
+                else:
+                    txt += "All %d tested skills were listed with their description, so a miss here is not a cut listing." % len(rows_l)
+                P.append('<p class="note">%s%s</p>' % (("<span class=\"tag\">%s</span> " % E(cfg)) if multi else "", txt))
+
     # ---------------------------------------------------------------- skill by skill (forest plot)
     if "alone" in conds and largest and largest != "alone":
         for cfg in configs:
@@ -486,7 +545,9 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
                          % (E(_cond_words(largest, sizes)),
                             (": with only %d requests each, one request changing moves a row by %d points, so the lines are wide" % (per[0], round(100 / per[0])))
                             if len(per) == 1 and per[0] <= 5 else ""))
-                P.append('<div class="card scroll">%s</div>' % change_forest(rows_f, largest, sizes))
+                P.append('<div class="card scroll">%s</div>' % change_forest(rows_f, largest, sizes, shown))
+                if any(r["status"] != "described" for (c, cond, _), r in shown.items() if c == cfg and cond == largest):
+                    P.append('<p class="small">* listed without its full description when everything was installed.</p>')
 
     # ---------------------------------------------------------------- what got worse / weak alone
     if "alone" in conds and largest and largest != "alone":
@@ -547,7 +608,8 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
                      'The description is the text the agent chose from.</p>')
             cards = [(w[0], w[1], w[2], w[3], w[4]) for w in worse] + sorted(weak, key=lambda w: w[0]["target"])
             for t, ka, na, kb, nb in cards:
-                P.append(request_card(t, ka, na, kb, nb, runs, largest, sizes, texts, descs, lookalike, raw_prefix, multi))
+                P.append(request_card(t, ka, na, kb, nb, runs, largest, sizes, texts, descs, lookalike, raw_prefix, multi,
+                                      shown.get((t["config"], largest, t["target"]))))
 
     # ---------------------------------------------------------------- what happened in misses
     if s["misses"]:
@@ -570,7 +632,7 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
         if au.get("lookalikes"):
             items.append("Look-alike descriptions: %s." % ", ".join("<code>%s</code> and <code>%s</code>" % (E(_strip(p["a"])), E(_strip(p["b"]))) for p in au["lookalikes"][:6]))
         if m.get("tools"):
-            items.append("MCP tool definitions take about {:,} tokens of every request ({} tools on {} servers).".format(m["definition_tokens_est"], m["tools"], m["servers"]))
+            items.append("MCP tool definitions come to about {:,} tokens if sent in full ({} tools on {} servers); a harness may load them on demand instead.".format(m["definition_tokens_est"], m["tools"], m["servers"]))
         if items:
             P.append("<h2>Quick checks on the collection</h2><ul class=\"checks\">%s</ul>" % "".join("<li>%s</li>" % x for x in items))
 
@@ -653,6 +715,8 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
         ["Stand-ins", ("style <code>%s</code>; skill body sha256 <code>%s…</code>; tool result sha256 <code>%s…</code>" % (
             E(str(stubs.get("style"))), E(str(stubs["skill_body_sha256"])[:16]), E(str(stubs["tool_result_sha256"])[:16])))
          if stubs.get("skill_body_sha256") else "style <code>%s</code> (texts not recorded)" % E(str(stubs.get("style", "not recorded")))],
+        ["Listing budget", E("; ".join(sorted({str(d.get("listing_budget", "harness default")) for d in (plan.get("configs") or {}).values()})))],
+        ["Claude Code usage record", E("; ".join(sorted({str(d["usage_record"]) for d in (plan.get("configs") or {}).values() if d.get("usage_record")})) or "not applicable")],
         ["Runs", "%d attempts, %d kept%s" % (s["counts"]["attempts"], s["counts"]["retained"], (" · first %s, last %s" % (started[0], started[-1])) if started else "")],
         ["Generated by", E("fittingroom %s%s · Python %s · %s" % (plan.get("fittingroom_version", "?"),
                                                              (" · imported from %s" % (plan.get("imported_from") or {}).get("file")) if plan.get("imported_from") else "",
@@ -675,6 +739,8 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
         "<b>Turn limits differ by harness</b> and are listed under Setup; compare agents with that in mind.",
         "<b>Intervals</b> describe variation over these requests; they do not cover other requests or other collections.",
         "<b>Minimal context.</b> Runs happen in an empty folder; requests that mention files refer to files that do not exist.",
+        "<b>What the agent was shown</b> is read from the first request the harness sends, captured by a local stand-in for the model API before the runs (no model is called). It covers skills, not MCP tools.",
+        "<b>Claude Code&#39;s usage record.</b> Claude Code remembers how often each skill is used and keeps the descriptions of the most-used ones when the listing is too long. Setup says whether the runs used a copy of that record or the real one.",
     ]))
 
     rr = []
@@ -686,7 +752,8 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
                    E(MISS_LABELS.get(r["miss_class"] or "", "—") if not r["selected"] else "—"),
                    E(", ".join(_strip(x) for x in r["components"]) or "—"), E(", ".join(r["builtins"]) or "—"), link])
     fold("Every run (%d), with links to raw logs" % len(runs), table((["configuration"] if multi else []) + ["installed", "request", "picked", "if not", "skills/tools called", "built-ins", "raw log"], rr))
-    P.append('<p class="small">Every table is also in this folder as CSV, and everything is in summary.json.</p>')
+    P.append('<p class="small">Every table is also in this folder as CSV, and everything is in summary.json. '
+             'Made with Fitting Room %s, an open-source test bench for skill and MCP tool selection.</p>' % E(str(plan.get("fittingroom_version", ""))))
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>Fitting Room report</title><style>%s</style></head><body><main>%s</main><div id="tip"></div><script>%s</script></body></html>'
             % (CSS, "\n".join(P), JS))

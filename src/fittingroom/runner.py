@@ -124,7 +124,7 @@ class Runner:
                  parallel: int = 4, max_spend_usd: Optional[float] = 10.0, allow_paid: bool = False,
                  est_override: Optional[Tuple[float, float]] = None, stop_on_rate_limit: bool = True,
                  keep_workspaces: bool = False, limit: Optional[int] = None, prices: Optional[dict] = None,
-                 audit: Optional[dict] = None, log=print):
+                 audit: Optional[dict] = None, log=print, capture_listing: bool = False):
         self.out = out_dir
         self.catalog = catalog
         self.req_doc = requests_doc
@@ -147,6 +147,7 @@ class Runner:
         self.prices = prices
         self.audit = audit
         self.log = log
+        self.capture_listing = capture_listing
         self.order = filler_order(catalog, seed)
         self.index = build_index(catalog)
         self.lock = threading.Lock()
@@ -282,6 +283,7 @@ class Runner:
                 with open(os.path.join(self.out, "audit.json"), "w", encoding="utf-8") as fh:
                     json.dump(scrub_home(self.audit), fh, indent=1)
 
+        self._before_runs()
         runs_path = os.path.join(self.out, "runs.jsonl")
         done, attempts = set(), defaultdict(int)
         if os.path.exists(runs_path):
@@ -352,6 +354,29 @@ class Runner:
         self.log(json.dumps(summary))
         return summary
 
+    def _before_runs(self) -> None:
+        """Two free steps before the first run: remember the usage counts a shared Claude Code record holds for
+        the tested skills (so `fittingroom usage restore` can put them back), and capture what each harness lists."""
+        up = os.path.join(self.out, "usage_before.json")
+        shared = [a for a in self.adapters.values() if a.name == "claude-code" and not getattr(a, "isolate", True)]
+        if shared and not os.path.exists(up):
+            rec = shared[0].usage_record()
+            names = [s.name for s in self.catalog.skills]
+            with open(up, "w", encoding="utf-8") as fh:
+                json.dump({"saved": now(), "skills": {n: rec.get(n) for n in names}}, fh, indent=1)
+        lp = os.path.join(self.out, "listing.json")
+        if self.capture_listing and not os.path.exists(lp) and self.catalog.skills:
+            from .listing import capture_for_run
+            self.log("checking what each harness lists (no model calls) ...")
+            try:
+                rows = capture_for_run(self.adapters, self.catalog, self.conditions, self.requests, self.order, components_for, self.log)
+            except Exception as e:  # never block a run on the free check
+                self.log("listing capture failed: %s" % e)
+                rows = []
+            if rows:
+                with open(lp, "w", encoding="utf-8") as fh:
+                    json.dump({"schema": "fittingroom.listing/1", "captured": now(), "rows": rows}, fh, indent=1)
+
     def execute(self, job: dict, attempt: int) -> dict:
         a = self.adapters[job["config"]]
         req = self.requests[job["request_id"]]
@@ -370,7 +395,7 @@ class Runner:
                 servers = write_mcp(cfg, sub.tools, self.stubs["tool_result"])
             else:
                 servers = {}
-            payload = {"catalog": sub.to_job_dict(), "stubs": {"skill_body": self.stubs["skill_body"], "tool_result": self.stubs["tool_result"]}}
+            payload = {"kind": req["kind"], "catalog": sub.to_job_dict(), "stubs": {"skill_body": self.stubs["skill_body"], "tool_result": self.stubs["tool_result"]}}
             cmd, env, stdin = a.command(req["text"], ws, cfg, servers, payload)
             footer = run_logged(cmd, ws, raw_path, env, stdin, timeout=a.timeout,
                                 header_extra={"attempt_id": attempt_id, "condition": job["condition"],
@@ -504,3 +529,34 @@ def _count(xs) -> dict:
     for x in xs:
         d[x] += 1
     return dict(sorted(d.items()))
+
+
+def restore_usage(run_dir: str, dry_run: bool = True, config_path: Optional[str] = None) -> str:
+    """Put Claude Code's usage counts for the tested skills back to what they were before the run.
+    Only those entries are touched; a backup of the file is written next to it first."""
+    up = os.path.join(run_dir, "usage_before.json")
+    if not os.path.exists(up):
+        return "nothing to restore: %s has no usage_before.json (the run used a separate record, or was not Claude Code)" % run_dir
+    before = json.load(open(up, encoding="utf-8"))["skills"]
+    path = config_path or os.path.expanduser("~/.claude.json")
+    doc = json.load(open(path, encoding="utf-8"))
+    rec = doc.get("skillUsage") or {}
+    changed = []
+    for name, old in before.items():
+        if rec.get(name) != old:
+            changed.append("%s: %s -> %s" % (name, (rec.get(name) or {}).get("usageCount", 0), (old or {}).get("usageCount", 0)))
+            if old is None:
+                rec.pop(name, None)
+            else:
+                rec[name] = old
+    if not changed:
+        return "nothing to restore: the counts are as they were before the run"
+    if dry_run:
+        return "would restore %d counts (add --yes to write; close Claude Code first):\n  " % len(changed) + "\n  ".join(changed)
+    shutil.copyfile(path, path + ".fittingroom-backup")
+    doc["skillUsage"] = rec
+    tmp = path + ".fittingroom-tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, indent=2)
+    os.replace(tmp, path)
+    return "restored %d counts (backup: %s.fittingroom-backup)" % (len(changed), os.path.basename(path))

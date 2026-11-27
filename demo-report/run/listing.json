@@ -1,0 +1,307 @@
+{
+ "schema": "fittingroom.listing/1",
+ "captured": "2026-11-27T21:19:14+00:00",
+ "note": "captured after the runs, with the same command and collection",
+ "rows": [
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "target": "skill:animate",
+   "status": "described",
+   "chars_shown": 472,
+   "chars_installed": 472,
+   "entries": 16,
+   "entries_with_description": 16,
+   "installed_skills": 1,
+   "listing_chars": 6076,
+   "counts": {
+    "described": 1
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "target": "skill:copywriting",
+   "status": "described",
+   "chars_shown": 478,
+   "chars_installed": 478,
+   "entries": 16,
+   "entries_with_description": 16,
+   "installed_skills": 1,
+   "listing_chars": 6086,
+   "counts": {
+    "described": 1
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "target": "skill:diagnosing-bugs",
+   "status": "described",
+   "chars_shown": 156,
+   "chars_installed": 156,
+   "entries": 16,
+   "entries_with_description": 16,
+   "installed_skills": 1,
+   "listing_chars": 5768,
+   "counts": {
+    "described": 1
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "target": "skill:grill-me",
+   "status": "described",
+   "chars_shown": 51,
+   "chars_installed": 51,
+   "entries": 16,
+   "entries_with_description": 16,
+   "installed_skills": 1,
+   "listing_chars": 5656,
+   "counts": {
+    "described": 1
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "target": "skill:humanizer",
+   "status": "described",
+   "chars_shown": 297,
+   "chars_installed": 297,
+   "entries": 16,
+   "entries_with_description": 16,
+   "installed_skills": 1,
+   "listing_chars": 5903,
+   "counts": {
+    "described": 1
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "target": "skill:json-canvas",
+   "status": "described",
+   "chars_shown": 225,
+   "chars_installed": 225,
+   "entries": 16,
+   "entries_with_description": 16,
+   "installed_skills": 1,
+   "listing_chars": 5833,
+   "counts": {
+    "described": 1
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "target": "skill:obsidian-markdown",
+   "status": "described",
+   "chars_shown": 262,
+   "chars_installed": 262,
+   "entries": 16,
+   "entries_with_description": 16,
+   "installed_skills": 1,
+   "listing_chars": 5876,
+   "counts": {
+    "described": 1
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "target": "skill:security-and-hardening",
+   "status": "described",
+   "chars_shown": 600,
+   "chars_installed": 600,
+   "entries": 16,
+   "entries_with_description": 16,
+   "installed_skills": 1,
+   "listing_chars": 6219,
+   "counts": {
+    "described": 1
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "target": "skill:seo-audit",
+   "status": "described",
+   "chars_shown": 405,
+   "chars_installed": 405,
+   "entries": 16,
+   "entries_with_description": 16,
+   "installed_skills": 1,
+   "listing_chars": 6011,
+   "counts": {
+    "described": 1
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "alone",
+   "target": "skill:tdd",
+   "status": "described",
+   "chars_shown": 149,
+   "chars_installed": 149,
+   "entries": 16,
+   "entries_with_description": 16,
+   "installed_skills": 1,
+   "listing_chars": 5749,
+   "counts": {
+    "described": 1
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "target": "skill:animate",
+   "status": "described",
+   "chars_shown": 472,
+   "chars_installed": 472,
+   "entries": 45,
+   "entries_with_description": 45,
+   "installed_skills": 30,
+   "listing_chars": 12160,
+   "counts": {
+    "described": 30
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "target": "skill:copywriting",
+   "status": "described",
+   "chars_shown": 478,
+   "chars_installed": 478,
+   "entries": 45,
+   "entries_with_description": 45,
+   "installed_skills": 30,
+   "listing_chars": 12160,
+   "counts": {
+    "described": 30
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "target": "skill:diagnosing-bugs",
+   "status": "described",
+   "chars_shown": 156,
+   "chars_installed": 156,
+   "entries": 45,
+   "entries_with_description": 45,
+   "installed_skills": 30,
+   "listing_chars": 12160,
+   "counts": {
+    "described": 30
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "target": "skill:grill-me",
+   "status": "described",
+   "chars_shown": 51,
+   "chars_installed": 51,
+   "entries": 45,
+   "entries_with_description": 45,
+   "installed_skills": 30,
+   "listing_chars": 12160,
+   "counts": {
+    "described": 30
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "target": "skill:humanizer",
+   "status": "described",
+   "chars_shown": 297,
+   "chars_installed": 297,
+   "entries": 45,
+   "entries_with_description": 45,
+   "installed_skills": 30,
+   "listing_chars": 12160,
+   "counts": {
+    "described": 30
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "target": "skill:json-canvas",
+   "status": "described",
+   "chars_shown": 225,
+   "chars_installed": 225,
+   "entries": 45,
+   "entries_with_description": 45,
+   "installed_skills": 30,
+   "listing_chars": 12160,
+   "counts": {
+    "described": 30
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "target": "skill:obsidian-markdown",
+   "status": "described",
+   "chars_shown": 262,
+   "chars_installed": 262,
+   "entries": 45,
+   "entries_with_description": 45,
+   "installed_skills": 30,
+   "listing_chars": 12160,
+   "counts": {
+    "described": 30
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "target": "skill:security-and-hardening",
+   "status": "described",
+   "chars_shown": 600,
+   "chars_installed": 600,
+   "entries": 45,
+   "entries_with_description": 45,
+   "installed_skills": 30,
+   "listing_chars": 12160,
+   "counts": {
+    "described": 30
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "target": "skill:seo-audit",
+   "status": "described",
+   "chars_shown": 405,
+   "chars_installed": 405,
+   "entries": 45,
+   "entries_with_description": 45,
+   "installed_skills": 30,
+   "listing_chars": 12160,
+   "counts": {
+    "described": 30
+   }
+  },
+  {
+   "config": "claude-code/haiku/t4",
+   "condition": "full",
+   "target": "skill:tdd",
+   "status": "described",
+   "chars_shown": 149,
+   "chars_installed": 149,
+   "entries": 45,
+   "entries_with_description": 45,
+   "installed_skills": 30,
+   "listing_chars": 12160,
+   "counts": {
+    "described": 30
+   }
+  }
+ ]
+}

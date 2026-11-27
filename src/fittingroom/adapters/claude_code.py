@@ -15,6 +15,7 @@ home folder), --strict-mcp-config (only the stub servers), --no-session-persiste
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
@@ -113,9 +114,10 @@ class ClaudeCodeAdapter(Adapter):
     layout = "claude"
     paid = False  # on a Claude plan; with ANTHROPIC_API_KEY set it bills the key (see api_key_source in runs)
 
-    def __init__(self, model: Optional[str] = None, max_turns: int = 4, disallowed_tools: str = "Bash",
+    def __init__(self, model: Optional[str] = None, max_turns: int = 8, disallowed_tools: str = "Bash",
                  claude_bin: Optional[str] = None, timeout: int = 300, extra_args: Optional[List[str]] = None,
-                 allow_stub_mcp: bool = True):
+                 allow_stub_mcp: bool = True, listing_budget_chars: Optional[int] = None, isolate_config: Optional[bool] = None,
+                 turns_by_kind: Optional[dict] = None):
         self.model = model
         self.max_turns = int(max_turns)
         self.disallowed = disallowed_tools
@@ -123,8 +125,44 @@ class ClaudeCodeAdapter(Adapter):
         self.timeout = timeout
         self.extra = list(extra_args or [])
         self.allow_stub_mcp = allow_stub_mcp
+        self.listing_budget_chars = listing_budget_chars
+        self.turns_by_kind = dict(turns_by_kind or {})
+        # A separate config folder is not signed in, so it needs a token in the environment
+        # (CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`). Without one, runs share your real config.
+        self.isolate = bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN")) if isolate_config is None else bool(isolate_config)
+
+    def _env(self) -> dict:
+        return {"SLASH_COMMAND_TOOL_CHAR_BUDGET": str(self.listing_budget_chars)} if self.listing_budget_chars else {}
+
+    @staticmethod
+    def usage_record() -> dict:
+        """Your `skillUsage` record (read only): Claude Code uses it to decide which descriptions survive a capped listing."""
+        try:
+            with open(os.path.expanduser("~/.claude.json"), encoding="utf-8") as fh:
+                return json.load(fh).get("skillUsage") or {}
+        except Exception:
+            return {}
+
+    def _config_dir(self, cfg: str) -> str:
+        """A throwaway Claude Code config folder holding only a copy of your usage record, so a run
+        sees the listing you would see and cannot add to your real record."""
+        d = os.path.join(cfg, "claude-config")
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, ".claude.json"), "w", encoding="utf-8") as fh:
+            json.dump({"skillUsage": self.usage_record(), "hasCompletedOnboarding": True}, fh)
+        return d
+
+    def capture_command(self, request: str, ws: str, cfg: str, port: int):
+        """The run command pointed at a local stand-in for the model API (see listing.py)."""
+        cmd, env, stdin = self.command(request, ws, cfg, {}, {})
+        env = dict(env, ANTHROPIC_BASE_URL="http://127.0.0.1:%d" % port, ANTHROPIC_API_KEY="sk-ant-capture-dummy",
+                   CLAUDE_CONFIG_DIR=self._config_dir(cfg))
+        env.pop("CLAUDE_CODE_OAUTH_TOKEN", None)
+        return cmd, env, stdin
 
     def config_id(self) -> str:
+        if self.turns_by_kind:
+            return "claude-code/%s/t%s" % (self.model or "default", "-".join(str(v) for _, v in sorted(self.turns_by_kind.items())))
         return "claude-code/%s/t%d" % (self.model or "default", self.max_turns)
 
     def version(self) -> Optional[str]:
@@ -136,10 +174,14 @@ class ClaudeCodeAdapter(Adapter):
 
     def describe(self) -> dict:
         return {"adapter": self.name, "model_requested": self.model, "turn_cap": self.max_turns,
-                "observation_window": "--max-turns %d" % self.max_turns, "disallowed_tools": self.disallowed,
+                "observation_window": ("--max-turns " + ", ".join("%d (%s requests)" % (v, k) for k, v in sorted(self.turns_by_kind.items())))
+                if self.turns_by_kind else "--max-turns %d" % self.max_turns, "disallowed_tools": self.disallowed,
                 "timeout_s": self.timeout, "skill_layout": ".claude/skills/<name>/SKILL.md",
                 "detector": "Skill tool_use = skill invocation attempt; mcp__<server>__<tool> tool_use = MCP call",
-                "stub_mcp_allowed": self.allow_stub_mcp, "extra_args": self.extra}
+                "stub_mcp_allowed": self.allow_stub_mcp, "extra_args": self.extra,
+                "listing_budget": ("%d characters (SLASH_COMMAND_TOOL_CHAR_BUDGET)" % self.listing_budget_chars) if self.listing_budget_chars else "harness default",
+                "usage_record": "a copy of yours, per run (your record is not changed)" if self.isolate
+                                else "your real record, shared (picks during the test add to it)"}
 
     def command(self, request: str, ws: str, cfg: str, mcp_servers: dict, job: dict) -> Tuple[List[str], dict, Optional[str]]:
         cmd = [self.bin, "-p"]
@@ -149,7 +191,7 @@ class ClaudeCodeAdapter(Adapter):
         else:
             cmd.append(request)
         cmd += ["--output-format", "stream-json", "--verbose", "--setting-sources", "project", "--strict-mcp-config",
-                "--no-session-persistence", "--max-turns", str(self.max_turns)]
+                "--no-session-persistence", "--max-turns", str(self.turns_by_kind.get((job or {}).get("kind"), self.max_turns))]
         if self.model:
             cmd += ["--model", self.model]
         if mcp_servers:
@@ -161,7 +203,10 @@ class ClaudeCodeAdapter(Adapter):
         if self.disallowed:
             cmd += ["--disallowedTools", self.disallowed]
         cmd += self.extra
-        return cmd, {}, stdin
+        env = self._env()
+        if self.isolate and os.path.isdir(cfg):
+            env["CLAUDE_CONFIG_DIR"] = self._config_dir(cfg)
+        return cmd, env, stdin
 
     def parse(self, lines: List[str], index: dict) -> Trace:
         return parse_stream(lines, index)

@@ -16,13 +16,22 @@ def _default_skill_roots():
 
 
 def _catalog(a) -> Catalog:
-    roots = a.skills if a.skills else _default_skill_roots()
+    roots = list(a.skills or [])
+    if getattr(a, "installed", None):
+        from .catalog import installed_skill_roots
+        found = installed_skill_roots(a.installed)
+        print("skills found in: %s" % (", ".join(found) or "(nothing installed)"), file=sys.stderr)
+        roots += found
+    if not roots:
+        roots = _default_skill_roots()
     return Catalog.load(roots, a.mcp_tools or [])
 
 
 def add_catalog_args(p):
     p.add_argument("--skills", nargs="*", default=None, metavar="DIR",
                    help="folders searched for SKILL.md (default: ./.claude/skills and ./.agents/skills if present)")
+    p.add_argument("--installed", choices=["claude-code", "codex", "all"],
+                   help="use the skills you have installed: this project's, your personal ones and, for Claude Code, your plugins'")
     p.add_argument("--mcp-tools", nargs="*", default=None, metavar="FILE",
                    help="MCP tool definitions: JSON {server: [ {name, description, inputSchema} ]}")
 
@@ -48,7 +57,7 @@ def cmd_requests(a):
     from . import requests as rq
     if a.req_cmd == "freeze":
         rows = rq.normalize_rows(rq._rows_from_file(a.input))
-        cat = _catalog(a) if (a.skills or a.mcp_tools) else None
+        cat = _catalog(a) if (a.skills or a.mcp_tools or getattr(a, "installed", None)) else None
         doc = rq.freeze(rows, source=os.path.basename(a.input), catalog=cat, note=a.note or "")
         out = a.out or os.path.splitext(a.input)[0] + ".frozen.json"
         with open(out, "w", encoding="utf-8") as fh:
@@ -88,9 +97,13 @@ def _adapters(a):
     out = []
     for m in models:
         if a.adapter == "claude-code":
-            out.append(ClaudeCodeAdapter(model=m, max_turns=a.max_turns, disallowed_tools=a.disallowed_tools, timeout=a.timeout))
+            out.append(ClaudeCodeAdapter(model=m, max_turns=a.max_turns, disallowed_tools=a.disallowed_tools, timeout=a.timeout,
+                                         listing_budget_chars=getattr(a, "listing_budget", None),
+                                         turns_by_kind={"skill": 3, "tool": 8} if getattr(a, "preset", None) == "closet-study" else None))
         elif a.adapter == "codex":
-            out.append(CodexAdapter(model=m, effort=a.effort, codex_home=a.codex_home, timeout=a.timeout))
+            out.append(CodexAdapter(model=m, effort=a.effort, codex_home=a.codex_home, timeout=a.timeout,
+                                    web_search=getattr(a, "codex_web_search", False), skill_tokens=getattr(a, "listing_budget", None),
+                                    bundled_skills=getattr(a, "preset", None) == "closet-study"))
         elif a.adapter == "custom":
             if not a.agent:
                 raise SystemExit("--adapter custom needs --agent path/to/file.py:function")
@@ -114,6 +127,8 @@ def cmd_run(a):
         est = (est[0], est[0])
     cfg = load_mcp_config(a.mcp_config) if a.mcp_config else None
     audit = run_audit(cat, cfg)
+    if a.preset == "closet-study":
+        a.stub_style = "closet-study"
     adapters = _adapters(a)
     if a.max_spend_usd is None:
         paid = [x.config_id() for x in adapters if x.paid]
@@ -123,7 +138,7 @@ def cmd_run(a):
     r = Runner(a.out, cat, doc, a.requests, adapters, parse_conditions(a.conditions), reps=a.reps, seed=a.seed,
                stub_style=a.stub_style, parallel=a.parallel, max_spend_usd=a.max_spend_usd, allow_paid=a.allow_paid,
                est_override=est, stop_on_rate_limit=not a.no_stop_on_rate_limit, keep_workspaces=a.keep_workspaces,
-               limit=a.limit, prices=load_prices(a.prices), audit=audit)
+               limit=a.limit, prices=load_prices(a.prices), audit=audit, capture_listing=not a.no_listing_capture)
     e = r.estimate()
     print("Plan: %d runs over %s; seed %d; requests sha256 %s" % (e["runs"], ", ".join(r.conditions), a.seed, doc["sha256"][:12]))
     for row in e["rows"]:
@@ -137,6 +152,13 @@ def cmd_run(a):
     if e["skipped_requests"]:
         print("Skipped requests (target not in catalog): %s" % ", ".join(s["request_id"] for s in e["skipped_requests"][:10]))
     print("Example command: %s" % " ".join(json.dumps(c) if " " in c else c for c in (e["example_command"] or [])))
+    for x in adapters:
+        if x.name == "claude-code" and not x.isolate:
+            print("Note: Claude Code keeps one record of how often each skill is used, shared by all your projects, and uses it to\n"
+                  "decide which descriptions to keep when the listing is too long. Picks made in this test add to your record.\n"
+                  "To keep it out, set CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`); or undo later with\n"
+                  "`fittingroom usage restore %s`." % a.out)
+            break
     if a.dry_run:
         print("Dry run: nothing executed.")
         return 0
@@ -153,6 +175,41 @@ def cmd_report(a):
     print("report: %s/index.html (%d retained runs)" % (res["out_dir"], res["retained"]))
     if v.get("checked"):
         print("raw logs re-parsed: %d, matching %d, mismatches %d" % (v["checked"], v["matching"], len(v["mismatches"])))
+    return 0
+
+
+def cmd_listing(a):
+    """Free: what the harness would show its model for this collection. No model is called."""
+    from .adapters import ClaudeCodeAdapter, CodexAdapter
+    from .listing import capture_collection
+    cat = _catalog(a)
+    if not cat.skills:
+        raise SystemExit("no skills found: pass --skills DIR or --installed claude-code|codex")
+    if a.adapter == "claude-code":
+        ad = ClaudeCodeAdapter(model=a.model, listing_budget_chars=a.listing_budget)
+    else:
+        ad = CodexAdapter(model=a.model, codex_home=a.codex_home or "default", skill_tokens=a.listing_budget)
+    res = capture_collection(ad, cat)
+    if res is None:
+        raise SystemExit("the harness sent no request to the stand-in server; is `%s` installed?" % ad.bin)
+    c = res["counts"]
+    print("%s listing for %d installed skills: %d entries (%d of the harness's own), about %s characters"
+          % (a.adapter, res["installed"], res["entries"], res["harness_own_entries"], "{:,}".format(res["listing_chars"])))
+    for k in ("described", "description cut", "name only", "not listed"):
+        names = sorted(n for n, v in res["skills"].items() if v["status"] == k)
+        if names:
+            more = "" if k == "described" or len(names) <= 25 else " ... and %d more" % (len(names) - 25)
+            print("  %-16s %4d%s" % (k, c.get(k, 0), "" if k == "described" else "  " + ", ".join(names[:25]) + more))
+    if a.json:
+        with open(a.json, "w", encoding="utf-8") as fh:
+            json.dump(res, fh, indent=1)
+        print("full listing check: %s" % a.json)
+    return 0
+
+
+def cmd_usage(a):
+    from .runner import restore_usage
+    print(restore_usage(a.run_dir, dry_run=not a.yes))
     return 0
 
 
@@ -198,7 +255,7 @@ def build_parser():
     g = rs.add_parser("generate", help="draft requests from descriptions (review before freezing)")
     add_catalog_args(g)
     g.add_argument("--method", choices=["template", "claude"], default="template")
-    g.add_argument("--per-target", type=int, default=3)
+    g.add_argument("--per-target", type=int, default=6)
     g.add_argument("--model", default="haiku", help="for --method claude")
     g.add_argument("--skills-only", action="store_true")
     g.add_argument("--out", required=True)
@@ -214,7 +271,13 @@ def build_parser():
     p.add_argument("--model", help="model id(s), comma-separated for several configurations")
     p.add_argument("--conditions", default="alone,full", help="alone, full, none and/or sizes like 20,200 (default alone,full)")
     p.add_argument("--reps", type=int, default=1)
-    p.add_argument("--max-turns", type=int, default=4, help="Claude Code --max-turns / custom max_steps (default 4)")
+    p.add_argument("--max-turns", type=int, default=8, help="Claude Code --max-turns / custom max_steps (default 8)")
+    p.add_argument("--listing-budget", type=int, help="raise the skill listing budget: characters for Claude Code "
+                   "(SLASH_COMMAND_TOOL_CHAR_BUDGET), tokens for Codex (skills.max_context_tokens, at most 10,000)")
+    p.add_argument("--codex-web-search", action="store_true", help="leave Codex's built-in web search on (default: off)")
+    p.add_argument("--no-listing-capture", action="store_true", help="skip the free check of what the harness shows its model")
+    p.add_argument("--preset", choices=["closet-study"], help="the settings of the study behind the tool: its stand-in texts, "
+                   "3 turns for skill requests and 8 for tool requests, Codex's bundled skills left on")
     p.add_argument("--disallowed-tools", default="Bash", help="Claude Code --disallowedTools (default Bash)")
     p.add_argument("--timeout", type=int, default=300, help="seconds per run")
     p.add_argument("--codex-home", help="scratch CODEX_HOME logged in with an API key (required for codex)")
@@ -224,7 +287,7 @@ def build_parser():
     p.add_argument("--agent-option", action="append", metavar="KEY=VALUE", help="passed to the agent as ctx.options")
     p.add_argument("--label", help="short name for the custom agent configuration")
     p.add_argument("--seed", type=int, default=20261120)
-    p.add_argument("--stub-style", choices=["neutral", "terminal"], default="neutral",
+    p.add_argument("--stub-style", choices=["neutral", "terminal", "closet-study"], default="neutral",
                    help="neutral (default) does not tell the agent to stop; terminal reproduces the study's stub")
     p.add_argument("--parallel", type=int, default=4)
     p.add_argument("--max-spend-usd", type=float, default=None,
@@ -245,6 +308,22 @@ def build_parser():
     p.add_argument("--seed", type=int)
     p.add_argument("--resamples", type=int)
     p.set_defaults(fn=cmd_report)
+
+    p = sp.add_parser("listing", help="what the harness shows its model for your skills (free, no model calls)")
+    add_catalog_args(p)
+    p.add_argument("--adapter", default="claude-code", choices=["claude-code", "codex"])
+    p.add_argument("--model")
+    p.add_argument("--codex-home")
+    p.add_argument("--listing-budget", type=int, help="try a raised budget: characters (Claude Code) or tokens (Codex)")
+    p.add_argument("--json", help="write the full result as JSON")
+    p.set_defaults(fn=cmd_listing)
+
+    p = sp.add_parser("usage", help="Claude Code's skill usage record")
+    us = p.add_subparsers(dest="usage_cmd", required=True)
+    u = us.add_parser("restore", help="put the counts for the tested skills back to what they were before a run")
+    u.add_argument("run_dir")
+    u.add_argument("--yes", action="store_true", help="write the change (default: only show it). Close Claude Code first")
+    p.set_defaults(fn=cmd_usage)
 
     p = sp.add_parser("mcp-snapshot", help="start stdio MCP servers and save their tool definitions (runs their code)")
     p.add_argument("--config", required=True)

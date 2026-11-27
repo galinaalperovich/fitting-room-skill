@@ -76,6 +76,14 @@ From Claude Code you can also run it as **`/fitting-room`**: copy [`skill/fittin
 
 It accepts a folder of skills plus either a tool-definition file (`{server: [{name, description, inputSchema}]}`) or a Claude-style MCP config. A config alone has no definitions; `fittingroom mcp-snapshot --config .mcp.json --out tools.json --yes-run-servers` starts each stdio server and saves its `tools/list` (this runs the servers' code, hence the flag).
 
+### 1b. Listing check (free)
+
+`fittingroom listing` starts the harness exactly as a run would, but pointed at a local stand-in for the model API ([`listing.py`](../src/fittingroom/listing.py)). The stand-in reads the first request, answers with a canned reply, and the run ends. No model is called, nothing leaves your machine, request headers are never stored, and the request body is only parsed for the skill list.
+
+Each installed skill gets one status: **described**, **description cut** (less than 80% of its text shown), **name only**, or **not listed**. On Claude Code 2.1.328 the whole list is capped near 30,000 characters, and past that the least-used skills keep only their names. Codex CLI 0.160.0 first shortens every description and then lists skills alphabetically until its budget runs out.
+
+`fittingroom run` does the same capture before the first run, once per collection size (once per target skill for `alone` and the sizes in between), and saves it as `listing.json`. The report uses it to say whether a missed skill had been shown. `--no-listing-capture` skips it. The capture covers skills, not MCP tools.
+
 ### 2. Requests, frozen before any run
 User-written requests are preferred: JSON, YAML or CSV with `target` and `text`, optional `accept` (equivalent components that also count) and `kind`:
 
@@ -89,7 +97,7 @@ Requests that share a word with the target's name are **flagged** (`lexical_over
 
 ### 3. Runner
 - **Conditions on the same requests:** `alone` (only the target installed), `full` (the whole catalog) and optional sizes such as `20,200` (the target plus N−1 others in a fixed seeded order, so smaller sets are nested in larger ones). Negative controls skip `alone`.
-- **Nothing real executes.** Each skill keeps its name, description and `when_to_use`; the body is replaced by a one-line stub. MCP tools are served by [`stub_mcp_server.py`](../src/fittingroom/stub_mcp_server.py) with their real definitions and a stub result. The default stubs are **neutral**: they do not tell the agent to stop (the study's "Reply with one short sentence" ended multi-step tasks after the first call). `--stub-style terminal` reproduces the study's text.
+- **Nothing real executes.** Each skill keeps its name, description and `when_to_use`; the body is replaced by a one-line stub. MCP tools are served by [`stub_mcp_server.py`](../src/fittingroom/stub_mcp_server.py) with their real definitions and a stub result. The default stubs are **neutral**: they do not tell the agent to stop (the study's "Reply with one short sentence" ended multi-step tasks after the first call). `--stub-style terminal` reproduces the study's first text, and `--preset closet-study` its final settings (its skill text, "Done." for tools, 3 turns for skill requests and 8 for tool requests, Codex's bundled skills left on).
 - **Fresh throwaway folder per run**, deleted afterwards (`--keep-workspaces` to inspect).
 - **Raw logs.** The agent's stdout goes straight to `raw/<attempt>.jsonl`; detections are parsed from that file.
 - **Resume and retry rule.** Re-running the same command skips finished jobs and retries only infrastructure failures (timeouts, rate limits, harness errors). A job's result is its first attempt without an infrastructure failure, never chosen by outcome. If the requests, catalog, conditions, seed, stubs or configurations change, the runner refuses the folder.
@@ -127,7 +135,9 @@ Each run: `claude -p "<request>" --output-format stream-json --verbose --setting
 
 - **Skill selection** = a `Skill` tool call (an invocation attempt; loading is not checked). **MCP call** = a `mcp__<server>__<tool>` call. `ToolSearch` is recorded as discovery; other tools are built-ins.
 - `system/init` gives the loaded skills, tools, MCP server status, model id and Claude Code version; the runner checks that every installed skill was listed and that every stub server connected (a failed server is an infrastructure failure). `result` gives the termination (`error_max_turns` → turn limit) and `total_cost_usd` (a list-price estimate; on a Claude plan nothing is billed per token). `apiKeySource` is recorded, so you can see whether runs used an API key.
-- **Observation window**: `--max-turns` (default 4), recorded with every run.
+- **Observation window**: `--max-turns` (default 8), recorded with every run.
+- **Listing budget**: `--listing-budget N` sets `SLASH_COMMAND_TOOL_CHAR_BUDGET` (characters). Your own `skillListingBudgetFraction` setting is not read, because user settings are kept out.
+- **Usage record**: Claude Code's `skillUsage` (in `~/.claude.json`) decides which descriptions survive a capped listing, and every `Skill` call adds to it. With `CLAUDE_CODE_OAUTH_TOKEN` set, each run gets its own config folder holding a copy of your record. Without it, runs share your real record; the counts for the tested skills are saved to `usage_before.json` first, and `fittingroom usage restore RUN_DIR --yes` puts them back.
 - Detector tests use streams recorded with Claude Code 2.1.328 ([`tests/fixtures/`](../tests/fixtures/)).
 
 ### Codex CLI (`--adapter codex`, opt-in, billed per token)
@@ -139,6 +149,7 @@ Each run: `codex exec --json --ephemeral --skip-git-repo-check --ignore-user-con
 - **Exposure is checked through the stub servers.** Codex's stream lists neither the loaded skills nor MCP startup failures (a server that cannot start leaves nothing in stdout or stderr). Codex calls `tools/list` on every MCP server at startup, before the first model request, and each stub server logs that call. A stub server with no such log line and no call is an infrastructure failure (`exposure_error`), not a routing miss.
 - Cost is computed from `turn.completed` usage × the price table (`--prices` to add models). No turn cap: the observation window is the timeout.
 - Detector tests use streams recorded on 2026-11-23 with Codex 0.160.0 and `gpt-6-astra` (one skill or one MCP tool installed), plus synthetic streams for cases not yet recorded (several SKILL.md files in one command, discovery, a 429).
+- **Web search is off** (`web_search="disabled"`), because Codex otherwise answers lookups from the web and the MCP tool looks missed; `--codex-web-search` leaves it on. `--listing-budget N` sets `skills.max_context_tokens` (at most 10,000).
 
 ### Custom agents (`--adapter custom --agent file.py:function`)
 Your function gets the request, the catalog for this run, and a context:

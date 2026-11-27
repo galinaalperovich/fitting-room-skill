@@ -8,7 +8,7 @@ from fittingroom.catalog import Catalog, Skill, Tool
 def test_demo_audit(demo_catalog):
     a = run_audit(demo_catalog)
     cb = a["harness_budgets"]["claude-code"]
-    assert cb["fits"] and cb["budget_chars"] == 8000  # 1% of 200,000 tokens x 4 chars
+    assert cb["fits"] and cb["budget_chars"] == 24000  # measured room for installed skills
     assert a["harness_budgets"]["codex"]["budget_tokens"] == 5440  # min(2% of 272,000, 10,000)
     no_when = [s["name"] for s in a["skills"]["per_skill"] if "no-when-to-use-wording" in s["issues"]]
     assert no_when == ["regex-helper"]  # sql-optimizer says it in its when_to_use field

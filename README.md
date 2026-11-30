@@ -7,7 +7,7 @@
   </picture>
 </h1>
 
-**You installed 30 skills. Does your agent still pick the right one?**<br>
+**You keep installing skills. Does your agent still pick the right one?**<br>
 Fitting Room tests every skill alone and inside your full collection, and shows which ones get lost.<br>
 In my demo, `tdd` was picked 6 times out of 6 on its own, and once out of 6 next to the other 59.
 

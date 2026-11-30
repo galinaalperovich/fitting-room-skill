@@ -10,7 +10,7 @@ The [README](../README.md) is the short version. This page has every option, rul
 
 It grew out of the study [*A Closet Full of Skills and Nothing to Wear*](https://galinaalperovich.github.io/closet-full-of-skills/) ([code and data](https://github.com/galinaalperovich/closet-full-of-skills)): 4,674 runs in which designated-skill selection fell from 78–100% with the skill alone to 10–34% with about 1,000 skills installed. `fittingroom` packages that method so you can run it on your own collection, and fixes what the study could not check (no raw logs, stubs that ended episodes early, unrecorded observation windows).
 
-Status: v0.2. The analysis reproduces the study's published Haiku numbers exactly (see [Reproducing the study](#reproducing-the-study)).
+Status: v0.3. The analysis reproduces the study's published Haiku numbers exactly (see [Reproducing the study](#reproducing-the-study)).
 
 ---
 
@@ -60,6 +60,47 @@ fittingroom report runs/demo
 The mock agent is word matching, not a model: its numbers mean nothing. For a report from real runs, see [`demo-report/`](../demo-report/).
 
 From Claude Code you can also run it as **`/fitting-room`**: install the plugin (`/plugin install fitting-room --marketplace galinaalperovich/fitting-room-skill`) or copy [`skills/fitting-room/`](../skills/fitting-room/) into `~/.claude/skills/` or your project's `.claude/skills/`. It is invoked by name only (`disable-model-invocation: true`), always does a dry run first and asks before spending.
+
+### All commands
+
+| Command | What it does |
+| --- | --- |
+| `fittingroom listing --installed claude-code` | What the harness shows its model for your skills. Free |
+| `fittingroom audit --installed claude-code` | Static checks on the collection. Free |
+| `fittingroom mcp-snapshot --config .mcp.json --out tools.json --yes-run-servers` | Save your MCP servers' tool definitions. Starts the servers once |
+| `fittingroom requests generate ... --out requests.json` | Draft requests from descriptions (`--method claude` drafts with Claude, a model call) |
+| `fittingroom requests freeze requests.json` | Lock the requests with a fingerprint |
+| `fittingroom run ... [--dry-run]` | The plan and cost, or the run. The same command resumes |
+| `fittingroom status RUN_DIR` | How far a run has got |
+| `fittingroom report RUN_DIR` | The report in `RUN_DIR/report/` |
+| `fittingroom usage restore RUN_DIR [--yes]` | Put Claude Code's skill usage counts back |
+
+`--installed claude-code` collects this project's `.claude/skills`, your `~/.claude/skills` and your plugins' skills; `--installed codex` collects `.agents/skills`, `~/.agents/skills` and `~/.codex/skills`. `--skills DIR [DIR ...]` points at any folders.
+
+### Run options worth knowing
+
+| Option | What it does |
+| --- | --- |
+| `--conditions alone,20,full` | Which collection sizes to test. Default `alone,full` |
+| `--listing-budget N` | Raise the skill listing budget (Claude Code characters, Codex tokens). Run once without and once with |
+| `--confirm-flips 2` | Re-run check: two more runs in both setups for a request whose first result changed. Reported apart, never in the rates. `0` turns it off |
+| `--reps 3` | Run every request more than once; each request's result is the mean of its runs |
+| `--max-turns 8` | Turns Claude Code gets before the run is cut off |
+| `--max-spend-usd 5` | Spend budget: no run starts unless its estimate fits |
+
+### Writing requests
+
+- `target` is a skill name, or `server.tool` for an MCP tool. JSON, YAML and CSV all work.
+- Write them the way people ask, and avoid the skill's own name: "run an SEO audit" makes it too easy. Requests that share a word with the name are flagged.
+- Six per skill. With three, one unlucky run moves a skill by 33 points.
+- `accept` lists other skills or tools that also count as right. `"kind": "negative"` is a request nothing should answer, `"kind": "explicit"` one that names the skill outright.
+
+### If it does not work
+
+- **`fittingroom: command not found`**: run `python3 -m fittingroom`, or activate your virtual environment.
+- **`claude: command not found`**: install Claude Code and sign in once by running `claude`.
+- **Codex refuses to start**: it needs `--allow-paid`, a spend budget and `--codex-home` (see [Codex CLI](#codex-cli---adapter-codex-opt-in-billed-per-token)).
+- **Many runs end with an error**: usually a rate limit. Run the same command later; only failed runs are retried.
 
 ---
 

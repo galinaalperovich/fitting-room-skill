@@ -43,7 +43,7 @@ Fitting Room makes it visible. You give it your skills and MCP tools, a few requ
 - **See what your agent is shown.** `fittingroom listing` starts your harness against a local stand-in and reads the skill list it would send: which skills keep their description, which are cut to a name, which are dropped. Free, no model call.
 - **Works with your agent.** Claude Code, Codex CLI, or any Python function. LangGraph, Anthropic and OpenAI examples are included.
 - **Nothing real happens.** Skills keep their names, descriptions and invocation settings, and their instructions are swapped for a stand-in. MCP tools are answered by a stand-in server. Each run gets a fresh, empty folder.
-- **A report you can check.** Whether the run is complete, the answer with its interval, each skill's change, the requests behind it, and a next test for the ones that lost out. Every number links to a raw log.
+- **A report you can scan.** The answer, an arrow per skill, what the agent did instead, and a next test for the ones that lost out. Every number links to a raw log.
 - **Safe to run.** A dry run shows the plan and the cost first, a spend budget stops new runs from starting once it is used up, and a stopped run picks up where it left off.
 
 ---
@@ -220,17 +220,15 @@ Before the first run it also captures, for free, the skill list the harness send
 
 ## The report
 
-One page that opens offline:
+One page that opens offline, short enough to scan:
 
-- **Status.** Whether every planned run was done, how many requests the comparison rests on, and whether every log was re-checked. A partial run says so before any number.
-- **The answer.** How often the agent picked the right one alone and with everything installed, the change with its 95% interval, and how many requests got worse. Then the stability check: whether requests that changed on the first run changed again on extra runs.
-- **One chart.** Skills and MCP tools, alone and with everything installed.
-- **What the agent was shown.** How many skills kept their description in the listing, and which did not.
-- **What to look at first.** The clearest drops and the skills that were weak even alone, each linked to its requests.
-- **Skill by skill.** How much each skill and tool changed on its own requests, biggest drop first, with 95% intervals. With six requests a skill, a row is a lead to check, not a measurement.
-- **Picked less often, and missed even alone.** The ones that lost out, and what the agent did instead.
-- **The requests behind these numbers.** For each one that lost out: its description, whether it was shown, every request with a mark for alone and for everything installed, a link to the raw log, and three lines: what was seen, a possible reason, and the next test. The runs show what the agent did, not why, so the report never states a cause as fact.
-- **Details, folded.** Every number with its interval, how runs ended, cost, versions and hashes, method and limits, and every run.
+- **Status.** Complete or not, how many requests, and whether every run was checked against its raw log.
+- **The answer.** Alone vs. everything installed, the change with its 95% interval, how many requests got worse.
+- **Skills and MCP tools.** One arrow per group from alone to everything installed: red if it dropped, green if it rose.
+- **What the agent did.** What every run ended up doing in each setup: picked the right one, another skill or tool, its own built-in tools, or no tool.
+- **Skill by skill.** The same arrows for every skill and tool, biggest drop first.
+- **Picked less often / weak even alone.** One folded row per skill: its runs and what the misses did. Open it for its requests, links to the raw logs, and a next test.
+- **Details, folded.** Every number with its interval, the re-run check, what the agent was shown, wording checks, cost, versions, method and every run.
 
 Next to it are `summary.json` and CSV tables of everything.
 

@@ -95,7 +95,7 @@ def test_no_pairs_means_no_comparison(tmp_path):
     assert s["status"]["state"] == "no comparison" and not s["paired"]
     html = render_html(s, {"checked": 0, "mismatches": []})
     body = html[html.index("<main>"):]
-    assert "No comparison is available" in body and "100%" not in body.split("No comparison is available")[0]
+    assert "No comparison" in body and "100%" not in body.split("No comparison")[0]
 
 
 def test_missing_raw_log_is_not_verified(tmp_path):

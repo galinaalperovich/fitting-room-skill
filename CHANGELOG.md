@@ -12,7 +12,7 @@ Fixes from an outside review. The demo numbers change; nothing had to be re-run.
 - **Spend budget, not a hard cap.** `--max-spend-usd` is described as what it is: no run starts unless its estimate fits; runs in flight can end slightly above it. Runs that report no cost are charged at their estimate.
 - **Next steps, not diagnoses.** Each card says what was seen (with counts), a possible reason and the next test. A single look-alike pick no longer leads to "keep one".
 - **Accepted alternatives** are counted and marked when a run was right through `accept` rather than the named target.
-- **"What to look at first"** near the top of the report, linked to the request cards; chart tooltips work with the keyboard and touch.
+- **A shorter report.** Arrow charts (red down, green up) for the answer and every skill, "What the agent did" right after the answer, one folded row per skill that lost out, and everything else under Details. Chart tooltips work with the keyboard and touch.
 - **`fittingroom status RUN_DIR`** shows how far a run has got.
 - **The skill** picks the harness once and uses it in every command, works for Codex-only users without Claude, focuses one-skill questions on that skill, and checks progress with `status` instead of being told not to poll.
 - **Install as a Claude Code plugin** from this repository's marketplace; the skill moved to `skills/fitting-room/`.

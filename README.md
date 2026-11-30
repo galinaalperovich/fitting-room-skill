@@ -9,7 +9,7 @@
 
 **A command-line tool for anyone who installs agent skills or MCP tools. Every one you add makes the others a little harder to find.<br>Fitting Room runs your agent on real requests, first with only the right skill installed and then with your whole collection, and shows which skills it stops picking.**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/galinaalperovich/fitting-room/test.yml?branch=main&style=flat-square&label=CI)](https://github.com/galinaalperovich/fitting-room/actions/workflows/test.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/galinaalperovich/fitting-room-skill/test.yml?branch=main&style=flat-square&label=CI)](https://github.com/galinaalperovich/fitting-room-skill/actions/workflows/test.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-555555?style=flat-square)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?style=flat-square)](pyproject.toml)
 [![One dependency](https://img.shields.io/badge/dependencies-PyYAML%20only-2e9e5b?style=flat-square)](#safe-and-light)
@@ -20,7 +20,7 @@
 
 [Free checks](#two-free-checks) · [First real run](#your-first-real-run) · [Commands](#commands) · [How it works](#how-it-works) · [The report](#the-report) · [Agents](#agents) · [Cost](#cost) · [Safe and light](#safe-and-light) · [Limitations](#limitations)
 
-<code>git clone https://github.com/galinaalperovich/fitting-room.git</code>
+<code>git clone https://github.com/galinaalperovich/fitting-room-skill.git</code>
 
 <br><br>
 
@@ -53,8 +53,8 @@ Fitting Room makes it visible. You give it your skills and MCP tools, a few requ
 You need Python 3.9 or later.
 
 ```bash
-git clone https://github.com/galinaalperovich/fitting-room.git
-cd fitting-room
+git clone https://github.com/galinaalperovich/fitting-room-skill.git
+cd fitting-room-skill
 pip install .
 ```
 

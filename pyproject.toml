@@ -29,8 +29,8 @@ langgraph = ["langgraph>=0.2", "langchain-core>=0.3"]
 fittingroom = "fittingroom.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/galinaalperovich/fitting-room"
-Issues = "https://github.com/galinaalperovich/fitting-room/issues"
+Homepage = "https://github.com/galinaalperovich/fitting-room-skill"
+Issues = "https://github.com/galinaalperovich/fitting-room-skill/issues"
 Study = "https://galinaalperovich.github.io/closet-full-of-skills/"
 Data = "https://github.com/galinaalperovich/closet-full-of-skills"
 

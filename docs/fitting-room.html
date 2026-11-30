@@ -79,20 +79,20 @@ a { color: var(--accent); }
     <h1>Fitting Room</h1>
   </div>
   <p class="tag">Try your skills on before your agent has to.</p>
-  <p class="lead">Every skill or MCP tool you install makes the others a little harder to find. Fitting Room runs your agent on real requests, first with only the right skill installed, then with your whole collection, and shows which skills it stops picking.</p>
+  <p class="lead">Each skill or MCP tool you install can change whether your agent finds the others. Fitting Room runs your agent on real requests, first with only the right skill installed, then with your whole collection, and shows which skills it stops picking.</p>
 </header>
 
 <div class="result">
   <div class="nums">
-    <div><span class="big">79%</span><span class="cap">alone</span></div>
+    <div><span class="big">78%</span><span class="cap">alone</span></div>
     <div class="arrow">→</div>
-    <div><span class="big">69%</span><span class="cap">with all 60 installed</span></div>
+    <div><span class="big">68%</span><span class="cap">with all 60 installed</span></div>
   </div>
   <div class="split">
-    <span>Skills <b>63% → 44%</b></span>
-    <span>MCP tools <b>94% → 95%</b></span>
+    <span>Skills <b>63% → 40%</b></span>
+    <span>MCP tools <b>93% → 95%</b></span>
   </div>
-  <p>The demo: Claude Haiku in Claude Code, 120 requests, on a collection of 30 skills and 30 MCP tools. The share of requests where it picked the right one. 324 runs, $1.35 at list price.</p>
+  <p>The demo: Claude Haiku in Claude Code, 120 requests, on a collection of 30 skills and 30 MCP tools. The share of requests where it picked the right one: −11 points (95% interval −18 to −4), all of it in skills. 240 runs plus 84 for a stability check, $1.35 at list price.</p>
 </div>
 
 <section>
@@ -108,7 +108,7 @@ a { color: var(--accent); }
     </div>
     <div>
       <h3>You get a report</h3>
-      <p>The answer, each skill's change, whether it was even shown to the agent, and one thing to try. Every number links to a raw log.</p>
+      <p>Whether the run is complete, the answer with its interval, each skill's change, whether it was shown to the agent, and a next test. Every number links to a raw log.</p>
     </div>
   </div>
 </section>
@@ -132,14 +132,14 @@ fittingroom report runs/first</pre>
   <dl class="facts">
     <dt>Works with</dt><dd>Claude Code, Codex CLI, or any Python agent (LangGraph, Anthropic and OpenAI examples included).</dd>
     <dt>Its own model</dt><dd>None. The model is your agent's; the audit, scoring and report are plain Python.</dd>
-    <dt>Cost</dt><dd>Claude Code runs on your Claude plan. Codex and API agents bill your key, so they need a spend cap.</dd>
+    <dt>Cost</dt><dd>Claude Code runs on your Claude plan. Codex and API agents bill your key, so they need a spend budget.</dd>
     <dt>Free checks</dt><dd><code>listing</code> reads the skill list your harness really sends; <code>audit</code> checks the collection. No model is called.</dd>
     <dt>Measures</dt><dd>Whether the agent picked the right skill or tool within its turn limit. Not whether the answer was good.</dd>
   </dl>
 </section>
 
 <footer>
-  Fitting Room v0.2 · Python 3.9+, one dependency · MIT · background: <a href="https://galinaalperovich.github.io/closet-full-of-skills/">A Closet Full of Skills and Nothing to Wear</a>
+  Fitting Room v0.3 · Python 3.9+, one dependency · MIT · background: <a href="https://galinaalperovich.github.io/closet-full-of-skills/">A Closet Full of Skills and Nothing to Wear</a> · <a href="https://github.com/galinaalperovich/fitting-room-skill">GitHub</a> · <a href="https://galinaalperovich.github.io/fitting-room-skill/demo-report/report/">demo report</a>
 </footer>
 
 </div>

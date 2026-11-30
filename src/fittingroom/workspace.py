@@ -24,7 +24,7 @@ from typing import Dict, List
 
 import yaml
 
-from .catalog import Skill, Tool, sha256_text
+from .catalog import POLICY_KEYS, Skill, Tool, sha256_text
 
 STUB_SKILL_BODIES = {
     # default: does not tell the agent to stop
@@ -57,6 +57,9 @@ def skill_md(skill: Skill, body_template: str) -> str:
     fm = {"name": skill.name, "description": skill.description}
     if skill.when_to_use:
         fm["when_to_use"] = skill.when_to_use
+    for k in POLICY_KEYS:  # who may invoke it: part of the setup under test, so it is kept
+        if k in skill.policy:
+            fm[k] = skill.policy[k]
     head = yaml.safe_dump(fm, allow_unicode=True, width=10 ** 6, sort_keys=False)
     return "---\n" + head + "---\n\n" + body_template.replace("{name}", skill.name) + "\n"
 
@@ -71,6 +74,10 @@ def write_skills(ws: str, skills: List[Skill], layout: str, body_template: str) 
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "SKILL.md"), "w", encoding="utf-8") as fh:
             fh.write(skill_md(s, body_template))
+        if "allow_implicit_invocation" in s.policy:  # Codex reads this file next to SKILL.md
+            os.makedirs(os.path.join(d, "agents"), exist_ok=True)
+            with open(os.path.join(d, "agents", "openai.yaml"), "w", encoding="utf-8") as fh:
+                yaml.safe_dump({"policy": {"allow_implicit_invocation": s.policy["allow_implicit_invocation"]}}, fh, sort_keys=False)
         written.append(s.name)
     return written
 

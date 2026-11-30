@@ -13,6 +13,7 @@ import os
 import re
 from typing import List, Optional
 
+from . import __version__
 from .analysis import LABEL, summarize, retain, load_attempts
 from .score import MISS_CLASSES
 from .runner import scrub_home
@@ -35,6 +36,17 @@ def pc(x) -> str:
 
 def pp(x) -> str:
     return "n/a" if x is None or x != x else "%+.1f\u00a0pp" % (100 * x)
+
+
+def ci_pp(lo, hi) -> str:
+    """'−18 to −4' in points, or 'not estimable' when there is no interval."""
+    if lo is None or hi is None or lo != lo or hi != hi:
+        return "not estimable"
+    return "%s to %s" % (_pts(lo), _pts(hi))
+
+
+def anchor(tid: str) -> str:
+    return "t-" + re.sub(r"[^A-Za-z0-9_-]", "-", tid)
 
 
 def nw(text: str) -> str:
@@ -99,7 +111,7 @@ def rate_chart(rates: List[dict], conds: List[str], sizes: dict, configs: List[s
         for x, r in pts:
             tip = "%s · %s: %s (%d/%d), 95%% %s–%s [%s]" % (cfg, cond_label(r["condition"], sizes), pc(r["rate"]), r["k"], r["n"],
                                                        pc(r["ci_lo"]), pc(r["ci_hi"]), r["ci_method"])
-            out.append('<g class="hit" data-tip="%s"><line class="ci %s" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/>'
+            out.append('<g class="hit" tabindex="0" data-tip="%s"><line class="ci %s" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/>'
                        '<circle class="dot %s" cx="%.1f" cy="%.1f" r="5"/><rect x="%.1f" y="%d" width="24" height="%d" fill="transparent"/></g>'
                        % (E(tip), cls, x, x, y(r["ci_lo"]), y(r["ci_hi"]), cls, x, y(r["rate"]), x - 12, T, ph))
         lx, ly = pts[-1][0], y(pts[-1][1]["rate"])
@@ -128,7 +140,7 @@ def miss_chart(misses: List[dict], sizes: dict, multi: bool = False) -> str:
                 continue
             w = pw * v / m["n"]
             tip = "%s · %s: %s %d of %d (%s)" % (m["config"], cond_label(m["condition"], sizes), MISS_LABELS[k], v, m["n"], pc(v / m["n"]))
-            out.append('<rect class="seg f%d" data-tip="%s" x="%.1f" y="%d" width="%.1f" height="%d" rx="2"/>' % (j, E(tip), x, yy, max(0.5, w - 2), bh))
+            out.append('<rect class="seg f%d" tabindex="0" data-tip="%s" x="%.1f" y="%d" width="%.1f" height="%d" rx="2"/>' % (j, E(tip), x, yy, max(0.5, w - 2), bh))
             x += w
     out.append("</svg>")
     legend = "".join('<span class="key"><i class="sw f%d"></i>%s</span>' % (j, E(MISS_LABELS[k])) for j, k in enumerate(keys))
@@ -185,7 +197,10 @@ summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:14px}.fold{pad
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}.zero{stroke:var(--muted);stroke-width:1.5}
 .whisk{stroke:var(--s0);stroke-width:2.5;stroke-linecap:round;opacity:.45}.fdot{fill:var(--s0);stroke:var(--surface);stroke-width:2}
 .fdot.same{fill:var(--muted)}.fdot.up{fill:var(--surface);stroke:var(--s0);stroke-width:2.5}.pts{font-weight:600;fill:var(--ink)}.row:hover>rect{fill:var(--grid)}
-.card.scroll{overflow-x:auto}.chart.wide{min-width:560px}
+.card.scroll{overflow-x:auto}a{color:var(--s0)}a code{color:inherit}[tabindex]:focus{outline:2px solid var(--s0);outline-offset:2px}
+.status{font-size:13px;border:1px solid var(--rule);border-radius:8px;padding:8px 12px;margin:14px 0 0;background:var(--surface);color:var(--ink2)}
+.status b{color:var(--ink)}.status.bad{border-color:var(--s7)}.status.bad b.st{color:var(--s7)}.status b.st.okc{color:var(--s5)}
+ol.find{padding-left:20px}ol.find li{margin:8px 0;color:var(--ink)}ol.find .small{display:block}.chg{font-size:15px;color:var(--ink2);margin:8px 0 0}.chart.wide{min-width:560px}
 .tcard{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin:12px 0}
 .thead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.thead code{font-size:14px;font-weight:600;background:none;padding:0}.thead .frac{color:var(--ink2);font-size:14px;font-variant-numeric:tabular-nums}
 .desc{font-size:13px;color:var(--ink2);margin:6px 0 10px}.try{font-size:13px;color:var(--ink);margin:10px 0 2px}table.reqs{font-size:13px}table.reqs td{padding:6px 10px 6px 0}table.reqs th.c,table.reqs td.c{text-align:center;white-space:nowrap;padding-right:14px}
@@ -195,10 +210,14 @@ summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:14px}.fold{pad
 
 JS = """
 const tip=document.getElementById('tip');
+function show(el,x,y){tip.textContent=el.getAttribute('data-tip');tip.style.display='block';
+ tip.style.left=Math.max(8,Math.min(x+14,window.innerWidth-tip.offsetWidth-8))+'px';tip.style.top=(y+14)+'px';}
 document.querySelectorAll('[data-tip]').forEach(el=>{
- el.addEventListener('mousemove',e=>{tip.textContent=el.getAttribute('data-tip');tip.style.display='block';
-  const x=Math.min(e.clientX+14,window.innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px';});
+ el.addEventListener('mousemove',e=>show(el,e.clientX,e.clientY));
  el.addEventListener('mouseleave',()=>{tip.style.display='none';});
+ el.addEventListener('focus',()=>{const b=el.getBoundingClientRect();show(el,b.left,b.top+b.height/2);});
+ el.addEventListener('blur',()=>{tip.style.display='none';});
+ el.addEventListener('touchstart',e=>{const t=e.touches[0];show(el,t.clientX,t.clientY);},{passive:true});
 });
 """
 
@@ -241,7 +260,7 @@ def dumbbell_chart(rows: List[dict], a: str, b: str, sizes: dict) -> str:
         out.append('<line class="dumb" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/>' % (x(ra["rate"]), x(rb["rate"]), yy, yy))
         for r, cls, cond in ((ra, "dot-alone", a), (rb, "dot-full", b)):
             tip = "%s, %s: %s (%d requests, %d runs), 95%% interval %s to %s" % (label, _cond_words(cond, sizes), pc(r["rate"]), r.get("n_requests", 0), r["n"], pc(r["ci_lo"]), pc(r["ci_hi"]))
-            out.append('<g class="hit" data-tip="%s"><circle class="%s" cx="%.1f" cy="%.1f" r="7"/><rect x="%.1f" y="%.1f" width="24" height="24" fill="transparent"/></g>'
+            out.append('<g class="hit" tabindex="0" data-tip="%s"><circle class="%s" cx="%.1f" cy="%.1f" r="7"/><rect x="%.1f" y="%.1f" width="24" height="24" fill="transparent"/></g>'
                        % (E(tip), cls, x(r["rate"]), yy, x(r["rate"]) - 12, yy - 12))
         lo, hi = sorted([ra["rate"], rb["rate"]])
         out.append('<text class="val" x="%.1f" y="%.1f" dy="4">%s</text>' % (x(hi) + 12, yy, pc0(hi)))
@@ -260,13 +279,15 @@ def _pts(v: float) -> str:
     return "0" if n == 0 else ("+%d" % n if n > 0 else "−%d" % -n)
 
 
-def change_forest(rows: List[dict], largest: str, sizes: dict, shown: Optional[dict] = None) -> str:
+def change_forest(rows: List[dict], largest: str, sizes: dict, shown: Optional[dict] = None, linked: Optional[set] = None) -> str:
     """Forest plot: one row per skill or tool, the change alone -> largest on its own requests, 95% interval whisker.
     Skills and MCP tools in separate groups, each sorted by the drop (largest first)."""
     W, R, rh = 720, 130, 24
     L = min(300, max(150, int(7.3 * max(len(_strip(r["target"])) for r in rows)) + 32))  # room for the longest name (12px mono)
-    lo = min(-0.25, min(r["change_lo"] for r in rows))
-    hi = max(0.0, max(r["change_hi"] for r in rows))
+    los = [r["change_lo"] if r.get("change_lo") is not None else r["change"] for r in rows]
+    his = [r["change_hi"] if r.get("change_hi") is not None else r["change"] for r in rows]
+    lo = min(-0.25, min(los))
+    hi = max(0.0, max(his))
     lo, hi = math.floor(lo * 4 + 1e-9) / 4, math.ceil(hi * 4 - 1e-9) / 4
     x0, x1 = L + 8, W - R - 8
     x = lambda v: x0 + (x1 - x0) * (v - lo) / (hi - lo)
@@ -283,21 +304,26 @@ def change_forest(rows: List[dict], largest: str, sizes: dict, shown: Optional[d
         for r in g:
             name = _strip(r["target"])
             a, b_ = r.get("alone", "?"), r.get(largest, "?")
-            tip = "%s: alone %s, with %s installed %s. Change %s points (95%% interval %s to %s), %d request%s." % (
-                name, _of(a), _n_label(largest, sizes), _of(b_), _pts(r["change"]), _pts(r["change_lo"]), _pts(r["change_hi"]),
+            tip = "%s: alone %s, with %s installed %s. Change %s points (95%% interval %s), %d request%s." % (
+                name, _of(a), _n_label(largest, sizes), _of(b_), _pts(r["change"]), ci_pp(r.get("change_lo"), r.get("change_hi")),
                 r["change_pairs"], "" if r["change_pairs"] == 1 else "s")
             li = (shown or {}).get((r["config"], largest, r["target"]))
             if li:
                 tip += " Shown to the agent: %s." % li["status"]
             cut = bool(li and li["status"] != "described")
             cls = "fdot" if r["change"] < 0 else ("fdot up" if r["change"] > 0 else "fdot same")
-            body.append('<g class="hit row" data-tip="%s"><rect x="0" y="%.1f" width="%d" height="%d" rx="4" fill="transparent"/>' % (E(tip), y - rh / 2, W, rh))
+            link = r["target"] in (linked or set())
+            if link:
+                body.append('<a href="#%s">' % anchor(r["target"]))
+            body.append('<g class="hit row" tabindex="0" data-tip="%s"><rect x="0" y="%.1f" width="%d" height="%d" rx="4" fill="transparent"/>' % (E(tip), y - rh / 2, W, rh))
             body.append('<text class="lbl mono" x="%d" y="%.1f" text-anchor="end" dy="4">%s%s</text>' % (L - 10, y, E(name), " *" if cut else ""))
-            if r["change_hi"] > r["change_lo"]:
+            if r.get("change_lo") is not None and r["change_hi"] > r["change_lo"]:
                 body.append('<line class="whisk" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/>' % (x(r["change_lo"]), x(r["change_hi"]), y, y))
             body.append('<circle class="%s" cx="%.1f" cy="%.1f" r="5.5"/>' % (cls, x(r["change"]), y))
             body.append('<text class="lbl" x="%d" y="%.1f" dy="4"><tspan class="pts">%s</tspan>  %s → %s</text></g>'
                         % (W - R + 8, y, _pts(r["change"]), E(str(a)), E(str(b_))))
+            if link:
+                body.append("</a>")
             y += rh
         y += 10
     top, bottom = 22, y - 8
@@ -351,79 +377,125 @@ def _run_what(r: dict, target: str, lookalike: set) -> str:
     return E(MISS_LABELS.get(r["miss_class"] or "", r["miss_class"] or "?"))
 
 
-def request_card(t: dict, ka: int, na: int, kb: int, nb: int, runs: List[dict], largest: str, sizes: dict,
-                 texts: dict, descs: dict, lookalike: set, raw_prefix: str, multi: bool, listed: Optional[dict] = None) -> str:
-    """One skill or tool: its description, then every request with a mark for alone and for the largest set."""
+def request_card(t: dict, runs: List[dict], largest: str, sizes: dict, texts: dict, descs: dict, lookalike: set,
+                 raw_prefix: str, multi: bool, listed: Optional[dict] = None) -> str:
+    """One skill or tool: its description, then every request with a mark for alone and for the largest set
+    (planned runs), extra runs in their own column, and a next step built from what the runs show."""
     tid, cfg = t["target"], t["config"]
-    mine = [r for r in runs if r["config"] == cfg and r["target"] == tid and r["condition"] in ("alone", largest)]
+    allr = [r for r in runs if r["config"] == cfg and r["target"] == tid and r["condition"] in ("alone", largest)]
+    mine = [r for r in allr if not r.get("extra")]
+    extra = [r for r in allr if r.get("extra")]
     req_ids = sorted({r["request_id"] for r in mine}, key=lambda q: (len(q), q))
     look = sorted({b for a, b in lookalike if a == tid})
-    head = '<div class="thead"><code>%s</code><span class="frac">picked alone in %s → with %s in %s runs</span>%s%s</div>' % (
-        E(_strip(tid)), "%d of %d" % (ka, na), E(_n_label(largest, sizes)), "%d of %d" % (kb, nb),
+    ka, na = sum(r["selected"] for r in mine if r["condition"] == "alone"), sum(1 for r in mine if r["condition"] == "alone")
+    kb, nb = sum(r["selected"] for r in mine if r["condition"] == largest), sum(1 for r in mine if r["condition"] == largest)
+    head = '<div class="thead"><code>%s</code><span class="frac">picked alone in %d of %d → with %s in %d of %d runs</span>%s%s</div>' % (
+        E(_strip(tid)), ka, na, E(_n_label(largest, sizes)), kb, nb,
         ('<span class="tag">look-alike: %s</span>' % ", ".join("<code>%s</code>" % E(_strip(x)) for x in look)) if look else "",
         (' <span class="tag">%s</span>' % E(cfg)) if multi else "")
     d = descs.get(tid, "")
     desc = ('<p class="desc" title="%s">“%s”</p>' % (E(" ".join(d.split())), E(_excerpt(d)))) if d else ""
+    alts = sorted({a for r in mine for a in (r.get("accept") or []) if a != tid})
+    if alts:
+        desc += '<p class="desc">Also accepted as right for these requests: %s.</p>' % ", ".join("<code>%s</code>" % E(_strip(a)) for a in alts)
 
     def mark(rs):
         if not rs:
             return "—"
         k = sum(1 for r in rs if r["selected"])
+        alt = any(r["selected"] and not r.get("exact", True) for r in rs)
+        star = '<span title="an accepted alternative was picked, not the named one">*</span>' if alt else ""
         if len(rs) == 1:
-            return '<span class="yes" title="picked">✓</span>' if k else '<span class="no" title="not picked">✗</span>'
-        return "%d/%d" % (k, len(rs))
+            return ('<span class="yes" title="picked">✓</span>' if k else '<span class="no" title="not picked">✗</span>') + star
+        return "%d/%d%s" % (k, len(rs), star)
 
     rows = []
     for q in req_ids:
         ra = [r for r in mine if r["request_id"] == q and r["condition"] == "alone"]
         rb = [r for r in mine if r["request_id"] == q and r["condition"] == largest]
+        xa = [r for r in extra if r["request_id"] == q and r["condition"] == "alone"]
+        xb = [r for r in extra if r["request_id"] == q and r["condition"] == largest]
         what = []
-        for label, rs in (("alone", ra), (_n_label(largest, sizes), rb)):
+        for label, rs in (("alone", ra + xa), (_n_label(largest, sizes), rb + xb)):
             for r in rs:
                 if not r["selected"]:
                     log = (' <a href="%s/%s">log</a>' % (E(raw_prefix), E(r["raw_log"]))) if r.get("raw_log") else ""
-                    what.append("%s%s%s" % (("%s: " % E(label)) if ra and rb else "", _run_what(r, tid, lookalike), log))
-        rows.append('<tr><td>%s</td><td class="c">%s</td><td class="c">%s</td><td>%s</td></tr>' % (
-            E(texts.get(q, q)), mark(ra), mark(rb), "<br>".join(what) or '<span class="small">picked both times</span>'))
-    tbl = ('<div class="tw"><table class="reqs"><tr><th>request</th><th class="c">alone</th><th class="c">%s</th><th>when missed</th></tr>%s</table></div>'
-           % (E(_n_label(largest, sizes)), "".join(rows)))
-    hint = '<p class="try"><b>What to try:</b> %s</p>' % what_to_try(tid, ka, na, mine, largest, listed, lookalike, d)
+                    what.append("%s%s%s%s" % (("%s: " % E(label)) if ra and rb else "", "extra run: " if r.get("extra") else "",
+                                              _run_what(r, tid, lookalike), log))
+        xcell = ("%d/%d → %d/%d" % (sum(r["selected"] for r in xa), len(xa), sum(r["selected"] for r in xb), len(xb))) if (xa or xb) else ""
+        rows.append('<tr><td>%s</td><td class="c">%s</td><td class="c">%s</td>%s<td>%s</td></tr>' % (
+            E(texts.get(q, q)), mark(ra), mark(rb), ('<td class="c">%s</td>' % xcell) if extra else "",
+            "<br>".join(what) or '<span class="small">picked every time</span>'))
+    tbl = ('<div class="tw"><table class="reqs"><tr><th>request</th><th class="c">alone</th><th class="c">%s</th>%s<th>when missed</th></tr>%s</table></div>'
+           % (E(_n_label(largest, sizes)), '<th class="c" title="extra runs, alone → full; not counted in the rates">extra runs</th>' if extra else "", "".join(rows)))
     if listed:
         desc += '<p class="desc">Shown to the agent with %s installed: <b>%s</b>%s.</p>' % (
             E(_n_label(largest, sizes)), E(listed["status"]),
             (" (%d of %d characters)" % (listed["chars_shown"], listed["chars_installed"])) if listed["status"] == "description cut" else "")
-    return '<div class="tcard">%s%s%s%s</div>' % (head, desc, tbl, hint)
+    hint = '<div class="try">%s</div>' % what_to_try(tid, mine, largest, listed, lookalike, d, t.get("change"))
+    return '<div class="tcard" id="%s">%s%s%s%s</div>' % (anchor(tid), head, desc, tbl, hint)
 
 
-def what_to_try(tid: str, ka: int, na: int, mine: List[dict], largest: str, listed: Optional[dict], lookalike: set, desc: str = "") -> str:
-    """One plain suggestion per skill or tool, chosen from what the runs and the listing show."""
-    is_tool = tid.startswith("tool:")
-    thing = "tool" if is_tool else "skill"
-    misses = [r for r in mine if r["condition"] == largest and not r["selected"]]
+def what_to_try(tid: str, mine: List[dict], largest: str, listed: Optional[dict], lookalike: set, desc: str = "",
+                change: Optional[float] = None) -> str:
+    """What was seen, a possible reason, and the next test. The runs show what the agent did, not why,
+    so this never states a cause as fact and never recommends removing a skill on one observation."""
+    thing = "tool" if tid.startswith("tool:") else "skill"
+    alone = [r for r in mine if r["condition"] == "alone"]
+    full = [r for r in mine if r["condition"] == largest]
+    ka, na = sum(r["selected"] for r in alone), len(alone)
+    misses = [r for r in full if not r["selected"]]
+    m = len(misses)
     others = {}
     for r in misses:
-        for x in r["components"]:
+        for x in r["components"][:1]:
             if x != tid:
                 others[x] = others.get(x, 0) + 1
+    n_other = sum(others.values())
+    n_builtin = sum(1 for r in misses if not r["components"] and r["miss_class"] == "builtin_only")
+    n_turns = sum(1 for r in misses if r["miss_class"] == "turn_limit_no_component")
+    n_none = sum(1 for r in misses if r["miss_class"] == "no_tool_call")
+    rerun = "rerun the same frozen requests into a new folder and compare the two reports"
+    fresh = "check the change on requests you did not tune it on"
+
+    def out(seen, why, test):
+        return "<p><b>Seen:</b> %s</p><p><b>Possible reason:</b> %s</p><p><b>Next test:</b> %s</p>" % (seen, why, test)
+
     if listed and listed["status"] in ("name only", "not listed", "description cut"):
-        return ("With everything installed its description was not shown in full (%s), so the name has to do the work. "
-                "Name it for the action and the thing it acts on, turn off skills you do not use in this project, "
-                "or raise the listing budget (<code>--listing-budget</code>) and run again." % E(listed["status"]))
+        return out("With everything installed, the skill list the agent received had it as <i>%s</i>." % E(listed["status"]),
+                   "A skill shown without its description can only be picked by its name. This is one cause the runs can confirm; there may be others.",
+                   "Raise the listing budget (<code>--listing-budget</code>) or test with fewer skills installed, then %s." % rerun)
+    parts = []
+    if n_builtin:
+        parts.append("%d used only built-in tools" % n_builtin)
+    for x, n in sorted(others.items(), key=lambda kv: -kv[1]):
+        parts.append("%d picked <code>%s</code>%s" % (n, E(_strip(x)), " (look-alike)" if (tid, x) in lookalike else ""))
+    if n_turns:
+        parts.append("%d ran out of turns" % n_turns)
+    if n_none:
+        parts.append("%d answered without a tool" % n_none)
+    seen_full = ("Of the %d missed run%s with everything installed, %s." % (m, "" if m == 1 else "s", "; ".join(parts))) if m else ""
     if na and ka / na < 0.5:
-        return ("It was missed even when installed alone, so the description does not match how people ask. "
-                "Put the words from the requests above into it and say when to use it (“Use when …”).")
-    if others:
-        top = max(others.items(), key=lambda kv: kv[1])[0]
-        return ("The agent picked <code>%s</code> instead. If the two do the same job, keep one. If not, make each description "
-                "say what it is for and what the other one is for." % E(_strip(top)))
-    says_when = bool(re.search(r"\b(use (this |it )?(when|for|if)|when (the user|you|asked)|trigger)", desc or "", re.I))
-    searched = any(set(r.get("builtins") or []) & {"Glob", "Grep", "Read", "LS"} for r in misses)
-    if says_when:
-        return ("Its description was available and already says when to use it, yet the agent did the work with its own tools%s. "
-                "Fewer competing skills in the project is the fix that helps most. If this %s must always run for such requests, call it by name."
-                % (", searching the (empty) test folder for the code the request mentions; try the same request in a real project too" if searched else "", thing))
-    return ("Its description was available, but the agent did the work with its own tools. Start the description with when to use it "
-            "(“Use when …”), in the words of the requests above. If this %s must always run for such requests, call it by name." % thing)
+        return out("Picked in %d of %d runs even when it was the only %s installed. %s" % (ka, na, thing, seen_full),
+                   "The logs do not say why. Possibilities: the description does not match how these requests are worded; "
+                   "the requests can reasonably be handled without it (the test folder is empty, so a request about a file finds no file)%s." % (
+                       "; or the turn limit" if n_turns else ""),
+                   "Read the requests and misses above and check that they really call for this %s. If they do, try one description change "
+                   "(for example, say when to use it), %s, and %s." % (thing, rerun, fresh))
+    if change is not None and change < 0 and m:
+        if n_other > n_builtin + n_turns + n_none:
+            top = max(others.items(), key=lambda kv: kv[1])[0]
+            return out(seen_full,
+                       "<code>%s</code> may cover these requests too. Whether that is a mistake depends on what you intend." % E(_strip(top)),
+                       "If either is fine for these requests, add <code>%s</code> to their <code>accept</code> list and re-make the report. "
+                       "If not, try making each description say when to use it rather than the other, then %s." % (E(_strip(top)), rerun))
+        return out(seen_full,
+                   "The logs do not say why. With more installed, the agent more often did the work with its own tools%s." % (
+                       ", which in an empty test folder can mean searching for files that are not there" if any(
+                           set(r.get("builtins") or []) & {"Glob", "Grep", "Read", "LS"} for r in misses) else ""),
+                   "Check whether these requests need this %s. Then try one change, such as a description that says when to use it, "
+                   "or fewer %ss installed, %s, and %s. If it must always run, call it by name." % (thing, thing, rerun, fresh))
+    return out(seen_full or "No clear change on these requests.", "None suggested by these runs.", "Nothing to try from this run.")
 
 
 def pc0(x) -> str:
@@ -441,6 +513,50 @@ def _n_label(c: str, sizes: dict) -> str:
 
 def _cond_words(c: str, sizes: dict) -> str:
     return "alone" if c == "alone" else "with %s installed" % _n_label(c, sizes)
+
+
+def verified_ok(ver: dict, retained: int) -> bool:
+    return bool(ver.get("checked")) and not ver["mismatches"] and not ver.get("raw_hash_mismatch") \
+        and not ver.get("without_raw_log") and ver["checked"] == retained
+
+
+def status_block(s: dict, ver: dict, sizes: dict) -> str:
+    """One line above the result: is the comparison complete, how many requests it rests on, were the logs checked."""
+    st = s.get("status") or {}
+    retained = s["counts"]["retained"]
+    state = st.get("state", "complete")
+    bits = []
+    if st.get("planned_runs") is not None:
+        bits.append("%d of %d planned runs done" % (st["planned_done"], st["planned_runs"]))
+    if st.get("missing_by_condition"):
+        bits.append("missing: " + ", ".join("%d %s" % (n, _cond_words(c, sizes)) for c, n in sorted(st["missing_by_condition"].items())))
+    if st.get("failed_jobs"):
+        bits.append("%d failed every attempt" % st["failed_jobs"])
+    pr = st.get("paired_requests") or {}
+    if pr and len(st.get("conditions_compared") or []) > 1:
+        n = min(pr.values())
+        out_ = max((st.get("outside_cohort") or {}).values() or [0])
+        bits.append("%d request%s in the comparison%s" % (n, "" if n == 1 else "s", (" (%d left out: not run in every setup)" % out_) if out_ else ""))
+    if st.get("extra_runs"):
+        bits.append("%d extra runs as a stability check" % st["extra_runs"])
+    if ver.get("checked") or ver.get("without_raw_log"):
+        bits.append("%d of %d kept runs re-checked against their raw logs%s%s" % (
+            ver.get("matching", 0), retained,
+            ("; %d mismatch" % len(ver["mismatches"])) if ver.get("mismatches") else "",
+            ("; %d raw logs missing" % ver["without_raw_log"]) if ver.get("without_raw_log") else ""))
+    good_v = verified_ok(ver, retained) or (not ver.get("checked") and not ver.get("without_raw_log"))
+    word = {"complete": "Complete", "partial": "Partial run", "no comparison": "No comparison possible", "empty": "No runs"}.get(state, state)
+    if state == "complete" and not good_v:
+        word = "Complete, but not fully verified"
+    bad = state != "complete" or not good_v
+    tail = ""
+    if state == "partial":
+        tail = " Rates use only requests that ran in every setup. Re-run the same command to finish."
+    elif state == "no comparison":
+        tail = " No request ran in every setup, so nothing below compares the setups."
+    if not good_v:
+        tail += " See Details, Audit trail."
+    return '<p class="status%s"><b class="st%s">%s.</b> %s.%s</p>' % (" bad" if bad else "", "" if bad else " okc", E(word), E(" · ".join(bits)), E(tail))
 
 
 def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
@@ -470,32 +586,56 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
     P.append("<h1>Does the agent pick the right skill or tool?</h1>")
     P.append('<p class="sub">%s</p></header>' % E(" · ".join(sub)))
 
+    # ---------------------------------------------------------------- can this run be trusted
+    P.append(status_block(s, ver, sizes))
+
     # ---------------------------------------------------------------- the answer
+    st = s.get("status") or {}
     for cfg in configs:
+        pr = next((p for p in s["paired"] if p["config"] == cfg and p.get("requests", "all") == "all"
+                   and p["from_condition"] == "alone" and p["to_condition"] == largest), None)
         ra = next((r for r in s["rates"] if r["config"] == cfg and r["requests"] == "all" and r["condition"] == "alone"), None)
         rb = next((r for r in s["rates"] if r["config"] == cfg and r["requests"] == "all" and r["condition"] == largest), None)
-        pr = next((p for p in s["paired"] if p["config"] == cfg and p["from_condition"] == "alone" and p["to_condition"] == largest), None)
         P.append('<section class="answer">')
         if multi:
             P.append('<p class="cfg">%s</p>' % E(_agent_text(cfg, plan)))
-        if ra and rb and largest != "alone":
+        if pr and ra and rb and largest != "alone":
             P.append('<div class="nums"><div><span class="big">%s</span><span class="cap">alone</span></div><div class="arrow">→</div>'
-                     '<div><span class="big">%s</span><span class="cap">%s</span></div></div>' % (pc0(ra["rate"]), pc0(rb["rate"]), E(_cond_words(largest, sizes))))
-            if ra.get("equal_runs_per_request", True) and rb.get("equal_runs_per_request", True):
+                     '<div><span class="big">%s</span><span class="cap">%s</span></div></div>' % (pc0(pr["rate_from"]), pc0(pr["rate_to"]), E(_cond_words(largest, sizes))))
+            P.append('<p class="chg">Change: <b>%s points</b> (95%% interval %s), on the same %d requests.</p>'
+                     % (_pts(pr["diff"]), ci_pp(pr["ci_lo"], pr["ci_hi"]), pr["n_pairs"]))
+            if ra.get("equal_runs_per_request", True) and rb.get("equal_runs_per_request", True) and ra["n"] == ra["n_requests"]:
                 txt = ("When the right skill or tool was the only one installed, the agent picked it in %d of %d runs. "
                        "%s, in %d of %d." % (ra["k"], ra["n"], _cond_words(largest, sizes).capitalize(), rb["k"], rb["n"]))
             else:
-                txt = ("Across %d requests, the agent picked the right skill or tool for %s of them when it was the only one installed, "
-                       "and for %s %s. Requests whose first result changed got two more runs, and their share counts as one request."
-                       % (ra.get("n_requests", 0), pc0(ra["rate"]), pc0(rb["rate"]), _cond_words(largest, sizes)))
-            if pr:
-                txt += " Request by request, %d got worse and %d got better." % (pr["requests_worse"], pr["requests_better"])
+                txt = ("Across %d requests (%d runs each where all ran), the agent picked the right skill or tool for %s of them when it was "
+                       "the only one installed, and for %s %s." % (pr["n_pairs"], int(plan.get("reps") or 1), pc0(pr["rate_from"]),
+                                                                   pc0(pr["rate_to"]), _cond_words(largest, sizes)))
+            txt += " Request by request, %d got worse and %d got better." % (pr["requests_worse"], pr["requests_better"])
             P.append("<p>%s</p>" % E(txt))
+            alt = (ra.get("via_alternative") or 0) + (rb.get("via_alternative") or 0)
+            if alt:
+                P.append('<p class="note">%d of the runs counted as picked used an accepted alternative rather than the named skill or tool '
+                         '(marked * in the request tables).</p>' % alt)
+            stb = s.get("stability") or {}
+            if stb.get("requests"):
+                P.append('<p class="note"><b>Stability check:</b> the %d requests whose first result differed between the two setups got '
+                         '%d extra runs (not counted above, because they were chosen by their result). The change held in %d, reversed in %d, '
+                         'and did not show in the extra runs for %d.</p>' % (stb["requests"], stb["extra_runs"], stb["held"], stb["reversed"], stb["none"]))
+        elif largest and largest != "alone" and "alone" in conds:
+            P.append("<p><b>No comparison is available:</b> no request has a kept run in both setups. What was observed in each setup on its own:</p>")
+            P.append("<ul>%s</ul>" % "".join("<li>%s: %d of %d runs picked the right one</li>" % (
+                E(_cond_words(c, sizes)), sum(r["selected"] for r in runs if r["config"] == cfg and r["condition"] == c and not r.get("extra") and r["kind"] in ("skill", "tool")),
+                sum(1 for r in runs if r["config"] == cfg and r["condition"] == c and not r.get("extra") and r["kind"] in ("skill", "tool"))) for c in conds if c != "none"))
         else:
             r0 = next((r for r in s["rates"] if r["config"] == cfg and r["requests"] == "all"), None)
             if r0:
                 P.append('<div class="nums"><div><span class="big">%s</span><span class="cap">picked the right one</span></div></div>' % pc0(r0["rate"]))
         P.append("</section>")
+    if s.get("explicit_only"):
+        P.append('<p class="note"><b>Not tested:</b> %s %s set to run only when called by name, so the agent is not meant to pick %s on its own. '
+                 'Their requests are left out of every rate.</p>' % (", ".join("<code>%s</code>" % E(_strip(x)) for x in s["explicit_only"]),
+                                                                     "is" if len(s["explicit_only"]) == 1 else "are", "it" if len(s["explicit_only"]) == 1 else "them"))
     win = next((d.get("observation_window") for d in (plan.get("configs") or {}).values() if d.get("observation_window")), "")
     turns = win.split()[-1] if str(win).startswith("--max-turns") else None
     P.append('<p class="note"><b>What this measures:</b> whether the agent called the right skill or MCP tool%s. '
@@ -538,6 +678,45 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
                     txt += "All %d tested skills were listed with their description, so a miss here is not a cut listing." % len(rows_l)
                 P.append('<p class="note">%s%s</p>' % (("<span class=\"tag\">%s</span> " % E(cfg)) if multi else "", txt))
 
+    # ---------------------------------------------------------------- which skills to look at
+    worse, weak, held = [], [], []
+    if "alone" in conds and largest and largest != "alone":
+        for t in s["per_target"]:
+            if "change" not in t:
+                continue
+            if t["change"] < 0:
+                worse.append(t)
+            if t.get("rate_alone", 1) < 0.5:
+                weak.append(t)
+            if t["change"] >= 0 and t.get("rate_alone", 1) >= 0.5:
+                held.append(t)
+        worse.sort(key=lambda t: (t["change"], t["target"]))
+        weak.sort(key=lambda t: (t.get("rate_alone", 0), t["target"]))
+    carded = []
+    for t in worse + weak:
+        if (t["config"], t["target"]) not in [(c["config"], c["target"]) for c in carded]:
+            carded.append(t)
+    linked = {t["target"] for t in carded}
+
+    if carded:
+        P.append("<h2>What to look at first</h2>")
+        items = []
+        every = lambda t: t.get("change_lo") is None and t.get("requests_worse") == t.get("change_pairs")
+        sure = [t for t in worse if (t.get("change_hi") is not None and t["change_hi"] < 0) or every(t)]
+        for t in (sure or worse)[:3]:
+            if every(t):
+                why = "all %d of its requests got worse, so no interval can be computed" % t["change_pairs"]
+            else:
+                why = "95%% interval %s%s" % (ci_pp(t.get("change_lo"), t.get("change_hi")), "" if t in sure else ", which includes no change")
+            items.append('<a href="#%s"><code>%s</code></a> dropped %s points (%s → %s runs; %s).' % (
+                anchor(t["target"]), E(_strip(t["target"])), _pts(-t["change"]).lstrip("+"), E(t.get("alone", "?")), E(t.get(largest, "?")), why))
+        for t in weak[:2]:
+            items.append('<a href="#%s"><code>%s</code></a> was picked in only %s runs even when installed alone: a weak start, separate from any drop.' % (
+                anchor(t["target"]), E(_strip(t["target"])), E(_of(t.get("alone", "?")))))
+        P.append('<ol class="find">%s</ol>' % "".join("<li>%s</li>" % x for x in items))
+        P.append('<p class="small">Each links to its requests and a next test. Change one thing at a time, rerun the same frozen requests into a new folder, '
+                 'and compare; check a change that helps on requests you did not tune it on.</p>')
+
     # ---------------------------------------------------------------- skill by skill (forest plot)
     if "alone" in conds and largest and largest != "alone":
         for cfg in configs:
@@ -546,33 +725,19 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
                 P.append("<h2>Skill by skill%s</h2>" % (" · %s" % E(_agent_text(cfg, plan)) if multi else ""))
                 per = sorted({t["change_pairs"] for t in rows_f})
                 P.append('<p class="note">How much each one\'s pick rate changed between installed alone and %s, on the same requests. '
-                         'Biggest drop first. The line is the 95%% interval%s.</p>'
+                         'Biggest drop first. The line is the 95%% interval%s. A row with no line has no interval (every request changed the same way). '
+                         'Rows for the skills discussed below link to their requests.</p>'
                          % (E(_cond_words(largest, sizes)),
-                            (": with only %d requests each, one request changing moves a row by %d points, so the lines are wide" % (per[0], round(100 / per[0])))
-                            if len(per) == 1 and per[0] <= 5 else ""))
-                P.append('<div class="card scroll">%s</div>' % change_forest(rows_f, largest, sizes, shown))
+                            (": with only %d requests each, one request changing moves a row by %d points, so treat rows as a lead to check, not a measurement"
+                             % (per[0], round(100 / per[0]))) if len(per) == 1 and per[0] <= 10 else ""))
+                P.append('<div class="card scroll">%s</div>' % change_forest(rows_f, largest, sizes, shown, linked))
                 if any(r["status"] != "described" for (c, cond, _), r in shown.items() if c == cfg and cond == largest):
                     P.append('<p class="small">* listed without its full description when everything was installed.</p>')
 
-    # ---------------------------------------------------------------- what got worse / weak alone
-    if "alone" in conds and largest and largest != "alone":
-        def frac(v):
-            k, n = (int(x) for x in v.split("/"))
-            return k, n
-        worse, weak, held = [], [], 0
-        for t in s["per_target"]:
-            if "alone" not in t or largest not in t:
-                continue
-            ka, na = frac(t["alone"]); kb, nb = frac(t[largest])
-            ra_, rb_ = ka / na, kb / nb
-            if ra_ < 0.5:
-                weak.append((t, ka, na, kb, nb))
-            elif rb_ < ra_:
-                worse.append((t, ka, na, kb, nb, ra_ - rb_))
-            else:
-                held += 1
+    if carded:
         def instead(t):
-            ms = [r for r in runs if r["config"] == t["config"] and r["target"] == t["target"] and r["condition"] == largest and not r["selected"]]
+            ms = [r for r in runs if r["config"] == t["config"] and r["target"] == t["target"] and r["condition"] == largest
+                  and not r["selected"] and not r.get("extra")]
             c, bi = {}, set()
             for r in ms:
                 others = [x for x in r["components"] if x != t["target"]]
@@ -595,32 +760,30 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
                 else:
                     parts.append("%s%s" % (E(k), (" ×%d" % n) if n > 1 else ""))
             return ", ".join(parts[:3]) or "—"
+
+        def trow(t):
+            return ['<a href="#%s"><code>%s</code></a>%s' % (anchor(t["target"]), E(_strip(t["target"])), (' <span class="tag">%s</span>' % E(t["config"])) if multi else ""),
+                    nw(_of(t.get("alone", "?"))), nw(_of(t.get(largest, "?"))), nw(_pts(t["change"])), instead(t)]
         if worse:
-            worse.sort(key=lambda w: (-w[5], w[0]["target"]))
             P.append("<h2>Picked less often with everything installed</h2>")
-            P.append(table(["skill or tool", "alone", _cond_words(largest, sizes), "what the agent did instead"],
-                           [["<code>%s</code>%s" % (E(_strip(t["target"])), (' <span class="tag">%s</span>' % E(t["config"])) if multi else ""),
-                             nw("%d of %d" % (ka, na)), nw("%d of %d" % (kb, nb)), instead(t)] for t, ka, na, kb, nb, _ in worse], cls="main"))
+            P.append(table(["skill or tool", "alone", _cond_words(largest, sizes), "change", "what the agent did instead"], [trow(t) for t in worse], cls="main"))
         if weak:
             P.append("<h2>Missed even when installed alone</h2>")
-            P.append("<p>These were rarely picked even with nothing else installed, so the description itself may not match how people ask.</p>")
-            P.append(table(["skill or tool", "alone", _cond_words(largest, sizes), "what the agent did instead"],
-                           [["<code>%s</code>" % E(_strip(t["target"])), nw("%d of %d" % (ka, na)), nw("%d of %d" % (kb, nb)), instead(t)]
-                            for t, ka, na, kb, nb in sorted(weak, key=lambda w: w[0]["target"])], cls="main"))
+            P.append("<p>Rarely picked even with nothing else installed. That is a separate problem from a drop, and a skill can have both. "
+                     "The runs do not say why; the request cards below list what the agent did instead.</p>")
+            P.append(table(["skill or tool", "alone", _cond_words(largest, sizes), "change", "what the agent did instead"], [trow(t) for t in weak], cls="main"))
         if held:
-            P.append('<p class="small">The other %d held up: picked as often or more often with everything installed.</p>' % held)
-        if any(r["rep"] > 0 for r in runs):
-            P.append('<p class="small">Counts are runs: one per request, plus extra runs in both setups for requests whose first result '
-                     'changed between them, so one lucky or unlucky run weighs less.</p>')
-        if worse or weak:
-            texts, descs = s.get("request_texts") or {}, s.get("descriptions") or {}
-            P.append("<h2>The requests behind these numbers</h2>")
-            P.append('<p class="note">Each request, whether the agent picked the right one, and what it did when it did not. '
-                     'The description is the text the agent chose from.</p>')
-            cards = [(w[0], w[1], w[2], w[3], w[4]) for w in worse] + sorted(weak, key=lambda w: w[0]["target"])
-            for t, ka, na, kb, nb in cards:
-                P.append(request_card(t, ka, na, kb, nb, runs, largest, sizes, texts, descs, lookalike, raw_prefix, multi,
-                                      shown.get((t["config"], largest, t["target"]))))
+            P.append('<p class="small">The other %d showed no drop on these requests. That is not proof they are reliable: a few requests per skill '
+                     'cannot rule out a smaller drop.</p>' % len(held))
+        P.append('<p class="small">Counts are planned runs (%d per request in each setup)%s.</p>' % (
+            int(plan.get("reps") or 1), "; extra runs from the stability check are shown in their own column below and not counted" if st.get("extra_runs") else ""))
+        texts, descs = s.get("request_texts") or {}, s.get("descriptions") or {}
+        P.append("<h2>The requests behind these numbers</h2>")
+        P.append('<p class="note">Each request, whether the agent picked the right one, and what it did when it did not. '
+                 'The description is the text the agent chose from.</p>')
+        for t in carded:
+            P.append(request_card(t, runs, largest, sizes, texts, descs, lookalike, raw_prefix, multi,
+                                  shown.get((t["config"], largest, t["target"]))))
 
     # ---------------------------------------------------------------- what happened in misses
     if s["misses"]:
@@ -648,10 +811,10 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
             P.append("<h2>Quick checks on the collection</h2><ul class=\"checks\">%s</ul>" % "".join("<li>%s</li>" % x for x in items))
 
     # ---------------------------------------------------------------- trust line
-    if ver.get("checked"):
-        good = not ver["mismatches"] and not ver.get("raw_hash_mismatch")
-        P.append('<p class="trust %s">%s %d of %d runs re-checked against their raw logs%s.</p>' % (
-            "ok" if good else "warn", "✓" if good else "!", ver["matching"], ver["checked"],
+    if ver.get("checked") or ver.get("without_raw_log"):
+        good = verified_ok(ver, s["counts"]["retained"])
+        P.append('<p class="trust %s">%s %d of %d kept runs re-checked against their raw logs%s.</p>' % (
+            "ok" if good else "warn", "✓" if good else "!", ver.get("matching", 0), s["counts"]["retained"],
             "" if good else "; see Details, Audit trail"))
 
     # ---------------------------------------------------------------- details
@@ -662,19 +825,34 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
 
     rr = []
     for r in s["rates"]:
-        rr.append(([nw(E(r["config"]))] if multi else []) + [E(KIND_LABELS.get(r["requests"], r["requests"])), nw(E(cond_label(r["condition"], sizes))), "%d/%d" % (r["k"], r["n"]), pc(r["rate"]),
+        rr.append(([nw(E(r["config"]))] if multi else []) + [E(KIND_LABELS.get(r["requests"], r["requests"])), nw(E(cond_label(r["condition"], sizes))), "%d/%d" % (r["k"], r["n"]), str(r.get("n_requests", "")), pc(r["rate"]),
                   nw("%s–%s" % (pc(r["ci_lo"]), pc(r["ci_hi"]))), E(short_method(r["ci_method"])),
                   "%d/%d" % (r["first_batch_k"], r["n"]), "%d (%d with target)" % (r["turn_limited"], r["turn_limited_with_target"])])
-    body = table((["configuration"] if multi else []) + ["requests", "installed", "picked", "rate", "95% interval", "method", "first call = target", "hit the turn limit"], rr)
+    body = table((["configuration"] if multi else []) + ["requests", "installed", "runs picked", "requests", "rate", "95% interval", "method", "first call = target", "hit the turn limit"], rr)
     if s["paired"]:
         body += "<h3>Change on the same requests</h3>" + table(
-            (["configuration"] if multi else []) + ["from", "to", "change", "95% interval", "requests worse / better / same"],
-            [([nw(E(p["config"]))] if multi else []) + [nw(E(cond_label(p["from_condition"], sizes))), nw(E(cond_label(p["to_condition"], sizes))), pp(p["diff"]),
-              nw("%s to %s" % (pp(p["ci_lo"]), pp(p["ci_hi"]))), "%d / %d / %d" % (p["requests_worse"], p["requests_better"], p["requests_same"])] for p in s["paired"]])
-    body += ('<p class="small">Intervals: requests are resampled %d times (seed %d); when every run agrees, a Wilson interval is used instead. '
+            (["configuration"] if multi else []) + ["requests", "from", "to", "rates", "change", "95% interval", "requests worse / better / same"],
+            [([nw(E(p["config"]))] if multi else []) + [E(KIND_LABELS.get(p.get("requests", "all"), p.get("requests", "all"))),
+              nw(E(cond_label(p["from_condition"], sizes))), nw(E(cond_label(p["to_condition"], sizes))),
+              nw("%s → %s" % (pc(p["rate_from"]), pc(p["rate_to"]))), pp(p["diff"]),
+              nw(("%s to %s" % (pp(p["ci_lo"]), pp(p["ci_hi"]))) if p.get("ci_lo") is not None else "not estimable"),
+              "%d / %d / %d" % (p["requests_worse"], p["requests_better"], p["requests_same"])] for p in s["paired"]])
+    body += ('<p class="small">Only planned runs count, on requests that ran in every setup; each request weighs the same. '
+             'Intervals: requests are resampled %d times (seed %d). When every run agrees, a Wilson interval on the number of requests is used '
+             '(repeating a request adds runs, not requests). A change where every request moved the same way has no interval. '
              '“First call = target”: the agent\'s first skill or tool call, before any stand-in result reached it, was the target. pp = percentage points.</p>'
              % (s["bootstrap_resamples"], s["seed"]))
     fold("All numbers, with 95% intervals", body)
+
+    stb = s.get("stability") or {}
+    if stb.get("rows"):
+        texts_ = s.get("request_texts") or {}
+        fold("Stability check: extra runs (%d)" % stb["extra_runs"],
+             "<p>Requests whose first result differed between the setups got extra runs in both. They are chosen by their result, "
+             "so they are not part of any rate; they show whether a first-run change repeats.</p>" + table(
+                 (["configuration"] if multi else []) + ["request", "first run", "extra runs", "the change"],
+                 [([E(x["config"])] if multi else []) + [E(texts_.get(x["request_id"], x["request_id"])[:90]), nw(_pts(x["first_change"])),
+                   nw(_pts(x["extra_change"])), E(x["verdict"])] for x in stb["rows"]]))
 
     fold("Every skill and tool", table((["configuration"] if multi else []) + ["target"] + [cond_label(c, sizes) for c in conds],
                                        [([E(t["config"])] if multi else []) + ["<code>%s</code>" % E(_strip(t["target"]))] + [E(t.get(c, "—")) for c in conds] for t in s["per_target"]]))
@@ -748,7 +926,9 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
         "<b>Picking, not quality.</b> Skill bodies were replaced by a stand-in and MCP tools answered with a stand-in result; nothing was executed and answers were not graded.",
         "<b>How a pick is detected.</b> Claude Code: a <code>Skill</code> or <code>mcp__…</code> tool call. Codex: a command that reads <code>skills/&lt;name&gt;/SKILL.md</code> (a proxy). Custom agents: their recorded tool calls.",
         "<b>Turn limits differ by harness</b> and are listed under Setup; compare agents with that in mind.",
-        "<b>Intervals</b> describe variation over these requests; they do not cover other requests or other collections.",
+        "<b>Intervals</b> describe variation over these requests; they do not cover other requests or other collections. With a few requests per skill, a skill's row is a lead to check, not a measurement.",
+        "<b>Which runs count.</b> The planned runs only, on requests that ran in every setup. Extra runs from the stability check are reported apart.",
+        "<b>Invocation settings are kept.</b> Stand-ins copy a skill's name, description, <code>when_to_use</code> and who may invoke it (<code>disable-model-invocation</code>, <code>user-invocable</code>, Codex <code>agents/openai.yaml</code>); its body, scripts and hooks are not copied.",
         "<b>Minimal context.</b> Runs happen in an empty folder; requests that mention files refer to files that do not exist.",
         "<b>What the agent was shown</b> is read from the first request the harness sends, captured by a local stand-in for the model API before the runs (no model is called). It covers skills, not MCP tools.",
         "<b>Claude Code&#39;s usage record.</b> Claude Code remembers how often each skill is used and keeps the descriptions of the most-used ones when the listing is too long. Setup says whether the runs used a copy of that record or the real one.",
@@ -764,7 +944,8 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
                    E(", ".join(_strip(x) for x in r["components"]) or "—"), E(", ".join(r["builtins"]) or "—"), link])
     fold("Every run (%d), with links to raw logs" % len(runs), table((["configuration"] if multi else []) + ["installed", "request", "picked", "if not", "skills/tools called", "built-ins", "raw log"], rr))
     P.append('<p class="small">Every table is also in this folder as CSV, and everything is in summary.json. '
-             'Made with Fitting Room %s, an open-source test bench for skill and MCP tool selection.</p>' % E(str(plan.get("fittingroom_version", ""))))
+             'Made with Fitting Room %s%s, an open-source test bench for skill and MCP tool selection.</p>' % (
+                 E(__version__), (" (runs recorded with %s)" % E(str(plan["fittingroom_version"]))) if plan.get("fittingroom_version") not in (None, __version__) else ""))
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>Fitting Room report</title><style>%s</style></head><body><main>%s</main><div id="tip"></div><script>%s</script></body></html>'
             % (CSS, "\n".join(P), JS))

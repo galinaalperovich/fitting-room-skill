@@ -1,21 +1,21 @@
-config,target,alone,full,change,change_lo,change_hi,change_pairs,requests_worse,requests_better
-claude-code/haiku/t8,skill:animate,1/6,1/6,0.0,0.0,0.0,6,0,0
-claude-code/haiku/t8,skill:copywriting,4/6,4/6,0.0,0.0,0.0,6,0,0
-claude-code/haiku/t8,skill:diagnosing-bugs,8/10,3/10,-0.277778,-0.611111,0.0,6,2,0
-claude-code/haiku/t8,skill:grill-me,17/18,4/18,-0.722222,-0.944444,-0.5,6,6,0
-claude-code/haiku/t8,skill:humanizer,3/8,3/8,0.0,0.0,0.0,6,0,0
-claude-code/haiku/t8,skill:json-canvas,7/10,7/10,-0.0,-0.333333,0.333333,6,1,1
-claude-code/haiku/t8,skill:obsidian-markdown,6/10,7/10,0.055556,0.0,0.166667,6,0,1
-claude-code/haiku/t8,skill:security-and-hardening,2/8,1/8,-0.055556,-0.166667,0.0,6,1,0
-claude-code/haiku/t8,skill:seo-audit,8/8,6/8,-0.111111,-0.333333,0.0,6,1,0
-claude-code/haiku/t8,skill:tdd,16/16,1/16,-0.833333,-1.0,-0.5,6,5,0
-claude-code/haiku/t8,tool:fetch.fetch,6/6,6/6,0.0,0.0,0.0,6,0,0
-claude-code/haiku/t8,tool:filesystem.directory_tree,4/6,4/6,0.0,0.0,0.0,6,0,0
-claude-code/haiku/t8,tool:git.git_log,6/8,8/8,0.111111,0.0,0.333333,6,0,1
-claude-code/haiku/t8,tool:github.create_issue,5/6,5/6,0.0,0.0,0.0,6,0,0
-claude-code/haiku/t8,tool:github.create_pull_request,6/6,6/6,0.0,0.0,0.0,6,0,0
-claude-code/haiku/t8,tool:github.list_notifications,6/6,6/6,0.0,0.0,0.0,6,0,0
-claude-code/haiku/t8,tool:github.search_code,6/6,6/6,0.0,0.0,0.0,6,0,0
-claude-code/haiku/t8,tool:wikipedia.get_summary,6/6,6/6,0.0,0.0,0.0,6,0,0
-claude-code/haiku/t8,tool:yahoo-finance.get_current_stock_price,6/6,6/6,0.0,0.0,0.0,6,0,0
-claude-code/haiku/t8,tool:youtube-transcript.get_transcript,6/6,6/6,0.0,0.0,0.0,6,0,0
+config,target,alone,rate_alone,requests_alone,via_alternative_alone,full,rate_full,requests_full,via_alternative_full,change,change_lo,change_hi,change_pairs,change_method,requests_worse,requests_better
+claude-code/haiku/t8,skill:animate,1/6,0.166667,6,0,1/6,0.166667,6,0,0.0,,,6,not estimable: every request changed by the same amount,0,0
+claude-code/haiku/t8,skill:copywriting,4/6,0.666667,6,0,4/6,0.666667,6,0,0.0,,,6,not estimable: every request changed by the same amount,0,0
+claude-code/haiku/t8,skill:diagnosing-bugs,4/6,0.666667,6,0,2/6,0.333333,6,0,-0.333333,-0.666667,0.0,6,"paired request-cluster bootstrap (B=2000, seed=20261120)",2,0
+claude-code/haiku/t8,skill:grill-me,6/6,1.0,6,0,0/6,0.0,6,0,-1.0,,,6,not estimable: every request changed by the same amount,6,0
+claude-code/haiku/t8,skill:humanizer,1/6,0.166667,6,0,2/6,0.333333,6,0,0.166667,0.0,0.5,6,"paired request-cluster bootstrap (B=2000, seed=20261120)",0,1
+claude-code/haiku/t8,skill:json-canvas,5/6,0.833333,6,0,5/6,0.833333,6,0,0.0,-0.5,0.5,6,"paired request-cluster bootstrap (B=2000, seed=20261120)",1,1
+claude-code/haiku/t8,skill:obsidian-markdown,3/6,0.5,6,0,3/6,0.5,6,0,0.0,-0.5,0.5,6,"paired request-cluster bootstrap (B=2000, seed=20261120)",1,1
+claude-code/haiku/t8,skill:security-and-hardening,2/6,0.333333,6,0,1/6,0.166667,6,0,-0.166667,-0.5,0.0,6,"paired request-cluster bootstrap (B=2000, seed=20261120)",1,0
+claude-code/haiku/t8,skill:seo-audit,6/6,1.0,6,0,5/6,0.833333,6,0,-0.166667,-0.5,0.0,6,"paired request-cluster bootstrap (B=2000, seed=20261120)",1,0
+claude-code/haiku/t8,skill:tdd,6/6,1.0,6,0,1/6,0.166667,6,0,-0.833333,-1.0,-0.5,6,"paired request-cluster bootstrap (B=2000, seed=20261120)",5,0
+claude-code/haiku/t8,tool:fetch.fetch,6/6,1.0,6,0,6/6,1.0,6,0,0.0,,,6,not estimable: every request changed by the same amount,0,0
+claude-code/haiku/t8,tool:filesystem.directory_tree,4/6,0.666667,6,0,4/6,0.666667,6,0,0.0,,,6,not estimable: every request changed by the same amount,0,0
+claude-code/haiku/t8,tool:git.git_log,5/6,0.833333,6,0,6/6,1.0,6,0,0.166667,0.0,0.5,6,"paired request-cluster bootstrap (B=2000, seed=20261120)",0,1
+claude-code/haiku/t8,tool:github.create_issue,5/6,0.833333,6,0,5/6,0.833333,6,0,0.0,,,6,not estimable: every request changed by the same amount,0,0
+claude-code/haiku/t8,tool:github.create_pull_request,6/6,1.0,6,0,6/6,1.0,6,0,0.0,,,6,not estimable: every request changed by the same amount,0,0
+claude-code/haiku/t8,tool:github.list_notifications,6/6,1.0,6,0,6/6,1.0,6,0,0.0,,,6,not estimable: every request changed by the same amount,0,0
+claude-code/haiku/t8,tool:github.search_code,6/6,1.0,6,0,6/6,1.0,6,0,0.0,,,6,not estimable: every request changed by the same amount,0,0
+claude-code/haiku/t8,tool:wikipedia.get_summary,6/6,1.0,6,0,6/6,1.0,6,1,0.0,,,6,not estimable: every request changed by the same amount,0,0
+claude-code/haiku/t8,tool:yahoo-finance.get_current_stock_price,6/6,1.0,6,0,6/6,1.0,6,0,0.0,,,6,not estimable: every request changed by the same amount,0,0
+claude-code/haiku/t8,tool:youtube-transcript.get_transcript,6/6,1.0,6,0,6/6,1.0,6,0,0.0,,,6,not estimable: every request changed by the same amount,0,0

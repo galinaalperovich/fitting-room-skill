@@ -153,11 +153,20 @@ def cmd_run(a):
               ("$%.3f-$%.3f per run, $%.2f-$%.2f total" % (row["usd_per_run"][0], row["usd_per_run"][1], row["usd_total"][0], row["usd_total"][1]))
               if row["usd_per_run"] else "cost unknown"))
     if a.confirm_flips:
-        print("  plus %d extra runs in both setups for each request whose result changes (usually a few)" % a.confirm_flips)
+        nreq = len({j["request_id"] for j in r.jobs()[0] if j["condition"] == "alone"})
+        extra_rows = [row for row in e["rows"] if row["condition"] == "alone" or row["condition"] == r.conditions[-1]]
+        per = [row["usd_per_run"][1] for row in extra_rows if row["usd_per_run"]]
+        print("  stability check: %d extra runs in both setups for each request whose first result differs between them;\n"
+              "  they are reported apart and never change the main numbers. Not in the estimate above: usually a few requests,\n"
+              "  at most %d runs%s if every request changed." % (a.confirm_flips, 2 * a.confirm_flips * nreq * len(adapters),
+                                                               (" (up to $%.2f)" % (max(per) * 2 * a.confirm_flips * nreq * len(adapters))) if per else ""))
     if e["usd_total"]:
         print("Estimated total: $%.2f-$%.2f (basis: %s)" % (e["usd_total"][0], e["usd_total"][1], e["rows"][0]["basis"] if e["rows"] else ""))
     if a.max_spend_usd is not None and e["usd_total"] and e["usd_total"][1] > a.max_spend_usd:
-        print("Note: the high estimate exceeds the cap ($%.2f); the run will stop when the next run could pass it." % a.max_spend_usd)
+        print("Note: the high estimate exceeds the budget ($%.2f); no new run starts once the next one's estimate would not fit." % a.max_spend_usd)
+    if a.max_spend_usd is not None and e["paid_configs"]:
+        print("The budget decides when to stop starting runs. A run can cost more than estimated, so the total can end a little above it\n"
+              "(at most what the %d runs in flight cost beyond their estimates). For a hard limit, set one with your provider." % a.parallel)
     if e["skipped_requests"]:
         print("Skipped requests (target not in catalog): %s" % ", ".join(s["request_id"] for s in e["skipped_requests"][:10]))
     print("Example command: %s" % " ".join(json.dumps(c) if " " in c else c for c in (e["example_command"] or [])))
@@ -184,6 +193,29 @@ def cmd_report(a):
     print("report: %s/index.html (%d retained runs)" % (res["out_dir"], res["retained"]))
     if v.get("checked"):
         print("raw logs re-parsed: %d, matching %d, mismatches %d" % (v["checked"], v["matching"], len(v["mismatches"])))
+    return 0
+
+
+def cmd_status(a):
+    """How far a run folder has got, without computing the report: planned runs done, extra runs, last activity."""
+    import time as _t
+    from .analysis import expected_jobs, load_attempts, retain, _load_json
+    plan = _load_json(os.path.join(a.run_dir, "plan.json"))
+    if not plan or not os.path.exists(os.path.join(a.run_dir, "runs.jsonl")):
+        print("%s: no runs yet" % a.run_dir)
+        return 1
+    attempts = load_attempts(a.run_dir)
+    kept, failed = retain(attempts)
+    reps = int(plan.get("reps") or 1)
+    exp = expected_jobs(plan, a.run_dir)
+    done = {(r["config"], r["condition"], r["request_id"], r["rep"]) for r in kept if r["rep"] < reps}
+    extra = sum(1 for r in kept if r["rep"] >= reps)
+    age = _t.time() - os.path.getmtime(os.path.join(a.run_dir, "runs.jsonl"))
+    state = "planned runs complete" if exp and exp <= done else "in progress or stopped"
+    print("%s: %d of %d planned runs done, %d extra runs, %d jobs failed every attempt; last run recorded %ds ago (%s)."
+          % (a.run_dir, len(exp & done), len(exp), extra, len(failed), age, state))
+    if exp and exp <= done:
+        print("Next: fittingroom report %s" % a.run_dir)
     return 0
 
 
@@ -285,8 +317,8 @@ def build_parser():
                    "(SLASH_COMMAND_TOOL_CHAR_BUDGET), tokens for Codex (skills.max_context_tokens, at most 10,000)")
     p.add_argument("--codex-web-search", action="store_true", help="leave Codex's built-in web search on (default: off)")
     p.add_argument("--confirm-flips", type=int, default=2, metavar="N",
-                   help="run a request N more times in both setups when its first run came out differently alone and "
-                        "with more installed (default 2; 0 turns it off)")
+                   help="stability check: run a request N more times in both setups when its first run came out differently "
+                        "alone and with more installed. Reported apart; never part of the rates (default 2; 0 turns it off)")
     p.add_argument("--no-listing-capture", action="store_true", help="skip the free check of what the harness shows its model")
     p.add_argument("--preset", choices=["closet-study"], help="the settings of the study behind the tool: its stand-in texts, "
                    "3 turns for skill requests and 8 for tool requests, Codex's bundled skills left on")
@@ -303,7 +335,8 @@ def build_parser():
                    help="neutral (default) does not tell the agent to stop; terminal reproduces the study's stub")
     p.add_argument("--parallel", type=int, default=4)
     p.add_argument("--max-spend-usd", type=float, default=None,
-                   help="hard cap on recorded cost; default $10, and required explicitly for paid adapters")
+                   help="spend budget: no run starts unless its estimate fits; runs in flight can end slightly above it. "
+                        "Default $10, and required explicitly for paid adapters")
     p.add_argument("--allow-paid", action="store_true", help="required for per-token-billed adapters (Codex, paid custom agents)")
     p.add_argument("--est-cost-per-run", help="LOW,HIGH USD per run when no measurement exists")
     p.add_argument("--prices", help="JSON price table, USD per 1M tokens")
@@ -320,6 +353,10 @@ def build_parser():
     p.add_argument("--seed", type=int)
     p.add_argument("--resamples", type=int)
     p.set_defaults(fn=cmd_report)
+
+    p = sp.add_parser("status", help="how far a run folder has got (free, quick)")
+    p.add_argument("run_dir")
+    p.set_defaults(fn=cmd_status)
 
     p = sp.add_parser("listing", help="what the harness shows its model for your skills (free, no model calls)")
     add_catalog_args(p)

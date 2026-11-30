@@ -59,7 +59,7 @@ fittingroom report runs/demo
 
 The mock agent is word matching, not a model: its numbers mean nothing. For a report from real runs, see [`demo-report/`](../demo-report/).
 
-From Claude Code you can also run it as **`/fitting-room`**: copy [`skill/fitting-room/`](../skill/fitting-room/) into `~/.claude/skills/` or your project's `.claude/skills/`. It is invoked by name only (`disable-model-invocation: true`), always does a dry run first and asks before spending.
+From Claude Code you can also run it as **`/fitting-room`**: install the plugin (`/plugin install fitting-room --marketplace galinaalperovich/fitting-room-skill`) or copy [`skills/fitting-room/`](../skills/fitting-room/) into `~/.claude/skills/` or your project's `.claude/skills/`. It is invoked by name only (`disable-model-invocation: true`), always does a dry run first and asks before spending.
 
 ---
 
@@ -97,24 +97,36 @@ Requests that share a word with the target's name are **flagged** (`lexical_over
 
 ### 3. Runner
 - **Conditions on the same requests:** `alone` (only the target installed), `full` (the whole catalog) and optional sizes such as `20,200` (the target plus N−1 others in a fixed seeded order, so smaller sets are nested in larger ones). Negative controls skip `alone`.
-- **Nothing real executes.** Each skill keeps its name, description and `when_to_use`; the body is replaced by a one-line stub. MCP tools are served by [`stub_mcp_server.py`](../src/fittingroom/stub_mcp_server.py) with their real definitions and a stub result. The default stubs are **neutral**: they do not tell the agent to stop (the study's "Reply with one short sentence" ended multi-step tasks after the first call). `--stub-style terminal` reproduces the study's first text, and `--preset closet-study` its final settings (its skill text, "Done." for tools, 3 turns for skill requests and 8 for tool requests, Codex's bundled skills left on).
+- **Nothing real executes.** Each skill keeps its name, description, `when_to_use` and invocation settings (`disable-model-invocation` and `user-invocable` in the frontmatter, `policy.allow_implicit_invocation` in a Codex `agents/openai.yaml`); the body is replaced by a one-line stub, and scripts, hooks and other files are not copied. A skill set to run only when called by name is listed in the report as not tested and left out of every rate. MCP tools are served by [`stub_mcp_server.py`](../src/fittingroom/stub_mcp_server.py) with their real definitions and a stub result. The default stubs are **neutral**: they do not tell the agent to stop (the study's "Reply with one short sentence" ended multi-step tasks after the first call). `--stub-style terminal` reproduces the study's first text, and `--preset closet-study` its final settings (its skill text, "Done." for tools, 3 turns for skill requests and 8 for tool requests, Codex's bundled skills left on).
 - **Fresh throwaway folder per run**, deleted afterwards (`--keep-workspaces` to inspect).
 - **Raw logs.** The agent's stdout goes straight to `raw/<attempt>.jsonl`; detections are parsed from that file.
 - **Resume and retry rule.** Re-running the same command skips finished jobs and retries only infrastructure failures (timeouts, rate limits, harness errors). A job's result is its first attempt without an infrastructure failure, never chosen by outcome. If the requests, catalog, conditions, seed, stubs or configurations change, the runner refuses the folder.
-- **Spend ledger with a hard cap.** Before each run the runner reserves the run's estimated cost; it stops when spent + reserved + the next run could pass `--max-spend-usd` (default $10). The estimate comes from the study's measurements until three runs of that configuration and condition exist, then 1.25 × the largest observed. Costs are recorded per run in `ledger.jsonl` with their basis.
+- **Spend budget, not a hard limit.** Before each run the runner reserves the run's estimated cost and starts it only if charged + reserved + that estimate fit under `--max-spend-usd` (default $10). The estimate comes from the study's measurements until three runs of that configuration and condition exist, then 1.25 × the largest observed. That is an estimate, not an upper bound: a run can cost more, so the total can end above the budget by what the runs in flight (at most `--parallel`) cost beyond their estimates. A run that reports no cost is charged at its estimate. Every run's cost, charge and estimate go to `ledger.jsonl`. For a hard limit, set one with your provider as well.
 - **Execution order is shuffled** with the seed, so conditions are interleaved in time.
+- **Stability check (`--confirm-flips N`, default 2).** After the planned runs, a request whose first result differs between `alone` and a larger set runs N more times in both. These runs are chosen by their outcome, so they never enter a rate: mixing them in would pull the result toward no change (with 80% alone and 40% full, the reported change would be about −28 points instead of −40). The report shows them apart: in how many changed requests the change held, reversed or did not show again.
+- `fittingroom status RUN_DIR` prints how far a run folder has got without building the report.
 - `--dry-run` prints runs per condition, the cost estimate and an example command, and writes nothing.
 
 ### 4. Analysis
-- Per configuration × condition: selection rate with a **95% request-cluster bootstrap interval** (2,000 resamples, seed 20261120, repetitions averaged within a request), or the **Wilson score interval** when every run agrees.
-- **Paired difference** alone → each condition (and between adjacent sizes) on the same requests, with requests worse / better / unchanged.
+- **Which runs count, everywhere:** the planned runs (`--reps`, default 1) only, on the **paired cohort** (requests with a kept run in every tested setup). Each request weighs the same: its result is the mean of its planned runs. The headline, the chart, the per-skill rows, the lists and the exports all use this one rule, so the two rates next to a change always subtract to it.
+- Per configuration × condition: selection rate with a **95% request-cluster bootstrap interval** (2,000 resamples, seed 20261120), or, when every run agrees, a **Wilson score interval on the number of requests** (repeating a request adds runs, not requests).
+- **Paired difference** alone → each condition (and between adjacent sizes) on the same requests, with requests worse / better / unchanged. When every request changed by the same amount, the bootstrap has nothing to resample and the report says the interval is not estimable instead of showing a zero-width one.
+- **Status**: planned runs done, missing runs by setup, jobs that failed every attempt, requests in the comparison. A run is *complete*, *partial* (rates use only the requests that ran in every setup) or *no comparison* (no request ran in every setup; the report then shows each setup's observations and no comparison).
+- **Accepted alternatives**: a run counts as picked when any component in the request's `accept` list was called; the report counts and marks runs where that was not the named target.
 - **First batch = target**: whether the first skill/tool calls the model made, before any stub content reached it, included the target (initial routing).
 - **Miss breakdown**, one class per run: another skill, another MCP tool, turn limit with no skill/tool, built-in tools only, no tool call.
 - **At-risk list**: targets under 50% at the largest condition or losing 30 points or more, with what was picked instead, look-alikes and audit issues.
+- **Next steps** in the report are written as what was seen (counts), a possible reason, and the next test. The runs record what the agent called, not why, so no reason is stated as fact, and a single look-alike pick never leads to a suggestion to remove a skill.
 - Controls, the lexical-overlap split, termination and observation windows, cost.
 
 ### 5. Report
-`fittingroom report RUN_DIR` writes `RUN_DIR/report/index.html` (one self-contained page, no external resources) and `summary.json` plus CSVs (`rates`, `paired`, `misses`, `per_target`, `at_risk`, `controls`, `termination`, `cost`, `runs`). The page records harness versions, model ids (requested and as reported by the harness), observation windows, seeds, the request-file hash, the catalog manifest hash and the stub texts' hashes. Example: [`demo-report/`](../demo-report/), 120 real Claude Code runs.
+`fittingroom report RUN_DIR` writes `RUN_DIR/report/index.html` (one self-contained page, no external resources) and `summary.json` plus CSVs (`rates`, `paired`, `misses`, `per_target`, `at_risk`, `controls`, `termination`, `cost`, `runs`). The page records harness versions, model ids (requested and as reported by the harness), observation windows, seeds, the request-file hash, the catalog manifest hash and the stub texts' hashes. Example: [`demo-report/`](../demo-report/): 120 requests, 240 planned runs and 84 stability-check runs with real Claude Code.
+
+The page starts with the run's status, then the answer, then **What to look at first** (the clearest drops and the skills weak even alone, linked to their request cards). Tooltips on the charts also open with the keyboard (Tab) and by touch.
+
+### Testing a change
+
+To see whether a change helps (a new description, a raised listing budget, fewer skills installed): change one thing, rerun the **same frozen requests** into a **new** `--out` folder, and compare the two reports' per-skill rows. If you rewrote a description using the requests in the report, also write a few new requests for that skill and freeze them separately, so the improvement is not just fitted to the examples you read.
 
 ---
 
@@ -143,7 +155,7 @@ Each run: `claude -p "<request>" --output-format stream-json --verbose --setting
 ### Codex CLI (`--adapter codex`, opt-in, billed per token)
 Each run: `codex exec --json --ephemeral --skip-git-repo-check --ignore-user-config -s read-only -c approval_policy="never" -c model_reasoning_effort=... -c skills.bundled.enabled=false [-c model=...] [-c mcp_servers.<s>.command=... -c mcp_servers.<s>.args=... -c mcp_servers.<s>.default_tools_approval_mode="approve"] "<request>"` with skills in `.agents/skills/`.
 
-- Requires `--allow-paid` **and** a cap, and `--codex-home` pointing at a scratch `CODEX_HOME` that holds only an API-key login (so your own Codex settings, skills and MCP servers stay out). Create one with `printenv OPENAI_API_KEY | CODEX_HOME=/path/to/empty-folder codex login --with-api-key` (or `< keyfile`; see `codex login --help`).
+- Requires `--allow-paid` **and** a spend budget, and `--codex-home` pointing at a scratch `CODEX_HOME` that holds only an API-key login (so your own Codex settings, skills and MCP servers stay out). Create one with `printenv OPENAI_API_KEY | CODEX_HOME=/path/to/empty-folder codex login --with-api-key` (or `< keyfile`; see `codex login --help`).
 - **Skill selection is a proxy**: a `command_execution` whose command reads `skills/<name>/SKILL.md` (Codex runs `cat .agents/skills/<name>/SKILL.md`). Reading several files counts each; the exit status is kept. A read of one of Codex's bundled skills (`skills/.system/<name>/SKILL.md`) counts as skill `.system/<name>`, which is never an installed one. **MCP calls** are `mcp_tool_call` items; Codex's own `list_mcp_resources` & co. are discovery.
 - **MCP calls need the approval mode.** Under `approval_policy="never"` Codex blocks every MCP call after the model emits it ("MCP tool call requires approval, but approval policy is never"), so the agent sees that error instead of the stub result. Selection is still observed, but post-call behaviour is not the stub's. The adapter sets `default_tools_approval_mode="approve"` on each stub server; with it, the stub servers' call log shows each call arriving (both recorded in [`tests/fixtures/`](../tests/fixtures/)).
 - **Exposure is checked through the stub servers.** Codex's stream lists neither the loaded skills nor MCP startup failures (a server that cannot start leaves nothing in stdout or stderr). Codex calls `tools/list` on every MCP server at startup, before the first model request, and each stub server logs that call. A stub server with no such log line and no call is an infrastructure failure (`exposure_error`), not a routing miss.
@@ -172,7 +184,7 @@ Examples, each tested with a scripted fake model (no network):
 - [`examples/anthropic_agent.py`](../examples/anthropic_agent.py): a manual tool-use loop on the Claude Messages API.
 - [`examples/openai_agent.py`](../examples/openai_agent.py): a function-calling loop on OpenAI Chat Completions.
 
-Custom agents that call a paid API need `--allow-paid`, a cap, and `--est-cost-per-run LOW,HIGH` until they report usage; usage is priced from the table when the model is in it.
+Custom agents that call a paid API need `--allow-paid`, a spend budget, and `--est-cost-per-run LOW,HIGH` until they report usage; usage is priced from the table when the model is in it.
 
 ---
 
@@ -200,7 +212,7 @@ Per-run cost measured in the study (list prices; Claude Code 2.1.328, Codex 0.16
 | Codex + GPT, ~220 / 791 tools | about $0.83 / $2.08 (modelled, not measured) | billed |
 | Codex + `gpt-6-astra`, one skill or one MCP tool (fittingroom check runs, 2026-11-23) | $0.20–0.30 (8 runs) | billed |
 
-So 20 skills × 6 requests × 2 conditions = 240 runs is about $0.50–2 on Claude Code with Haiku and about $45–85 on Codex. The dry run prints the estimate for your plan; the cap stops the run before it can be passed. Each Claude Code run takes roughly 7–15 seconds; `--parallel` (default 4) runs several at once.
+So 20 skills × 6 requests × 2 conditions = 240 runs is about $0.50–2 on Claude Code with Haiku and about $45–85 on Codex. The dry run prints the estimate for your plan; the budget stops new runs from starting once it is used up. Each Claude Code run takes roughly 7–15 seconds; `--parallel` (default 4) runs several at once.
 
 ## Limitations
 
@@ -208,7 +220,7 @@ So 20 skills × 6 requests × 2 conditions = 240 runs is about $0.50–2 on Clau
 - **Minimal context.** Empty folder, stub bodies and results; requests that mention files refer to files that do not exist.
 - **Detection rules differ by harness**: a tool call in Claude Code and custom agents, a file-read proxy in Codex. Differences between configurations are not attributable to the model alone.
 - **Observation windows differ** (turn cap vs timeout) and are recorded per run; turn-limited runs stay in the denominators as "not observed within the window".
-- **Intervals cover these requests only**, not other requests, catalogs or filler samples. One filler order per seed; rerun with other `--seed` values to see how much the sample matters.
+- **Intervals cover these requests only**, not other requests, catalogs or filler samples. A skill's own row rests on a few requests: read it as a lead to check, not a measurement. One filler order per seed; rerun with other `--seed` values to see how much the sample matters.
 - **Generated requests are weaker** than requests written by people who know the skills; they are labelled as such.
 - **The Codex detector has been checked on 8 recorded runs only**: one model (`gpt-6-astra`), Codex 0.160.0, one skill or one MCP tool installed. Large catalogs and other Codex versions are untested. Codex does not list the skills it loaded, so skill exposure cannot be checked per run.
 - Token figures in the audit are characters ÷ 4, not a tokenizer.
@@ -244,11 +256,13 @@ pytest            # detectors on recorded and synthetic streams, analysis on the
 | `src/fittingroom/workspace.py`, `stub_mcp_server.py` | Stub skills and the stub MCP server |
 | `src/fittingroom/adapters/` | `claude_code.py`, `codex.py`, `custom.py` (+ mock), raw-log handling in `base.py` |
 | `src/fittingroom/agent_api.py`, `worker.py` | What a custom agent receives; the subprocess that runs it |
-| `src/fittingroom/runner.py` | Conditions, resume, ledger and cap, run records |
+| `src/fittingroom/runner.py` | Conditions, resume, ledger and spend budget, stability-check runs, run records |
 | `src/fittingroom/score.py`, `analysis.py`, `verify.py`, `report.py` | Scoring, statistics, raw-log re-check, HTML/JSON/CSV |
-| `skill/fitting-room/SKILL.md` | The `/fitting-room` wrapper for Claude Code |
+| `skills/fitting-room/SKILL.md` | The `/fitting-room` wrapper for Claude Code and Codex |
+| `.claude-plugin/` | Plugin and marketplace manifests, icon |
+| `scripts/render_images.py`, `scripts/demo_readme.py` | Re-render the README images; regenerate the demo notes from the report |
 | `examples/` | A small demo catalog for the mock agent, and example agents (LangGraph, Anthropic, OpenAI) |
-| `demo-report/` | Inputs, raw logs and report of the 120-run demo; built by `scripts/build_demo.py` |
+| `demo-report/` | Inputs, raw logs and report of the demo (120 requests, 324 runs); inputs built by `scripts/build_demo.py`, notes by `scripts/demo_readme.py` |
 | `tests/fixtures/` | Recorded Claude Code and Codex streams, synthetic Codex streams for unrecorded cases, the imported study data |
 
 ## License

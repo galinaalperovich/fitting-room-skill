@@ -1,0 +1,13 @@
+{
+  "name": "fitting-room",
+  "version": "0.3.0",
+  "description": "Check whether your agent still picks the right skill or MCP tool once many are installed: a free check of the skill list your harness sends, an audit, measured runs alone vs. with everything installed, and an HTML report. Needs the fittingroom command (pip install git+https://github.com/galinaalperovich/fitting-room-skill).",
+  "author": {
+    "name": "Galina Alperovich",
+    "url": "https://github.com/galinaalperovich"
+  },
+  "homepage": "https://github.com/galinaalperovich/fitting-room-skill",
+  "repository": "https://github.com/galinaalperovich/fitting-room-skill",
+  "license": "MIT",
+  "keywords": ["skills", "mcp", "skill selection", "evaluation", "testing", "claude code", "codex"]
+}

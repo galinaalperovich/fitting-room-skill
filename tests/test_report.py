@@ -1,3 +1,4 @@
+import pytest
 """Reports: from a fresh mock run (raw logs re-checked) and from the imported study data."""
 import json
 import os
@@ -53,15 +54,20 @@ def test_demo_report_has_skill_by_skill_view(tmp_path):
     html = open(tmp_path / "rep" / "index.html").read()
     forest = html[html.index("<h2>Skill by skill</h2>"):html.index("<h2>Picked less often")]
     # biggest drop first among skills; unchanged ones after
-    assert forest.index(">tdd<") < forest.index(">grill-me<") < forest.index(">json-canvas<")
+    assert forest.index(">grill-me<") < forest.index(">tdd<") < forest.index(">json-canvas<")
+    assert html.index('class="status') < html.index('class="answer"') and "Complete." in html
+    assert "What to look at first" in html and 'href="#t-skill-tdd"' in html
     cards = html[html.index("<h2>The requests behind these numbers</h2>"):]
     assert "Add a discount code feature to the cart, and do it test-first." in cards
     assert "Test-driven development." in cards  # the description the agent saw
-    assert "What to try:" in cards and "Shown to the agent" in cards
+    assert "Next test:" in cards and "Shown to the agent" in cards and "extra runs" in cards
     assert 'href="' in cards and "/raw/" in cards  # links to the raw logs of misses
     s = json.load(open(tmp_path / "rep" / "summary.json"))
     tdd = next(t for t in s["per_target"] if t["target"] == "skill:tdd")
     assert tdd["change_pairs"] == 6 and tdd["change_lo"] <= tdd["change"] <= tdd["change_hi"] < 0
-    # extra runs for changed requests must not pull the headline outside its own interval
+    assert tdd["change"] == pytest.approx(tdd["rate_full"] - tdd["rate_alone"])
+    # the headline uses the planned runs only; the extra runs are a separate stability check
     for r in s["rates"]:
         assert r["ci_lo"] - 1e-9 <= r["rate"] <= r["ci_hi"] + 1e-9, r
+        assert r["n"] == r["n_requests"]
+    assert s["status"]["state"] == "complete" and s["stability"]["requests"] == 21

@@ -26,7 +26,8 @@ def load_catalog(run_dir: str):
     if not os.path.exists(p):
         return None
     d = json.load(open(p, encoding="utf-8"))
-    skills = [Skill(name=s["name"], description=s.get("description", ""), when_to_use=s.get("when_to_use", "")) for s in d["skills"]]
+    skills = [Skill(name=s["name"], description=s.get("description", ""), when_to_use=s.get("when_to_use", ""),
+                    policy=s.get("policy") or {}) for s in d["skills"]]
     tools = [Tool(server=t["server"], name=t["name"], description=t.get("description", ""), input_schema=t.get("inputSchema") or {})
              for t in d["tools"]]
     return Catalog(skills, tools)

@@ -57,7 +57,7 @@ def test_paired_degenerate_and_reps_averaged():
     p = paired(a, b, "selected", {})
     assert p["n_pairs"] == 2 and p["diff"] == pytest.approx(-0.25) and p["requests_worse"] == 1 and p["requests_same"] == 1
     same = paired(a, a, "selected", {})
-    assert same["ci_method"].startswith("none") and same["diff"] == 0
+    assert same["ci_method"].startswith("not estimable") and same["ci_lo"] is None and same["diff"] == 0
 
 
 def test_retry_rule_keeps_first_valid_attempt_never_by_outcome():

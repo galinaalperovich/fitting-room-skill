@@ -68,7 +68,7 @@ def test_spend_cap_stops_before_overrun(tmp_path, demo_catalog, frozen):
                allow_paid=True, est_override=(0.4, 0.4), max_spend_usd=1.0, parallel=1, log=lambda *a: None)
     res = r.run()
     # runs 1-2 reserve $0.40 each and cost $0.30; after run 3 ($0.90 spent) the next run could pass $1.00
-    assert res["ran"] == 3 and res["spent_usd"] == 0.9 and "spend cap" in res["stopped"]
+    assert res["ran"] == 3 and res["spent_usd"] == 0.9 and "spend budget" in res["stopped"]
     ledger = [json.loads(l) for l in open(tmp_path / "cap" / "ledger.jsonl")]
     assert [round(x["cumulative_usd"], 2) for x in ledger] == [0.3, 0.6, 0.9]
 
@@ -80,7 +80,7 @@ def test_paid_adapter_needs_opt_in(tmp_path, demo_catalog, frozen):
     with pytest.raises(SystemExit, match="allow-paid"):
         r.run()
     r = Runner(str(tmp_path / "x"), demo_catalog, doc, path, [a], ["alone"], allow_paid=True, max_spend_usd=None, log=lambda *a: None)
-    with pytest.raises(SystemExit, match="hard cap"):
+    with pytest.raises(SystemExit, match="spend budget"):
         r.run()
     assert not os.path.exists(tmp_path / "x")  # refused before anything was written
 

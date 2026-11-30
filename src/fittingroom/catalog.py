@@ -120,10 +120,16 @@ class Skill:
     body_chars: int = 0
     frontmatter_error: Optional[str] = None
     extra: dict = field(default_factory=dict)  # other frontmatter keys (not copied into stubs)
+    policy: dict = field(default_factory=dict)  # who may invoke it (copied into stubs, see POLICY_KEYS)
 
     @property
     def id(self) -> str:
         return skill_id(self.name)
+
+    @property
+    def explicit_only(self) -> bool:
+        """True when the skill is set to run only when called by name, so an agent is not meant to pick it on its own."""
+        return bool(self.policy.get("disable-model-invocation") is True or self.policy.get("allow_implicit_invocation") is False)
 
     @property
     def listing_text(self) -> str:
@@ -159,6 +165,27 @@ def find_skill_files(root: str) -> List[str]:
     return out
 
 
+# Settings that decide whether the model may pick a skill on its own. They are copied into the stand-ins,
+# because dropping them would test a different setup from the one installed:
+#   Claude Code frontmatter: disable-model-invocation, user-invocable
+#   Codex: agents/openai.yaml next to SKILL.md, policy.allow_implicit_invocation
+POLICY_KEYS = ("disable-model-invocation", "user-invocable")
+
+
+def read_policy(path: str, meta: dict) -> dict:
+    pol = {k: meta[k] for k in POLICY_KEYS if k in meta and isinstance(meta[k], bool)}
+    oy = os.path.join(os.path.dirname(os.path.abspath(path)), "agents", "openai.yaml")
+    if os.path.isfile(oy) and yaml is not None:
+        try:
+            doc = yaml.safe_load(open(oy, encoding="utf-8", errors="replace")) or {}
+            v = (doc.get("policy") or {}).get("allow_implicit_invocation") if isinstance(doc, dict) else None
+            if isinstance(v, bool):
+                pol["allow_implicit_invocation"] = v
+        except Exception:
+            pass
+    return pol
+
+
 def read_skill(path: str) -> Skill:
     text = open(path, encoding="utf-8", errors="replace").read()
     meta, body, err = parse_frontmatter(text)
@@ -172,7 +199,7 @@ def read_skill(path: str) -> Skill:
     when = str(when).strip()
     extra = {k: v for k, v in meta.items() if k not in ("name", "description", "when_to_use", "when-to-use")}
     return Skill(name=name, description=desc, when_to_use=when, path=path, folder=folder,
-                 body_chars=len(body), frontmatter_error=err, extra=extra)
+                 body_chars=len(body), frontmatter_error=err, extra=extra, policy=read_policy(path, meta))
 
 
 def load_skill_files(roots: Iterable[str]) -> List[Skill]:
@@ -298,7 +325,10 @@ class Catalog:
         """Names and content hashes of everything installed; its sha256 identifies the catalog."""
         items = []
         for s in self.skills:
-            items.append({"id": s.id, "description_sha256": sha256_text(s.listing_text), "listing_chars": len(s.listing_text)})
+            it = {"id": s.id, "description_sha256": sha256_text(s.listing_text), "listing_chars": len(s.listing_text)}
+            if s.policy:
+                it["policy"] = dict(sorted(s.policy.items()))
+            items.append(it)
         for t in self.tools:
             items.append({"id": t.id, "definition_sha256": sha256_text(canonical_json(t.definition()))})
         return {"n_skills": len(self.skills), "n_tools": len(self.tools), "items": items,
@@ -310,6 +340,7 @@ class Catalog:
 
     def to_job_dict(self) -> dict:
         """Plain-JSON form handed to custom agents (see adapters/custom.py)."""
-        return {"skills": [{"name": s.name, "description": s.description, "when_to_use": s.when_to_use} for s in self.skills],
+        return {"skills": [dict({"name": s.name, "description": s.description, "when_to_use": s.when_to_use},
+                                **({"policy": s.policy} if s.policy else {})) for s in self.skills],
                 "tools": [{"server": t.server, "name": t.name, "description": t.description, "inputSchema": t.input_schema}
                           for t in self.tools]}

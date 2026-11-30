@@ -1,10 +1,28 @@
 # Changelog
 
+## 0.3.0 (2026-11-30)
+
+Fixes from an outside review. The demo numbers change; nothing had to be re-run.
+
+- **Extra runs no longer enter the rates.** The runs `--confirm-flips` adds for requests whose first result changed are chosen by outcome, and mixing them in pulled the result toward no change (on the demo, skills showed −19 points instead of −23). Every rate now uses the planned runs only; the extra runs are reported as a stability check (held / reversed / did not show again).
+- **One metric everywhere.** The headline, chart, per-skill rows, lists, at-risk flags and exports all use the same request-weighted rates on the same paired cohort, so rates always subtract to the change shown next to them.
+- **Run status first.** The report opens with complete / partial / no comparison, planned runs done, requests in the comparison and logs re-checked. With no request run in every setup it shows no comparison; a missing raw log means "not fully verified".
+- **Invocation settings kept.** Stand-in skills keep `disable-model-invocation`, `user-invocable` and Codex `agents/openai.yaml` invocation policy. Skills set to run only when called by name are listed as not tested.
+- **Honest intervals.** When every run agrees, the Wilson interval uses the number of requests, not runs. A change where every request moved the same way shows "not estimable" instead of a zero-width interval.
+- **Spend budget, not a hard cap.** `--max-spend-usd` is described as what it is: no run starts unless its estimate fits; runs in flight can end slightly above it. Runs that report no cost are charged at their estimate.
+- **Next steps, not diagnoses.** Each card says what was seen (with counts), a possible reason and the next test. A single look-alike pick no longer leads to "keep one".
+- **Accepted alternatives** are counted and marked when a run was right through `accept` rather than the named target.
+- **"What to look at first"** near the top of the report, linked to the request cards; chart tooltips work with the keyboard and touch.
+- **`fittingroom status RUN_DIR`** shows how far a run has got.
+- **The skill** picks the harness once and uses it in every command, works for Codex-only users without Claude, focuses one-skill questions on that skill, and checks progress with `status` instead of being told not to poll.
+- **Install as a Claude Code plugin** from this repository's marketplace; the skill moved to `skills/fitting-room/`.
+- README and one pager no longer claim that every added skill hurts the others; the demo notes are generated from the report's summary.
+
 ## 0.2.0 (2026-11-27)
 
 - **`fittingroom listing`**: a free check of the skill list your harness actually sends to its model, with no model called. Each skill is *described*, *description cut*, *name only* or *not listed*.
 - **Runs capture the listing first**, and the report says whether a missed skill had been shown at all.
-- **"What to try"**: one suggestion per skill that lost out, chosen from what the runs and the listing show.
+- **"What to try"** (replaced in 0.3.0 by seen / possible reason / next test): one suggestion per skill that lost out, chosen from what the runs and the listing show.
 - **Extra runs where it matters**: a request whose first result differs between alone and full is run twice more in both setups (`--confirm-flips`, default 2).
 - **`--installed claude-code|codex`** collects this project's, your personal and your plugins' skills.
 - **`--listing-budget`** raises the skill listing budget (Claude Code characters, Codex tokens).

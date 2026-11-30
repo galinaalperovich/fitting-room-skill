@@ -1,4 +1,4 @@
-"""Plan and execute runs: same frozen requests under each condition, raw logs, resume, spend cap.
+"""Plan and execute runs: same frozen requests under each condition, raw logs, resume, spend budget.
 
 Conditions (applied per request, so pairs share the request):
   alone   only the request's target component is installed (negative controls are skipped here)
@@ -283,14 +283,14 @@ class Runner:
         if paid and not self.allow_paid:
             raise SystemExit("%s is billed per token. Re-run with --allow-paid and an explicit --max-spend-usd." % ", ".join(paid))
         if paid and self.cap is None:
-            raise SystemExit("paid configurations need a hard cap: --max-spend-usd")
+            raise SystemExit("paid configurations need a spend budget: --max-spend-usd")
         for c in paid:
             a = self.adapters[c]
             if a.name == "codex" and price_for(a.model or "gpt-6-astra", self.prices or {}) is None and not self.est_override:
-                raise SystemExit("no price for model %r, so the cap cannot be enforced; pass --prices" % a.model)
+                raise SystemExit("no price for model %r, so the budget cannot be applied; pass --prices" % a.model)
             if not self.est_override and estimate_per_run(a.name, getattr(a, "model", None), prices=self.prices)[1] is None:
-                raise SystemExit("%s: no cost estimate for a run, so the cap cannot reserve budget; pass --est-cost-per-run LOW,HIGH" % c)
-        os.makedirs(os.path.join(self.out, "raw"), exist_ok=True)  # only after the paid/cap checks passed
+                raise SystemExit("%s: no cost estimate for a run, so the budget cannot reserve for it; pass --est-cost-per-run LOW,HIGH" % c)
+        os.makedirs(os.path.join(self.out, "raw"), exist_ok=True)  # only after the paid/budget checks passed
         plan_path = os.path.join(self.out, "plan.json")
         plan = self.plan()
         if os.path.exists(plan_path):
@@ -337,7 +337,7 @@ class Runner:
         if self.limit is not None:
             todo = todo[: self.limit]
         ledger = Ledger(os.path.join(self.out, "ledger.jsonl"), self.cap)
-        self.log("%d jobs planned, %d already done, %d to run now; spent so far $%.4f (cap %s)"
+        self.log("%d jobs planned, %d already done, %d to run now; spent so far $%.4f (budget %s)"
                  % (len(jobs), len(done), len(todo), ledger.spent, "none" if self.cap is None else "$%.2f" % self.cap))
         out_fh = open(runs_path, "a", encoding="utf-8")
         it = iter(todo)
@@ -355,7 +355,7 @@ class Runner:
                         return
                     est = self._est_for(j["config"], j["condition"])
                     if not ledger.try_reserve(est):
-                        self.stop_reason = "spend cap: $%.4f spent + $%.4f reserved + next run up to $%.4f > cap $%.2f" % (
+                        self.stop_reason = "spend budget: $%.4f charged + $%.4f in flight + next run's estimate $%.4f > budget $%.2f" % (
                             ledger.spent, ledger.reserved, est, self.cap)
                         return
                     key = (j["config"], j["condition"], j["request_id"], j["rep"])
@@ -387,6 +387,7 @@ class Runner:
         out_fh.close()
         summary = {"ran": len(results), "infra_failures": sum(1 for r in results if r["infra_fail"]),
                    "spent_usd": round(ledger.spent, 4), "stopped": self.stop_reason,
+                   "cost_above_estimates_usd": round(ledger.over_estimate, 4),
                    "remaining": len(todo) - len(results)}
         self.log(json.dumps(summary))
         return summary

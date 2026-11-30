@@ -101,14 +101,20 @@ def test_run_commands_carry_the_new_defaults(tmp_path, monkeypatch):
 
 
 def test_what_to_try_follows_the_evidence():
+    ok = lambda c: {"condition": c, "selected": True, "components": ["skill:a"], "builtins": [], "miss_class": None}
     miss = {"condition": "full", "selected": False, "components": [], "builtins": ["Glob"], "miss_class": "builtin_only"}
-    cut = what_to_try("skill:a", 3, 3, [miss], "full", {"status": "name only"}, set(), "Use when x")
-    assert "name has to do the work" in cut
-    assert "missed even when installed alone" in what_to_try("skill:a", 1, 3, [miss], "full", {"status": "described"}, set(), "")
-    other = dict(miss, components=["skill:b"])
-    assert "<code>b</code>" in what_to_try("skill:a", 3, 3, [other], "full", None, set(), "")
-    assert "already says when" in what_to_try("skill:a", 3, 3, [miss], "full", None, set(), "Use when the user asks")
-    assert "Start the description" in what_to_try("tool:s.t", 3, 3, [miss], "full", None, set(), "Lists files.")
+    alone3 = [ok("alone")] * 3
+    cut = what_to_try("skill:a", alone3 + [miss], "full", {"status": "name only"}, set(), "Use when x", -0.3)
+    assert "name only" in cut and "Next test" in cut
+    weak = what_to_try("skill:a", [ok("alone"), dict(miss, condition="alone"), dict(miss, condition="alone"), miss], "full", None, set(), "", -0.3)
+    assert "even when it was the only skill installed" in weak and "does not match" in weak and "Possibilities" in weak
+    other = dict(miss, components=["skill:b"], miss_class="other_skill")
+    t = what_to_try("skill:a", alone3 + [other, other], "full", None, set(), "", -0.6)
+    assert "<code>b</code>" in t and "accept" in t and "keep one" not in t
+    # one look-alike pick among many built-in misses must not dominate
+    mixed = what_to_try("skill:a", alone3 + [miss] * 5 + [other], "full", None, set(), "", -0.8)
+    assert mixed.index("5 used only built-in tools") < mixed.index("<code>b</code>") and "accept</code> list" not in mixed
+    assert "No clear change" in what_to_try("skill:a", alone3 + [ok("full")], "full", None, set(), "", 0.0)
 
 
 def test_confirm_flips_adds_runs_only_for_changed_requests(tmp_path, demo_catalog):

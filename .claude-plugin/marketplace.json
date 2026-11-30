@@ -1,0 +1,24 @@
+{
+  "name": "fitting-room-skill",
+  "owner": {
+    "name": "Galina Alperovich",
+    "url": "https://github.com/galinaalperovich"
+  },
+  "metadata": {
+    "description": "Fitting Room: test whether your agent picks the right skill or MCP tool."
+  },
+  "plugins": [
+    {
+      "name": "fitting-room",
+      "description": "Check whether your agent still picks the right skill or MCP tool once many are installed.",
+      "version": "0.3.0",
+      "author": {
+        "name": "Galina Alperovich",
+        "url": "https://github.com/galinaalperovich"
+      },
+      "source": "./",
+      "category": "development",
+      "homepage": "https://github.com/galinaalperovich/fitting-room-skill"
+    }
+  ]
+}

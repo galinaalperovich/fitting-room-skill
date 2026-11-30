@@ -110,7 +110,11 @@ def estimate_per_run(adapter_name: str, model: Optional[str], listing_tokens: in
 class Ledger:
     """Append-only spend ledger (ledger.jsonl) with reservations for runs in flight.
 
-    can_start(est) is checked under a lock before every run: spent + reserved + est must stay <= cap.
+    This is a budget for *starting* runs, not a hard limit on spend: a run starts only if
+    spent + reserved (estimates of runs in flight) + its own estimate fit under the cap. A run can cost more
+    than its estimate, so the total can end above the cap by what the runs in flight cost beyond their
+    estimates (at most `parallel` runs). A run that reports no cost is charged at its estimate, so unknown
+    costs still count. For a hard limit, set one with the provider (for example an OpenAI project budget).
     """
 
     def __init__(self, path: str, cap_usd: Optional[float]):
@@ -120,13 +124,14 @@ class Ledger:
         self.spent = 0.0
         self.reserved = 0.0
         self.unreported = 0
+        self.over_estimate = 0.0
         if os.path.exists(path):
             for line in open(path, encoding="utf-8"):
                 try:
                     r = json.loads(line)
                 except Exception:
                     continue
-                self.spent += r.get("cost_usd") or 0.0
+                self.spent += r.get("charged_usd", r.get("cost_usd") or 0.0) or 0.0
                 self.unreported += 0 if r.get("cost_usd") is not None else 1
 
     def try_reserve(self, est: float) -> bool:
@@ -139,11 +144,14 @@ class Ledger:
     def settle(self, est: float, attempt_id: str, cost: Optional[float], basis: str, config: str, condition: str) -> float:
         with self.lock:
             self.reserved = max(0.0, self.reserved - est)
-            self.spent += cost or 0.0
+            charged = est if cost is None else cost  # unknown cost: count the estimate, never zero
+            self.spent += charged
             if cost is None:
                 self.unreported += 1
+            elif cost > est:
+                self.over_estimate += cost - est
             with open(self.path, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps({"attempt_id": attempt_id, "config": config, "condition": condition, "cost_usd": cost,
-                                     "basis": basis, "cumulative_usd": round(self.spent, 6), "cap_usd": self.cap,
-                                     "ts": round(time.time(), 3)}) + "\n")
+                                     "charged_usd": round(charged, 6), "estimate_usd": round(est, 6), "basis": basis,
+                                     "cumulative_usd": round(self.spent, 6), "cap_usd": self.cap, "ts": round(time.time(), 3)}) + "\n")
             return self.spent

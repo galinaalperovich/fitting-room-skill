@@ -3,11 +3,11 @@
 <h1>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
-    <img alt="Fitting Room. Try your skills on before your agent has to. The more skills and MCP tools you install, the less often your agent picks the right one. Fitting Room measures that on your own collection. Claude Code, Codex or your own agent; no model of its own; one dependency; every number traced to a log line." src="docs/hero-light.png">
+    <img alt="Fitting Room. Try your skills on before your agent has to. Installing more skills and MCP tools can change which one your agent picks. Fitting Room measures that on your own collection. Claude Code, Codex or your own agent; no model of its own; one dependency; every number traced to a log line." src="docs/hero-light.png">
   </picture>
 </h1>
 
-**A command-line tool for anyone who installs agent skills or MCP tools. Every one you add makes the others a little harder to find.<br>Fitting Room runs your agent on real requests, first with only the right skill installed and then with your whole collection, and shows which skills it stops picking.**
+**A command-line tool for anyone who installs agent skills or MCP tools. Each one you add can change whether your agent finds the others.<br>Fitting Room runs your agent on real requests, first with only the right skill installed and then with your whole collection, and shows which skills it stops picking.**
 
 [![CI](https://img.shields.io/github/actions/workflow/status/galinaalperovich/fitting-room-skill/test.yml?branch=main&style=flat-square&label=CI)](https://github.com/galinaalperovich/fitting-room-skill/actions/workflows/test.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-555555?style=flat-square)](LICENSE)
@@ -16,7 +16,7 @@
 [![No model of its own](https://img.shields.io/badge/model-none%20of%20its%20own-2e9e5b?style=flat-square)](#how-it-works)
 [![Claude Code · Codex · your agent](https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20yours-bf8a1f?style=flat-square)](#agents)
 
-**[Demo report](demo-report/) · [Full guide](docs/guide.md)**
+**[Demo report](https://galinaalperovich.github.io/fitting-room-skill/demo-report/report/) · [Demo notes](demo-report/) · [Full guide](docs/guide.md)**
 
 [Free checks](#two-free-checks) · [First real run](#your-first-real-run) · [Commands](#commands) · [How it works](#how-it-works) · [The report](#the-report) · [Agents](#agents) · [Cost](#cost) · [Safe and light](#safe-and-light) · [Limitations](#limitations)
 
@@ -29,22 +29,22 @@
   <img src="docs/report-light.png" alt="The top of a Fitting Room report: the share of requests where Claude Haiku picked the right skill or tool, alone and with all 60 installed, a chart for skills and MCP tools, and a forest plot of how much each skill and tool changed, biggest drop first." width="900">
 </picture>
 
-<sub>The top of the demo report: 324 real Claude Code runs with Haiku on a collection of 30 skills and 30 MCP tools. The full report, with every run and its raw log, is in <a href="demo-report/">demo-report/</a>.</sub>
+<sub>The top of the demo report: 120 requests, each run once alone and once with all 60 installed (240 runs, plus 84 extra runs as a stability check), real Claude Code with Haiku on a collection of 30 skills and 30 MCP tools. <a href="https://galinaalperovich.github.io/fitting-room-skill/demo-report/report/">Open the full report</a>, with every run and its raw log; the files are in <a href="demo-report/">demo-report/</a>.</sub>
 
 </div>
 
 <br>
 
-An agent chooses a skill or an MCP tool from a list of names and short descriptions. The longer that list, the harder each entry is to find, and past a certain size the harness stops showing descriptions at all. You cannot see any of this from the outside: the agent just quietly does the work without your skill.
+An agent chooses a skill or an MCP tool from a list of names and short descriptions. A longer list can make an entry harder to pick, and past a certain size the harness stops showing descriptions at all. It does not hit every skill: in the demo below, skills lost ground with everything installed while MCP tools did not. You cannot see any of this from the outside: the agent just quietly does the work without your skill.
 
-Fitting Room makes it visible. You give it your skills and MCP tools, a few requests people would really type, and the agent to test. It runs every request twice: once with only the right skill or tool installed, and once with your whole collection. Then it tells you how often the agent picked the right one, which skills lost out, what the agent did instead, and what to try. It has no model of its own: the model is your agent's.
+Fitting Room makes it visible. You give it your skills and MCP tools, a few requests people would really type, and the agent to test. It runs every request twice: once with only the right skill or tool installed, and once with your whole collection. Then it tells you how often the agent picked the right one, which skills lost out, what the agent did instead, and what to test next. It has no model of its own: the model is your agent's.
 
 - **Alone, then the full closet.** The same requests in both, so the difference comes from what else is installed. Sizes in between work too.
 - **See what your agent is shown.** `fittingroom listing` starts your harness against a local stand-in and reads the skill list it would send: which skills keep their description, which are cut to a name, which are dropped. Free, no model call.
 - **Works with your agent.** Claude Code, Codex CLI, or any Python function. LangGraph, Anthropic and OpenAI examples are included.
-- **Nothing real happens.** Skills keep their names and descriptions, and their instructions are swapped for a stand-in. MCP tools are answered by a stand-in server. Each run gets a fresh, empty folder.
-- **A report you can act on.** The answer, one chart, each skill's change, the requests behind it and one suggestion per skill. Every number links to a raw log.
-- **Safe to run.** A dry run shows the plan and the cost first, a hard spend cap stops the run before it can pass, and a stopped run picks up where it left off.
+- **Nothing real happens.** Skills keep their names, descriptions and invocation settings, and their instructions are swapped for a stand-in. MCP tools are answered by a stand-in server. Each run gets a fresh, empty folder.
+- **A report you can check.** Whether the run is complete, the answer with its interval, each skill's change, the requests behind it, and a next test for the ones that lost out. Every number links to a raw log.
+- **Safe to run.** A dry run shows the plan and the cost first, a spend budget stops new runs from starting once it is used up, and a stopped run picks up where it left off.
 
 ---
 
@@ -145,7 +145,7 @@ It is one page, `runs/first/report/index.html`.
 - **`fittingroom: command not found`.** pip put it somewhere that is not on your PATH. Run `python3 -m fittingroom` instead, or activate the virtual environment.
 - **On a Mac, `pip install -e .` stopped working.** macOS hides some files in iCloud-synced folders (Desktop, Documents), and Python 3.13 then skips them. Keep the virtual environment outside those folders.
 - **`claude: command not found`.** Install Claude Code and sign in once by running `claude`.
-- **Codex refuses to start.** It needs `--allow-paid`, a spend cap and a separate Codex home folder; see [Codex CLI](#codex-cli).
+- **Codex refuses to start.** It needs `--allow-paid`, a spend budget and a separate Codex home folder; see [Codex CLI](#codex-cli).
 - **Many runs end with an error.** Usually a rate limit. Run the same command again later: finished runs are kept and only the failed ones are retried.
 
 ## Commands
@@ -159,6 +159,7 @@ It is one page, `runs/first/report/index.html`.
 | `fittingroom requests freeze requests.json` | Lock your requests with a fingerprint |
 | `fittingroom run ... --dry-run` | See the plan and what it will cost. Nothing runs |
 | `fittingroom run ...` | Run it. The same command resumes after a stop |
+| `fittingroom status runs/first` | How far a run has got. Quick, no report |
 | `fittingroom report runs/first` | Build the report in `runs/first/report/` |
 | `fittingroom usage restore runs/first` | Put Claude Code's skill usage counts back to what they were before the run |
 | `/fitting-room` in Claude Code or Codex | The same, guided. See [The skill](#the-skill) |
@@ -169,10 +170,10 @@ Options for `run` worth knowing:
 | --- | --- |
 | `--conditions alone,20,full` | Which collection sizes to test. Default `alone,full` |
 | `--listing-budget N` | Raise the skill listing budget: characters for Claude Code, tokens for Codex. Run once without and once with, and compare |
-| `--confirm-flips 2` | Run a request twice more in both setups when its first result changed. Default 2; `0` turns it off |
-| `--reps 3` | Run every request more than once, to see how much is luck |
+| `--confirm-flips 2` | Stability check: run a request twice more in both setups when its first result changed. Reported apart, never part of the rates. Default 2; `0` turns it off |
+| `--reps 3` | Run every request more than once. These runs do count: each request's result is the mean of its runs |
 | `--max-turns 8` | How many turns Claude Code gets before the run is cut off. Default 8 |
-| `--max-spend-usd 5` | Stop before the recorded cost can pass this |
+| `--max-spend-usd 5` | Spend budget: no run starts unless its estimate fits. Runs already going can end slightly above it |
 
 ### Writing requests
 
@@ -187,18 +188,28 @@ Options for `run` worth knowing:
 - `target` is a skill name, or `server.tool` for an MCP tool.
 - Write requests the way people really ask, and **avoid the skill's own name**: "run an SEO audit" makes it too easy. Fitting Room flags requests that share a word with the name and reports them separately.
 - **Six requests per skill** is a good number. With three, one unlucky run moves a skill by 33 points.
-- Optional: `accept` lists other skills or tools that also count as right. `"kind": "negative"` marks a request nothing should answer; `"kind": "explicit"`, one that names the skill outright. Both make good checks.
+- Optional: `accept` lists other skills or tools that also count as right; the report marks runs that were counted right through one of them. `"kind": "negative"` marks a request nothing should answer; `"kind": "explicit"`, one that names the skill outright. Both make good checks.
 - JSON, YAML and CSV all work.
 
 ### The skill
 
-`skill/fitting-room/` is a skill that walks an agent through the same steps. Copy the folder to `~/.claude/skills/` for Claude Code or to `~/.codex/skills/` for Codex, then type `/fitting-room` (Claude Code) or ask for it by name (Codex). It needs the `fittingroom` command installed, and it asks before anything that costs money.
+`skills/fitting-room/` is a skill that walks an agent through the same steps: it picks your harness once, runs the free checks first, always does a dry run, and asks before anything that costs money. It needs the `fittingroom` command, and offers to install it if it is missing.
+
+**Claude Code**, as a plugin from this repository:
+
+```
+/plugin install fitting-room --marketplace galinaalperovich/fitting-room-skill
+```
+
+(On older Claude Code: `/plugin marketplace add galinaalperovich/fitting-room-skill`, then `/plugin install fitting-room@fitting-room-skill`.) Then type `/fitting-room`.
+
+**Codex and other agents** that read Agent Skills folders: copy `skills/fitting-room/` to `~/.codex/skills/` (or your agent's skills folder) and ask for it by name.
 
 ## How it works
 
 For every request, and for each collection size, Fitting Room:
 
-1. Makes a temporary folder with only that set of skills and tools. Names and descriptions are real; skill instructions are replaced by a stand-in.
+1. Makes a temporary folder with only that set of skills and tools. Names, descriptions and invocation settings (`disable-model-invocation`, `user-invocable`, Codex `agents/openai.yaml`) are real; skill instructions are replaced by a stand-in. A skill set to run only when called by name is not tested: the report lists it apart.
 2. Starts a stand-in MCP server that accepts tool calls and does nothing.
 3. Starts your agent once with the request, kept apart from your own settings. For Claude Code that is `claude -p "<request>" --model haiku --max-turns 8` plus isolation flags.
 4. Saves everything the agent printed, then deletes the folder.
@@ -211,17 +222,19 @@ Before the first run it also captures, for free, the skill list the harness send
 
 One page that opens offline:
 
-- **The answer.** How often the agent picked the right one alone and with everything installed, and how many requests got worse.
+- **Status.** Whether every planned run was done, how many requests the comparison rests on, and whether every log was re-checked. A partial run says so before any number.
+- **The answer.** How often the agent picked the right one alone and with everything installed, the change with its 95% interval, and how many requests got worse. Then the stability check: whether requests that changed on the first run changed again on extra runs.
 - **One chart.** Skills and MCP tools, alone and with everything installed.
 - **What the agent was shown.** How many skills kept their description in the listing, and which did not.
-- **Skill by skill.** How much each skill and tool changed on its own requests, biggest drop first, with 95% intervals.
+- **What to look at first.** The clearest drops and the skills that were weak even alone, each linked to its requests.
+- **Skill by skill.** How much each skill and tool changed on its own requests, biggest drop first, with 95% intervals. With six requests a skill, a row is a lead to check, not a measurement.
 - **Picked less often, and missed even alone.** The ones that lost out, and what the agent did instead.
-- **The requests behind these numbers.** For each one that lost out: its description, whether it was shown, every request with a mark for alone and for everything installed, a link to the raw log, and one thing to try.
+- **The requests behind these numbers.** For each one that lost out: its description, whether it was shown, every request with a mark for alone and for everything installed, a link to the raw log, and three lines: what was seen, a possible reason, and the next test. The runs show what the agent did, not why, so the report never states a cause as fact.
 - **Details, folded.** Every number with its interval, how runs ended, cost, versions and hashes, method and limits, and every run.
 
 Next to it are `summary.json` and CSV tables of everything.
 
-The numbers come from plain Python, with no model involved. A detector lists each skill or tool call with its line number in the raw log. Intervals come from resampling the requests 2,000 times with a fixed seed. Before writing, `report` re-reads every raw log and lists any run whose score no longer matches. The [guide](docs/guide.md) has every rule.
+The numbers come from plain Python, with no model involved. A detector lists each skill or tool call with its line number in the raw log. Every rate uses the planned runs only, on requests that ran in every setup, with each request weighing the same; extra runs from the stability check are kept apart, because they were chosen by their result. Intervals come from resampling the requests 2,000 times with a fixed seed. Before writing, `report` re-reads every raw log and lists any run whose score no longer matches. The [guide](docs/guide.md) has every rule.
 
 ## Agents
 
@@ -247,7 +260,7 @@ fittingroom run ... --adapter codex --codex-home ~/codex-test-home --allow-paid 
 - **A separate Codex home.** `--codex-home` is an empty folder that you log in once with an API key: `CODEX_HOME=~/codex-test-home codex login --with-api-key`. It keeps your own Codex settings, skills and MCP servers out of the test. A ChatGPT login is not recommended here: it is rate-limited for this kind of use and behaves differently.
 - **You do not move your skills.** Fitting Room copies the tested skills into `.agents/skills/` of each temporary folder.
 - **A pick is a read.** Codex has no skill call to watch, so a skill counts as picked when Codex reads its `SKILL.md`.
-- **It costs money.** Codex bills your OpenAI key per token, so it only runs with `--allow-paid` and a cap.
+- **It costs money.** Codex bills your OpenAI key per token, so it only runs with `--allow-paid` and a spend budget.
 - **Defaults:** Codex's bundled skills and its built-in web search are off, so they cannot answer in place of your skill or tool. `--codex-web-search` turns search back on.
 
 ### Your own agent
@@ -284,14 +297,14 @@ Cursor, Gemini CLI, OpenCode and others are not supported yet. Each needs a smal
 | Codex CLI | your OpenAI key | about $0.20 to $0.35 |
 | Your own agent | your API account | what your calls cost |
 
-The number of runs is requests × collection sizes × repetitions: 10 skills with 6 requests each, alone and full, is 120 runs, plus two more in both setups for each request whose result changes. The demo, 120 requests and 324 runs with Haiku (including the extra runs for changed requests), came to $1.35 at list price and took about 22 minutes. The dry run prints the estimate for your plan before anything starts.
+The number of runs is requests × collection sizes × repetitions: 10 skills with 6 requests each, alone and full, is 120 runs, plus two more in both setups for each request whose first result changes (the stability check). The demo, 120 requests and 324 runs with Haiku (240 planned plus 84 for the stability check), came to $1.35 at list price and took about 22 minutes. The dry run prints the estimate for your plan before anything starts.
 
 ## Safe and light
 
 - **Skills never run.** The agent sees their names and descriptions; their instructions are replaced by a stand-in.
 - **MCP servers never run** during a test. A small stand-in server answers with the real tool definitions and a neutral result. (`mcp-snapshot` does start them once, and says so.)
 - **Your settings, memory and servers stay out.** Each run gets a fresh, empty folder and flags that exclude them. The one exception is Claude Code's usage record, described [above](#claude-code).
-- **No surprise bills.** Per-token agents need `--allow-paid` and an explicit cap; the cap reserves each run's cost before starting it.
+- **No surprise bills.** Per-token agents need `--allow-paid` and an explicit budget. A run starts only if its estimate fits in what is left, and a run that reports no cost is charged at its estimate. A run can still cost more than estimated, so the total can end a little above the budget; for a hard limit, also set one with your provider.
 - **Clean logs.** Raw logs have secrets redacted, your home folder replaced by `~`, and your own name and email replaced by `<user>`. (Claude Code tells the model your account email, and an agent drafting an issue may sign it with your name.)
 - **Light.** Plain Python 3.9+, one dependency (PyYAML), no model calls of its own.
 
@@ -300,7 +313,7 @@ The number of runs is requests × collection sizes × repetitions: 10 skills wit
 - It measures whether the agent picked the right skill or tool, not whether the answer was good.
 - It counts only what happens within the turn limit, which is recorded with every run.
 - Runs happen in an empty folder, so a request about "this file" has no file to find, and the agent may go looking for it. Compare alone with full, not either with your daily use.
-- With few requests per skill, one skill's row is uncertain. The report shows the interval; six requests and `--reps` narrow it.
+- With few requests per skill, one skill's row is uncertain. The report shows the interval. More requests narrow it; `--reps` shows how much is luck on the same requests but does not add new ones.
 - In Codex, a pick is inferred from reading `SKILL.md`, and that has been checked on a handful of real runs only.
 - The listing check covers skills, not MCP tools.
 - Results hold for the model, harness version and collection you tested.
@@ -320,14 +333,15 @@ src/fittingroom/
   audit.py             the free static check
   requests.py          load, draft, flag and freeze requests
   listing.py           what the harness shows its model (free capture)
-  runner.py            collection sizes, isolation, resume, spend cap
+  runner.py            collection sizes, isolation, resume, spend budget
   workspace.py         stand-in skills; stub_mcp_server.py, the stand-in MCP server
   adapters/            claude_code.py, codex.py, custom.py (and the demo stand-in)
   score.py             was the target picked, and if not, what happened
   analysis.py          rates, paired changes, intervals
   verify.py            re-reads every raw log
   report.py            the HTML page, JSON and CSV
-skill/fitting-room/    the /fitting-room skill for Claude Code and Codex
+skills/fitting-room/   the /fitting-room skill for Claude Code and Codex
+.claude-plugin/        plugin and marketplace manifests
 examples/              demo collection and example agents
 demo-report/           the demo: inputs, raw logs and report
 scripts/               build the demo, import the study

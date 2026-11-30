@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Test whether your agent still picks the right skill or MCP tool once many are installed.">
+<title>Fitting Room</title>
+<style>
+/* Layout: one calm column; a result strip, then three short blocks, then the commands. */
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --fg: #1a1e26;
+  --muted: #5a6271;
+  --line: #dde1e8;
+  --accent: #2e5a88;
+  --code-bg: #eef1f5;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121418; --card: #1a1d23; --fg: #e8ebf0; --muted: #9aa3b1; --line: #2b3039;
+    --accent: #8db2dc; --code-bg: #20242b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121418; --card: #1a1d23; --fg: #e8ebf0; --muted: #9aa3b1; --line: #2b3039;
+  --accent: #8db2dc; --code-bg: #20242b; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 56px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mark { display: flex; align-items: center; gap: 16px; }
+.mark svg { width: 64px; height: 43px; flex: none; }
+.mark svg path { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+h1 { font-size: 46px; line-height: 1; letter-spacing: -0.025em; margin: 0; }
+.tag { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin: 18px 0 10px; text-wrap: balance; }
+.lead { color: var(--muted); font-size: 18px; margin: 0; max-width: 62ch; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 14px; font-weight: 600; }
+section { margin-top: 44px; }
+code { font-family: var(--mono); font-size: .9em; }
+
+.result { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; margin-top: 36px; }
+.nums { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+.nums div { display: flex; flex-direction: column; }
+.big { font-size: 48px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.cap { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.arrow { font-size: 28px; color: var(--muted); padding-bottom: 20px; }
+.split { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.split b { font-weight: 600; }
+.result p { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.flow > div { min-width: 0; }
+.flow h3 { font-size: 16px; margin: 0 0 6px; }
+.flow p { margin: 0; font-size: 15px; color: var(--muted); }
+
+pre { font-family: var(--mono); font-size: 13px; line-height: 1.7; background: var(--code-bg); border-radius: 10px; padding: 16px 18px; margin: 0; overflow-x: auto; }
+pre .c { color: var(--muted); }
+
+.facts { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 8px 16px; font-size: 15px; margin: 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+a { color: var(--accent); }
+
+@media (max-width: 640px) {
+  h1 { font-size: 38px; }
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .facts dd { margin-bottom: 10px; }
+}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+
+<header>
+  <div class="mark">
+    <svg viewBox="0 0 120 80" aria-hidden="true">
+      <path d="M60 28 V22 a8 8 0 1 1 8 -8"/>
+      <path d="M60 28 L110 64 Q114 68 108 68 H12 Q6 68 10 64 Z"/>
+    </svg>
+    <h1>Fitting Room</h1>
+  </div>
+  <p class="tag">Try your skills on before your agent has to.</p>
+  <p class="lead">Each skill or MCP tool you install can change whether your agent finds the others. Fitting Room runs your agent on real requests, first with only the right skill installed, then with your whole collection, and shows which skills it stops picking.</p>
+</header>
+
+<div class="result">
+  <div class="nums">
+    <div><span class="big">78%</span><span class="cap">alone</span></div>
+    <div class="arrow">→</div>
+    <div><span class="big">68%</span><span class="cap">with all 60 installed</span></div>
+  </div>
+  <div class="split">
+    <span>Skills <b>63% → 40%</b></span>
+    <span>MCP tools <b>93% → 95%</b></span>
+  </div>
+  <p>The demo: Claude Haiku in Claude Code, 120 requests, on a collection of 30 skills and 30 MCP tools. The share of requests where it picked the right one: −11 points (95% interval −18 to −4), all of it in skills. 240 runs plus 84 for a stability check, $1.35 at list price.</p>
+</div>
+
+<section>
+  <h2>How it works</h2>
+  <div class="flow">
+    <div>
+      <h3>You give it</h3>
+      <p>Your skills and MCP tools, a few requests people would really type, and the agent to test.</p>
+    </div>
+    <div>
+      <h3>It runs each request twice</h3>
+      <p>Alone, then with everything installed, in a fresh empty folder. Skills and tools are stand-ins, so nothing real happens.</p>
+    </div>
+    <div>
+      <h3>You get a report</h3>
+      <p>Whether the run is complete, the answer with its interval, each skill's change, whether it was shown to the agent, and a next test. Every number links to a raw log.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Try it</h2>
+  <pre><span class="c"># free: what is your agent shown? which skills keep their description?</span>
+fittingroom listing --installed claude-code
+
+<span class="c"># lock your requests, see the plan and its cost, then run</span>
+fittingroom requests freeze requests.json
+fittingroom run --installed claude-code --requests requests.frozen.json \
+  --adapter claude-code --model haiku --out runs/first --dry-run
+
+<span class="c"># the report: runs/first/report/index.html</span>
+fittingroom report runs/first</pre>
+</section>
+
+<section>
+  <h2>Good to know</h2>
+  <dl class="facts">
+    <dt>Works with</dt><dd>Claude Code, Codex CLI, or any Python agent (LangGraph, Anthropic and OpenAI examples included).</dd>
+    <dt>Its own model</dt><dd>None. The model is your agent's; the audit, scoring and report are plain Python.</dd>
+    <dt>Cost</dt><dd>Claude Code runs on your Claude plan. Codex and API agents bill your key, so they need a spend budget.</dd>
+    <dt>Free checks</dt><dd><code>listing</code> reads the skill list your harness really sends; <code>audit</code> checks the collection. No model is called.</dd>
+    <dt>Measures</dt><dd>Whether the agent picked the right skill or tool within its turn limit. Not whether the answer was good.</dd>
+  </dl>
+</section>
+
+<footer>
+  Fitting Room v0.3 · Python 3.9+, one dependency · MIT · background: <a href="https://galinaalperovich.github.io/closet-full-of-skills/">A Closet Full of Skills and Nothing to Wear</a> · <a href="https://github.com/galinaalperovich/fitting-room-skill">GitHub</a> · <a href="https://galinaalperovich.github.io/fitting-room-skill/demo-report/report/">demo report</a>
+</footer>
+
+</div>
+
+</body>
+</html>

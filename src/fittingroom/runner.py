@@ -423,7 +423,7 @@ class Runner:
         attempt_id = "%s__%s__%s__r%d__a%d" % (slug(job["config"]), job["condition"], slug(job["request_id"]), job["rep"], attempt)
         raw_rel = os.path.join("raw", attempt_id + ".jsonl")
         raw_path = os.path.join(self.out, raw_rel)
-        tmp = tempfile.mkdtemp(prefix="fittingroom-")
+        tmp = tempfile.mkdtemp(prefix="fittingroom-", dir=safe_tmp_root())
         ws, cfg = os.path.join(tmp, "ws"), os.path.join(tmp, "cfg")
         os.makedirs(ws); os.makedirs(cfg)
         started = now()
@@ -435,7 +435,7 @@ class Runner:
                 servers = {}
             payload = {"kind": req["kind"], "catalog": sub.to_job_dict(), "stubs": {"skill_body": self.stubs["skill_body"], "tool_result": self.stubs["tool_result"]}}
             cmd, env, stdin = a.command(req["text"], ws, cfg, servers, payload)
-            footer = run_logged(cmd, ws, raw_path, env, stdin, timeout=a.timeout,
+            footer = run_logged(cmd, ws, raw_path, env, stdin, timeout=a.timeout, base_env=a.base_env(),
                                 header_extra={"attempt_id": attempt_id, "condition": job["condition"],
                                               "request_id": job["request_id"], "fittingroom_version": __version__})
             _scrub_raw(raw_path)
@@ -448,6 +448,12 @@ class Runner:
             if not self.keep:
                 shutil.rmtree(tmp, ignore_errors=True)
         exposure = self._exposure(trace, sub, connected)
+        shared = shared_memory_path(trace, tmp)
+        if shared and trace.termination in ("completed", "turn_limit"):
+            # Claude Code keeps auto-memory per folder, or per git repository when the folder is inside one. A run whose
+            # memory folder is not its own can load notes saved by other runs, so it is not a clean observation.
+            trace.termination = "exposure_error"
+            trace.error = "the run did not have a memory folder of its own: %s" % scrub_text(shared)
         if exposure.get("mcp_failed") and trace.termination in ("completed", "turn_limit"):
             trace.termination = "exposure_error"
             trace.error = "MCP server(s) not connected: %s" % exposure["mcp_failed"]
@@ -551,12 +557,86 @@ def scrub_text(text: str) -> str:
     return text
 
 
+ACCOUNT_NOTE = "[removed by fittingroom: the result of a call that listed or read the user's own account data]"
+
+
+def scrub_account_data(text: str) -> str:
+    """Line by line: drop `rate_limit_event` lines (they carry the account's usage figures) and replace the
+    result of an Artifact `list` or `read` call. Such a call can only happen when the harness was started with
+    a signed-in Artifact tool, which the clean environment prevents; this is a second line of defence."""
+    out, ids, changed = [], set(), False
+    for line in text.split("\n"):
+        if '"rate_limit_event"' in line or '"Artifact' in line or (ids and '"tool_result"' in line):
+            try:
+                e = json.loads(line)
+            except Exception:
+                out.append(line); continue
+            if isinstance(e, dict) and e.get("type") == "rate_limit_event":
+                changed = True; continue
+            if isinstance(e, dict) and e.get("type") == "assistant":
+                for b in (e.get("message") or {}).get("content") or []:
+                    if (isinstance(b, dict) and b.get("type") == "tool_use" and str(b.get("name", "")).startswith("Artifact")
+                            and (b.get("input") or {}).get("action") in ("list", "read")):
+                        ids.add(b.get("id"))
+            elif isinstance(e, dict) and e.get("type") == "user" and isinstance((e.get("message") or {}).get("content"), list):
+                hit = False
+                for b in e["message"]["content"]:
+                    if isinstance(b, dict) and b.get("type") == "tool_result" and b.get("tool_use_id") in ids:
+                        b["content"] = ACCOUNT_NOTE; hit = True
+                if hit:
+                    if "tool_use_result" in e:
+                        e["tool_use_result"] = ACCOUNT_NOTE
+                    line = json.dumps(e); changed = True
+        out.append(line)
+    return "\n".join(out) if changed else text
+
+
+def safe_tmp_root() -> Optional[str]:
+    """Where run folders are made: the system temp folder, unless it sits inside a git repository or below a
+    CLAUDE.md / AGENTS.md. There Claude Code would share auto-memory across runs, load that file as project
+    instructions and tell the model about the repository, and Codex would read AGENTS.md. Returns None for the
+    default temp folder, or another folder; exits if no clean place is found."""
+    def tainted(path: str) -> Optional[str]:
+        p = os.path.realpath(path)
+        while True:
+            for marker in (".git", "CLAUDE.md", "AGENTS.md"):
+                if os.path.exists(os.path.join(p, marker)):
+                    return os.path.join(p, marker)
+            parent = os.path.dirname(p)
+            if parent == p:
+                return None
+            p = parent
+    first = tempfile.gettempdir()
+    why = tainted(first)
+    if why is None:
+        return None
+    for cand in ("/tmp", "/var/tmp", os.path.join(os.path.expanduser("~"), ".cache", "fittingroom")):
+        try:
+            os.makedirs(cand, exist_ok=True)
+        except OSError:
+            continue
+        if os.access(cand, os.W_OK) and tainted(cand) is None:
+            return cand
+    raise SystemExit("the temp folder %s is inside a project (%s), so runs there would not be isolated, and no other "
+                     "writable temp folder is clean. Set TMPDIR to a folder outside any git repository." % (first, why))
+
+
+def shared_memory_path(trace, tmp: str) -> Optional[str]:
+    """The run's reported memory folder if it is NOT derived from this run's own temp folder (see execute)."""
+    mp = (getattr(trace, "info", None) or {}).get("memory_path")
+    if not mp:
+        return None
+    own = re.sub(r"[^A-Za-z0-9]", "-", os.path.basename(tmp.rstrip("/")))
+    return None if own and own in mp else mp
+
+
 def _scrub_raw(raw_path: str) -> None:
     """Replace the home folder with '~' and the user's own identifiers (account email, git name)
-    with '<user>' everywhere in a raw log. Together with secret redaction this is the only change
-    made to the agent's output, and it happens before the log is hashed and parsed."""
+    with '<user>' everywhere in a raw log, and remove account data (see scrub_account_data). Together with
+    secret redaction this is the only change made to the agent's output, and it happens before the log is
+    hashed and parsed."""
     text = open(raw_path, encoding="utf-8", errors="replace").read()
-    clean = scrub_text(text)
+    clean = scrub_account_data(scrub_text(text))
     if clean != text:
         with open(raw_path, "w", encoding="utf-8") as fh:
             fh.write(clean)

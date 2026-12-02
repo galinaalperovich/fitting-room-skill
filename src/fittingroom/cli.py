@@ -105,6 +105,7 @@ def _adapters(a):
         if a.adapter == "claude-code":
             out.append(ClaudeCodeAdapter(model=m, max_turns=a.max_turns, disallowed_tools=a.disallowed_tools, timeout=a.timeout,
                                          listing_budget_chars=getattr(a, "listing_budget", None),
+                                         clean_env=not getattr(a, "inherit_env", False), effort=getattr(a, "claude_effort", None),
                                          turns_by_kind={"skill": 3, "tool": 8} if getattr(a, "preset", None) == "closet-study" else None))
         elif a.adapter == "codex":
             out.append(CodexAdapter(model=m, effort=a.effort, codex_home=a.codex_home, timeout=a.timeout,
@@ -136,6 +137,15 @@ def cmd_run(a):
     if a.preset == "closet-study":
         a.stub_style = "closet-study"
     adapters = _adapters(a)
+    if a.adapter == "claude-code":
+        from .adapters.base import session_markers
+        inside = session_markers()
+        if inside and getattr(a, "inherit_env", False):
+            print("WARNING: started from inside a Claude session (%s) with --inherit-env. Each run will inherit that session's "
+                  "extra built-in skills and tools, some of them signed in as you. Results will not match a run started from "
+                  "a plain terminal. Drop --inherit-env unless you know you need it." % ", ".join(inside), file=sys.stderr)
+        elif inside:
+            print("note: started from inside a Claude session; runs get a plain-terminal environment, not this session's.", file=sys.stderr)
     if a.max_spend_usd is None:
         paid = [x.config_id() for x in adapters if x.paid]
         if paid and not a.dry_run:
@@ -323,6 +333,10 @@ def build_parser():
     p.add_argument("--preset", choices=["closet-study"], help="the settings of the study behind the tool: its stand-in texts, "
                    "3 turns for skill requests and 8 for tool requests, Codex's bundled skills left on")
     p.add_argument("--disallowed-tools", default="Bash", help="Claude Code --disallowedTools (default Bash)")
+    p.add_argument("--claude-effort", metavar="LEVEL", help="Claude Code --effort (default: the harness default, medium for current models)")
+    p.add_argument("--inherit-env", action="store_true",
+                   help="Claude Code: start runs with your whole environment instead of a plain-terminal one. Only for a setup "
+                        "that needs a variable fittingroom does not pass on; never when started from a Claude session")
     p.add_argument("--timeout", type=int, default=300, help="seconds per run")
     p.add_argument("--codex-home", help="scratch CODEX_HOME logged in with an API key (required for codex)")
     p.add_argument("--effort", default="medium", help="Codex model_reasoning_effort")

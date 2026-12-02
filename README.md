@@ -73,7 +73,7 @@ fittingroom run --installed claude-code --requests requests.frozen.json \
 fittingroom report runs/first                                             # runs/first/report/index.html
 ```
 
-10 skills with six requests each is about 10 minutes with Haiku, covered by your Claude plan. To try the mechanics without any model, run the [mock demo](docs/guide.md#quick-start) first.
+10 skills with six requests each is about 10 minutes with Haiku, covered by your Claude plan. Every run is isolated for you: a plain-terminal environment (even when the skill starts it from inside Claude Code), a temporary folder outside any project, and a memory folder of its own ([why this matters](docs/guide.md#isolation-notes)). To try the mechanics without any model, run the [mock demo](docs/guide.md#quick-start) first.
 
 A request file looks like this. Write requests the way people ask, without the skill's own name, six per skill:
 

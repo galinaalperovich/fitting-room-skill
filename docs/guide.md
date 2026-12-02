@@ -86,6 +86,8 @@ From Claude Code you can also run it as **`/fitting-room`**: install the plugin 
 | `--confirm-flips 2` | Re-run check: two more runs in both setups for a request whose first result changed. Reported apart, never in the rates. `0` turns it off |
 | `--reps 3` | Run every request more than once; each request's result is the mean of its runs |
 | `--max-turns 8` | Turns Claude Code gets before the run is cut off |
+| `--claude-effort high` | Claude Code's `--effort`. Unset, the harness default applies (medium for current models). In the study behind the tool, high effort raised one model's rate by 7 points at 20 skills |
+| `--inherit-env` | Claude Code: give runs your whole environment instead of a plain-terminal one (see [Isolation notes](#isolation-notes)). Rarely needed |
 | `--max-spend-usd 5` | Spend budget: no run starts unless its estimate fits |
 
 ### Writing requests
@@ -189,6 +191,8 @@ Each run: `claude -p "<request>" --output-format stream-json --verbose --setting
 - **Skill selection** = a `Skill` tool call (an invocation attempt; loading is not checked). **MCP call** = a `mcp__<server>__<tool>` call. `ToolSearch` is recorded as discovery; other tools are built-ins.
 - `system/init` gives the loaded skills, tools, MCP server status, model id and Claude Code version; the runner checks that every installed skill was listed and that every stub server connected (a failed server is an infrastructure failure). `result` gives the termination (`error_max_turns` → turn limit) and `total_cost_usd` (a list-price estimate; on a Claude plan nothing is billed per token). `apiKeySource` is recorded, so you can see whether runs used an API key.
 - **Observation window**: `--max-turns` (default 8), recorded with every run.
+- **Environment**: runs start with a plain-terminal environment, not yours (see [Isolation notes](#isolation-notes)). `DISABLE_AUTOUPDATER=1` is set, so Claude Code does not update itself in the middle of a run set; the version is recorded with every run.
+- **Reading a skill's file is not selecting it.** An agent that finds `.claude/skills/<name>/SKILL.md` on disk and opens it with `Read` has not called `Skill`. The run records it (`skill_files_read` in the run's trace info) and it does not count as a selection.
 - **Listing budget**: `--listing-budget N` sets `SLASH_COMMAND_TOOL_CHAR_BUDGET` (characters). Your own `skillListingBudgetFraction` setting is not read, because user settings are kept out.
 - **Usage record**: Claude Code's `skillUsage` (in `~/.claude.json`) decides which descriptions survive a capped listing, and every `Skill` call adds to it. With `CLAUDE_CODE_OAUTH_TOKEN` set, each run gets its own config folder holding a copy of your record. Without it, runs share your real record; the counts for the tested skills are saved to `usage_before.json` first, and `fittingroom usage restore RUN_DIR --yes` puts them back.
 - Detector tests use streams recorded with Claude Code 2.1.328 ([`tests/fixtures/`](../tests/fixtures/)).
@@ -233,6 +237,11 @@ Custom agents that call a paid API need `--allow-paid`, a spend budget, and `--e
 
 - **Your identity is scrubbed from raw logs.** Claude Code passes the signed-in account's email to the model, and an agent may repeat it (one demo run signed a drafted GitHub issue with it). Before a raw log is hashed and parsed, Fitting Room replaces the Claude account email and display name (from `~/.claude.json`), git's global `user.email` and `user.name`, the part of each email before the @, and anything listed in `FITTINGROOM_SCRUB` (comma-separated) with `<user>`. Strings shorter than 5 characters are left alone.
 
+- **A plain-terminal environment.** Claude Code is started with only the variables a terminal provides (`HOME`, `PATH`, locale, proxy and certificate settings, and credentials such as `ANTHROPIC_*`, `AWS_*`, `GOOGLE_*`, `CLAUDE_CODE_OAUTH_TOKEN`). Everything else is dropped. This matters most when Fitting Room is started by its own skill, from inside a Claude Code session or the Claude desktop app: that session's environment makes a child `claude -p` load extra built-in skills and tools, including ones signed in as you. In the study behind the tool, runs started that way picked the tested skill 5 to 12 points less often at 20 skills, and one agent listed the author's private documents into a raw log. `--inherit-env` turns this off; the raw log's header says which was used (`env_base`).
+- **A folder outside any project.** Run folders are made in the system temp folder. If that folder is inside a git repository, or below a `CLAUDE.md` or `AGENTS.md`, another temp folder is used, or the run stops and tells you to set `TMPDIR`. Inside a repository Claude Code shares its memory notes across the whole repository, loads that `CLAUDE.md`, and tells the model the branch, the modified files and the recent commits.
+- **A memory folder of its own.** Claude Code reports the memory folder each run used. If it is not that run's own, the run is recorded as an infrastructure failure (`exposure_error`), not as a result.
+- **Account data is removed from raw logs**: Claude Code's `rate_limit_event` lines (they carry your plan's usage figures) and the result of any call that lists or reads your artifacts.
+- **Skill files are written in a shuffled order**, the same for the same set of names. Claude Code's file search lists files by modification time, so a fixed order would show some skills first to an agent that looks around the folder.
 - **Claude Code** runs use `--setting-sources project`, so settings, skills and plugins from your home folder are not loaded (the `init` event lists exactly the installed skills plus Claude Code's built-ins). Whether a user-level `CLAUDE.md` is read cannot be seen in the event stream.
 - Headless Claude Code **denies MCP calls that are not allowed**, and the agent then sees a permission denial instead of the stub (recorded in [`tests/fixtures/claude_mcp_permission_denied.jsonl`](../tests/fixtures/claude_mcp_permission_denied.jsonl)). The adapter therefore allows the stub servers (`--allowedTools mcp__<server>`); the stub servers' own call log confirms the call arrived. Selection detection is unaffected either way: the call is in the stream before the denial.
 - Claude Code creates `~/.claude/projects/<folder>/memory` for every new working folder. The adapter deletes it after the run if it holds nothing but empty folders.
@@ -258,7 +267,8 @@ So 20 skills × 6 requests × 2 conditions = 240 runs is about $0.50–2 on Clau
 ## Limitations
 
 - **Selection, not quality.** A run without the target can still give a fine answer; one with the target can still fail.
-- **Minimal context.** Empty folder, stub bodies and results; requests that mention files refer to files that do not exist.
+- **Minimal context.** A folder that holds only the stand-in skills, stub bodies and results; requests that mention files refer to files that do not exist. An agent that searches the folder can come across a skill's file.
+- **Results move with the harness version and your usage record.** In the study, one model's rate at 1,000 skills differed by up to 12 points between two collections a week apart. Compare runs made on the same day and version.
 - **Detection rules differ by harness**: a tool call in Claude Code and custom agents, a file-read proxy in Codex. Differences between configurations are not attributable to the model alone.
 - **Observation windows differ** (turn cap vs timeout) and are recorded per run; turn-limited runs stay in the denominators as "not observed within the window".
 - **Intervals cover these requests only**, not other requests, catalogs or filler samples. A skill's own row rests on a few requests: read it as a lead to check, not a measurement. One filler order per seed; rerun with other `--seed` values to see how much the sample matters.

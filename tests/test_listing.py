@@ -88,7 +88,7 @@ def test_run_commands_carry_the_new_defaults(tmp_path, monkeypatch):
     monkeypatch.delenv("CLAUDE_CODE_OAUTH_TOKEN", raising=False)
     a = ClaudeCodeAdapter(model="haiku", listing_budget_chars=50000, turns_by_kind={"skill": 3, "tool": 8})
     cmd, env, _ = a.command("hi", str(tmp_path), str(tmp_path), {}, {"kind": "tool"})
-    assert cmd[cmd.index("--max-turns") + 1] == "8" and env == {"SLASH_COMMAND_TOOL_CHAR_BUDGET": "50000"}
+    assert cmd[cmd.index("--max-turns") + 1] == "8" and env == {"SLASH_COMMAND_TOOL_CHAR_BUDGET": "50000", "DISABLE_AUTOUPDATER": "1"}
     assert ClaudeCodeAdapter().max_turns == 8 and "shared" in a.describe()["usage_record"]
     iso = ClaudeCodeAdapter(isolate_config=True)
     _, env, _ = iso.command("hi", str(tmp_path), str(tmp_path), {}, {})

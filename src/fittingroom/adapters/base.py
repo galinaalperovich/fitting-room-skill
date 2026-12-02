@@ -81,14 +81,44 @@ def redact(text: str) -> Tuple[str, int]:
     return text, n
 
 
+# What a harness started from a plain terminal would see. Everything else is dropped, above all the variables a
+# running Claude session or the Claude desktop app puts in its child processes' environment (CLAUDE_CODE_ENTRYPOINT,
+# CLAUDECODE, CLAUDE_CODE_SESSION_ID, ...). With those, a headless Claude Code run gets extra built-in skills and
+# tools, including tools signed in as you, and stops being comparable with a run started by hand.
+PASS_ENV = ("HOME", "PATH", "USER", "LOGNAME", "SHELL", "TERM", "LANG", "LANGUAGE", "TZ", "TMPDIR", "TEMP", "TMP",
+            "SSL_CERT_FILE", "SSL_CERT_DIR", "NODE_EXTRA_CA_CERTS", "REQUESTS_CA_BUNDLE",
+            "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "no_proxy", "all_proxy",
+            "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_STATE_HOME",
+            "SYSTEMROOT", "APPDATA", "LOCALAPPDATA", "USERPROFILE", "PATHEXT", "COMSPEC", "HOMEDRIVE", "HOMEPATH",
+            "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CONFIG_DIR", "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX",
+            "CLAUDE_CODE_USE_FOUNDRY", "CLOUD_ML_REGION", "CODEX_HOME")
+PASS_ENV_PREFIXES = ("LC_", "ANTHROPIC_", "OPENAI_", "AWS_", "GOOGLE_", "VERTEX_", "AZURE_")
+SESSION_MARKERS = ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT", "CLAUDE_CODE_SESSION_ID", "CLAUDE_AGENT_SDK_VERSION")
+
+
+def clean_environment(environ: Optional[dict] = None) -> dict:
+    """The caller's environment reduced to what a plain terminal provides (see PASS_ENV)."""
+    environ = os.environ if environ is None else environ
+    return {k: v for k, v in environ.items() if k in PASS_ENV or k.startswith(PASS_ENV_PREFIXES)}
+
+
+def session_markers(environ: Optional[dict] = None) -> List[str]:
+    """Names of variables showing that we were started by a Claude session or the Claude desktop app."""
+    environ = os.environ if environ is None else environ
+    return [k for k in SESSION_MARKERS if environ.get(k)]
+
+
 def run_logged(cmd: List[str], cwd: str, raw_path: str, env_overrides: Optional[dict] = None,
-               stdin_text: Optional[str] = None, timeout: float = 300, header_extra: Optional[dict] = None) -> dict:
+               stdin_text: Optional[str] = None, timeout: float = 300, header_extra: Optional[dict] = None,
+               base_env: Optional[dict] = None) -> dict:
     """Run cmd with stdout streamed into raw_path (after a header line). Returns the footer dict.
-    Partial output survives a timeout because it is already on disk."""
+    Partial output survives a timeout because it is already on disk. base_env: the environment to start
+    from (default: the caller's own)."""
     os.makedirs(os.path.dirname(raw_path), exist_ok=True)
-    env = dict(os.environ)
+    env = dict(os.environ if base_env is None else base_env)
     env.update(env_overrides or {})
     header = {"fittingroom_raw": 1, "cmd": cmd, "cwd": cwd, "env_overrides": env_overrides or {},
+              "env_base": "inherited" if base_env is None else "clean",
               "stdin_chars": len(stdin_text) if stdin_text is not None else None}
     header.update(header_extra or {})
     err_path = raw_path + ".stderr"
@@ -212,6 +242,10 @@ class Adapter:
         raise NotImplementedError
 
     def version(self) -> Optional[str]:
+        return None
+
+    def base_env(self) -> Optional[dict]:
+        """The environment a run starts from, before the command's own overrides. None: the caller's."""
         return None
 
     def command(self, request: str, ws: str, cfg: str, mcp_servers: dict, job: dict) -> Tuple[List[str], dict, Optional[str]]:

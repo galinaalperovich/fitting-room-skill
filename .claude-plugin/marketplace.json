@@ -11,7 +11,7 @@
     {
       "name": "fitting-room",
       "description": "Check whether your agent still picks the right skill or MCP tool once many are installed.",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "author": {
         "name": "Galina Alperovich",
         "url": "https://github.com/galinaalperovich"

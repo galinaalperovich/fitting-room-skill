@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import re
 import sys
 from typing import Dict, List
@@ -67,6 +68,11 @@ def skill_md(skill: Skill, body_template: str) -> str:
 def write_skills(ws: str, skills: List[Skill], layout: str, body_template: str) -> List[str]:
     base = {"claude": os.path.join(ws, ".claude", "skills"), "codex": os.path.join(ws, ".agents", "skills")}[layout]
     written = []
+    # Write in a shuffled order (the same for the same set of names). Claude Code's file search lists files by
+    # modification time, so a fixed order, such as the tested skills first, would show them first to an agent
+    # that looks around the folder.
+    skills = sorted(skills, key=lambda s: s.name)
+    random.Random(sha256_text("\n".join(s.name for s in skills))).shuffle(skills)
     for s in skills:
         if "/" in s.name or "\\" in s.name or s.name in ("", ".", ".."):
             continue  # not a safe folder name; the audit reports it

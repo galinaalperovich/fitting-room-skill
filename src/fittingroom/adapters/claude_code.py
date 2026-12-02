@@ -23,7 +23,9 @@ import subprocess
 from typing import List, Optional, Tuple
 
 from ..catalog import claude_mcp_name
-from .base import RATE_LIMIT_RE, Adapter, Call, Trace, dense_steps, iter_events
+from .base import RATE_LIMIT_RE, Adapter, Call, Trace, clean_environment, dense_steps, iter_events
+
+SKILL_FILE = re.compile(r"skills/([^/\\]+)/SKILL\.md$")
 
 DISCOVERY = {"ToolSearch"}
 
@@ -81,6 +83,10 @@ def parse_stream(lines: List[str], index: Optional[dict] = None) -> Trace:
                 elif name in DISCOVERY:
                     tr.calls.append(Call("discovery", name, results_seen, ln, name, args, subagent=sub))
                 else:
+                    if name == "Read":  # opened a skill's file directly: recorded, never counted as selecting the skill
+                        m = SKILL_FILE.search(str(args.get("file_path") or ""))
+                        if m and m.group(1) not in tr.info.setdefault("skill_files_read", []):
+                            tr.info["skill_files_read"].append(m.group(1))
                     tr.calls.append(Call("builtin", name, results_seen, ln, name, args, subagent=sub))
         elif typ == "user":
             content = (e.get("message") or {}).get("content")
@@ -117,7 +123,7 @@ class ClaudeCodeAdapter(Adapter):
     def __init__(self, model: Optional[str] = None, max_turns: int = 8, disallowed_tools: str = "Bash",
                  claude_bin: Optional[str] = None, timeout: int = 300, extra_args: Optional[List[str]] = None,
                  allow_stub_mcp: bool = True, listing_budget_chars: Optional[int] = None, isolate_config: Optional[bool] = None,
-                 turns_by_kind: Optional[dict] = None):
+                 turns_by_kind: Optional[dict] = None, clean_env: bool = True, effort: Optional[str] = None):
         self.model = model
         self.max_turns = int(max_turns)
         self.disallowed = disallowed_tools
@@ -127,12 +133,21 @@ class ClaudeCodeAdapter(Adapter):
         self.allow_stub_mcp = allow_stub_mcp
         self.listing_budget_chars = listing_budget_chars
         self.turns_by_kind = dict(turns_by_kind or {})
+        # Start Claude Code with a plain-terminal environment (see base.clean_environment). False: inherit the caller's.
+        self.clean_env = bool(clean_env)
+        self.effort = effort
         # A separate config folder is not signed in, so it needs a token in the environment
         # (CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`). Without one, runs share your real config.
         self.isolate = bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN")) if isolate_config is None else bool(isolate_config)
 
     def _env(self) -> dict:
-        return {"SLASH_COMMAND_TOOL_CHAR_BUDGET": str(self.listing_budget_chars)} if self.listing_budget_chars else {}
+        env = {"DISABLE_AUTOUPDATER": "1"}  # one Claude Code version for the whole run set
+        if self.listing_budget_chars:
+            env["SLASH_COMMAND_TOOL_CHAR_BUDGET"] = str(self.listing_budget_chars)
+        return env
+
+    def base_env(self) -> Optional[dict]:
+        return clean_environment() if self.clean_env else None
 
     @staticmethod
     def usage_record() -> dict:
@@ -161,9 +176,10 @@ class ClaudeCodeAdapter(Adapter):
         return cmd, env, stdin
 
     def config_id(self) -> str:
+        tail = "/effort-%s" % self.effort if self.effort else ""
         if self.turns_by_kind:
-            return "claude-code/%s/t%s" % (self.model or "default", "-".join(str(v) for _, v in sorted(self.turns_by_kind.items())))
-        return "claude-code/%s/t%d" % (self.model or "default", self.max_turns)
+            return "claude-code/%s/t%s%s" % (self.model or "default", "-".join(str(v) for _, v in sorted(self.turns_by_kind.items())), tail)
+        return "claude-code/%s/t%d%s" % (self.model or "default", self.max_turns, tail)
 
     def version(self) -> Optional[str]:
         try:
@@ -179,6 +195,8 @@ class ClaudeCodeAdapter(Adapter):
                 "timeout_s": self.timeout, "skill_layout": ".claude/skills/<name>/SKILL.md",
                 "detector": "Skill tool_use = skill invocation attempt; mcp__<server>__<tool> tool_use = MCP call",
                 "stub_mcp_allowed": self.allow_stub_mcp, "extra_args": self.extra,
+                "environment": "plain-terminal variables only" if self.clean_env else "inherited from the caller",
+                "effort": self.effort or "harness default",
                 "listing_budget": ("%d characters (SLASH_COMMAND_TOOL_CHAR_BUDGET)" % self.listing_budget_chars) if self.listing_budget_chars else "harness default",
                 "usage_record": "a copy of yours, per run (your record is not changed)" if self.isolate
                                 else "your real record, shared (picks during the test add to it)"}
@@ -194,6 +212,8 @@ class ClaudeCodeAdapter(Adapter):
                 "--no-session-persistence", "--max-turns", str(self.turns_by_kind.get((job or {}).get("kind"), self.max_turns))]
         if self.model:
             cmd += ["--model", self.model]
+        if self.effort:
+            cmd += ["--effort", self.effort]
         if mcp_servers:
             cmd += ["--mcp-config", os.path.join(cfg, "mcp.json")]
             if self.allow_stub_mcp:

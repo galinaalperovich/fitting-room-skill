@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fittingroom"
-version = "0.3.0"
+version = "0.4.0"
 description = "Check whether your AI agent still picks the right skill or MCP tool once many are installed. Claude Code, Codex CLI or your own agent."
 readme = "README.md"
 requires-python = ">=3.9"

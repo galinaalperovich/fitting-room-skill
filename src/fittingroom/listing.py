@@ -166,13 +166,15 @@ def capture_once(adapter, catalog: Catalog, server: CaptureServer, timeout: int 
     """Start the harness on a temporary folder holding `catalog`'s skills and return the listing it sent."""
     if not hasattr(adapter, "capture_command"):
         return None
-    tmp = tempfile.mkdtemp(prefix="fittingroom-")
+    from .runner import safe_tmp_root
+    tmp = tempfile.mkdtemp(prefix="fittingroom-", dir=safe_tmp_root())
     ws, cfg = os.path.join(tmp, "ws"), os.path.join(tmp, "cfg")
     os.makedirs(ws); os.makedirs(cfg)
     try:
         write_skills(ws, catalog.skills, adapter.layout, "Placeholder.")
         cmd, env, stdin = adapter.capture_command(PROBE, ws, cfg, server.port)
-        full_env = dict(os.environ); full_env.update(env)
+        base = adapter.base_env() if hasattr(adapter, "base_env") else None
+        full_env = dict(os.environ if base is None else base); full_env.update(env)
         server.take()
         try:
             subprocess.run(cmd, cwd=ws, env=full_env, capture_output=True, text=True, timeout=timeout,

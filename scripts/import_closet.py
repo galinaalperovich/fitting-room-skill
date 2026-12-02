@@ -3,8 +3,8 @@
 
     python3 scripts/import_closet.py <closet-full-of-skills dir> haiku <out dir>
 
-The study kept summaries, not raw logs, so the imported runs have no raw log and two fields are
-approximations, both flagged in plan.json: `first_batch_target` (first recorded skill == target)
+The import uses the study's summary records, not its raw logs, so the imported runs have no raw log and two
+fields are approximations, both flagged in plan.json: `first_batch_target` (first recorded skill == target)
 and the miss class "builtin_only" vs "no_tool_call" (from the recorded first tool). The primary
 metric (`selected` = the study's `hit`) and termination are exact. The test suite checks that
 fittingroom's analysis reproduces the published rates and intervals from this import.
@@ -25,13 +25,13 @@ SIZES = {"alone": 1, "n20": 20, "n220": 220, "n1020": 1020}
 
 def main(src, model, out):
     os.makedirs(out, exist_ok=True)
-    prompts = json.load(open(os.path.join(src, "prompts.json")))
+    prompts = json.load(open(os.path.join(src, "skills", "prompts.json")))
     rows = [{"target": k.split(":")[1], "text": t} for k, ts in prompts.items() for t in ts]
     doc = freeze(normalize_rows(rows), source="closet-full-of-skills/prompts.json",
                  note="imported from the published study (Experiment 1)")
-    doc["frozen_at"] = "2026-11-20T00:00:00+00:00"
+    doc["frozen_at"] = "2026-12-02T00:00:00+00:00"
     json.dump(doc, open(os.path.join(out, "requests.frozen.json"), "w"), indent=1)
-    path = os.path.join(src, "%s.jsonl" % model)
+    path = os.path.join(src, "skills", "%s.jsonl" % model)
     sha = hashlib.sha256(open(path, "rb").read()).hexdigest()
     cfg = "claude-code/%s/t3" % model
     n = 0
@@ -63,7 +63,7 @@ def main(src, model, out):
                    "target": t, "accept": [t], "lexical_overlap": [], "n_installed": {"skills": SIZES[cond], "tools": 0},
                    "raw_log": None, "source": {"file": os.path.basename(path), "line": ln, "sha256": sha},
                    "termination": term, "infra_fail": term in ("harness_error", "unknown"), "error": r.get("error"),
-                   "turn_cap": 3, "model_requested": model, "model_resolved": None, "harness_version": "2.1.328",
+                   "turn_cap": 3, "model_requested": model, "model_resolved": r.get("model_id"), "harness_version": r.get("cc_version"),
                    "calls": [], "server_calls": [], "exposure": {"reported": False},
                    "score": {"selected": hit, "first_batch_target": bool(comps) and comps[0] == t, "evidence_lines": [],
                              "components": comps, "first_batch": comps[:1], "not_installed": [],
@@ -71,12 +71,12 @@ def main(src, model, out):
                              "n_skill_reads": len(comps), "miss_class": miss},
                    "usage": None, "cost_usd": r.get("cost"), "cost_basis": "claude-code total_cost_usd (as recorded by the study)", "info": {}}
             fh.write(json.dumps(rec) + "\n"); n += 1
-    plan = {"schema": "fittingroom.plan/1", "created": "2026-11-20", "fittingroom_version": __version__, "seed": 20261120,
-            "conditions": ["alone", "n20", "n220", "n1020"], "condition_sizes": SIZES, "reps": 1 if model == "haiku" else 3,
+    plan = {"schema": "fittingroom.plan/1", "created": "2026-12-02", "fittingroom_version": __version__, "seed": 20261120,
+            "conditions": ["alone", "n20", "n220", "n1020"], "condition_sizes": SIZES, "reps": 1,
             "stubs": {"style": "terminal"},
             "requests": {"path": "requests.frozen.json", "sha256": doc["sha256"], "n": doc["n_requests"], "source": doc["source"], "kinds": {"skill": doc["n_requests"]}},
             "catalog": {"sha256": "see closet-full-of-skills build.py", "n_skills": 1020, "n_tools": 0},
-            "configs": {cfg: {"adapter": "claude-code", "model_requested": model, "harness_version": "2.1.328", "turn_cap": 3,
+            "configs": {cfg: {"adapter": "claude-code", "model_requested": model, "harness_version": "2.1.332", "turn_cap": 3,
                               "observation_window": "--max-turns 3", "detector": "Skill tool_use (study run.py)"}},
             "imported_from": {"file": os.path.basename(path), "sha256": sha, "records": n,
                               "approximations": ["first_batch_target = first recorded skill is the target",

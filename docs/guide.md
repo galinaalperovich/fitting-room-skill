@@ -10,7 +10,7 @@ The [README](../README.md) is the short version. This page has every option, rul
 
 It grew out of the study [*A Closet Full of Skills and Nothing to Wear*](https://galinaalperovich.github.io/closet-full-of-skills/) ([code and data](https://github.com/galinaalperovich/closet-full-of-skills)): 4,674 runs in which designated-skill selection fell from 78–100% with the skill alone to 10–34% with about 1,000 skills installed. `fittingroom` packages that method so you can run it on your own collection, and fixes what the study could not check (no raw logs, stubs that ended episodes early, unrecorded observation windows).
 
-Status: v0.3. The analysis reproduces the study's published Haiku numbers exactly (see [Reproducing the study](#reproducing-the-study)).
+Status: v0.4. The analysis reproduces the study's published Haiku numbers exactly (see [Reproducing the study](#reproducing-the-study)).
 
 ---
 
@@ -195,7 +195,7 @@ Each run: `claude -p "<request>" --output-format stream-json --verbose --setting
 - **Reading a skill's file is not selecting it.** An agent that finds `.claude/skills/<name>/SKILL.md` on disk and opens it with `Read` has not called `Skill`. The run records it (`skill_files_read` in the run's trace info) and it does not count as a selection.
 - **Listing budget**: `--listing-budget N` sets `SLASH_COMMAND_TOOL_CHAR_BUDGET` (characters). Your own `skillListingBudgetFraction` setting is not read, because user settings are kept out.
 - **Usage record**: Claude Code's `skillUsage` (in `~/.claude.json`) decides which descriptions survive a capped listing, and every `Skill` call adds to it. With `CLAUDE_CODE_OAUTH_TOKEN` set, each run gets its own config folder holding a copy of your record. Without it, runs share your real record; the counts for the tested skills are saved to `usage_before.json` first, and `fittingroom usage restore RUN_DIR --yes` puts them back.
-- Detector tests use streams recorded with Claude Code 2.1.328 ([`tests/fixtures/`](../tests/fixtures/)).
+- Detector tests use streams recorded with Claude Code 2.1.328 (the event format is unchanged in 2.1.332) ([`tests/fixtures/`](../tests/fixtures/)).
 
 ### Codex CLI (`--adapter codex`, opt-in, billed per token)
 Each run: `codex exec --json --ephemeral --skip-git-repo-check --ignore-user-config -s read-only -c approval_policy="never" -c model_reasoning_effort=... -c skills.bundled.enabled=false [-c model=...] [-c mcp_servers.<s>.command=... -c mcp_servers.<s>.args=... -c mcp_servers.<s>.default_tools_approval_mode="approve"] "<request>"` with skills in `.agents/skills/`.
@@ -251,24 +251,25 @@ Custom agents that call a paid API need `--allow-paid`, a spend budget, and `--e
 
 ## What it costs
 
-Per-run cost measured in the study (list prices; Claude Code 2.1.328, Codex 0.160.0, up to ~1,000 skills or 791 tools):
+Per-run cost measured in the study (list prices; Claude Code 2.1.332, Codex 0.160.0, up to ~1,000 skills or 791 tools):
 
 | Configuration | Per run | Billing |
 |---|---|---|
-| Claude Code + Haiku | $0.002–0.009 | Claude plan: not billed per token; with an API key, billed |
+| Claude Code + Haiku | $0.002–0.008 | Claude plan: not billed per token; with an API key, billed |
 | Claude Code + Sonnet | $0.03–0.14 | same |
-| Codex + GPT, skills | $0.19–0.31 | billed per token on the API key, mostly cache writes |
-| Codex + GPT, MCP alone / 20 tools | $0.29 / $0.35 | billed |
-| Codex + GPT, ~220 / 791 tools | about $0.83 / $2.08 (modelled, not measured) | billed |
+| Claude Code + Opus 5.5 | $0.07–0.28 | same |
+| Claude Code + Fable 5.2 | $0.15–0.43 | same |
+| Codex + `gpt-6-astra`, skills | $0.19–0.31 | billed per token on the API key, mostly cache writes |
+| Codex + `gpt-6-sol`, skills / MCP tools | $0.05–0.08 / $0.05–0.10 | billed |
 | Codex + `gpt-6-astra`, one skill or one MCP tool (fittingroom check runs, 2026-11-23) | $0.20–0.30 (8 runs) | billed |
 
-So 20 skills × 6 requests × 2 conditions = 240 runs is about $0.50–2 on Claude Code with Haiku and about $45–85 on Codex. The dry run prints the estimate for your plan; the budget stops new runs from starting once it is used up. Each Claude Code run takes roughly 7–15 seconds; `--parallel` (default 4) runs several at once.
+So 20 skills × 6 requests × 2 conditions = 240 runs is about $0.50–2 on Claude Code with Haiku, and on Codex about $45–75 with `gpt-6-astra` or $12–24 with `gpt-6-sol`. The dry run prints the estimate for your plan; the budget stops new runs from starting once it is used up. Each Claude Code run takes roughly 7–15 seconds; `--parallel` (default 4) runs several at once.
 
 ## Limitations
 
 - **Selection, not quality.** A run without the target can still give a fine answer; one with the target can still fail.
 - **Minimal context.** A folder that holds only the stand-in skills, stub bodies and results; requests that mention files refer to files that do not exist. An agent that searches the folder can come across a skill's file.
-- **Results move with the harness version and your usage record.** In the study, one model's rate at 1,000 skills differed by up to 12 points between two collections a week apart. Compare runs made on the same day and version.
+- **Results move with the harness version, the environment and your usage record.** Compare only runs made on the same day, version and setup.
 - **Detection rules differ by harness**: a tool call in Claude Code and custom agents, a file-read proxy in Codex. Differences between configurations are not attributable to the model alone.
 - **Observation windows differ** (turn cap vs timeout) and are recorded per run; turn-limited runs stay in the denominators as "not observed within the window".
 - **Intervals cover these requests only**, not other requests, catalogs or filler samples. A skill's own row rests on a few requests: read it as a lead to check, not a measurement. One filler order per seed; rerun with other `--seed` values to see how much the sample matters.
@@ -278,14 +279,14 @@ So 20 skills × 6 requests × 2 conditions = 240 runs is about $0.50–2 on Clau
 
 ## Reproducing the study
 
-[`scripts/import_closet.py`](../scripts/import_closet.py) converts the study's Experiment 1 records into a run folder (no raw logs; two fields approximated and flagged). [`tests/test_analysis.py`](../tests/test_analysis.py) checks that fittingroom reproduces the published Haiku numbers exactly: 78.3% (70.8–85.0) alone → 47.5% → 25.0% → 15.8% (9.2–22.5) with 1,020 skills, paired change −62.5 pp (−71.7 to −53.3), 76 requests worse and 1 better.
+[`scripts/import_closet.py`](../scripts/import_closet.py) converts the study's Experiment 1 records into a run folder (no raw logs; two fields approximated and flagged). [`tests/test_analysis.py`](../tests/test_analysis.py) checks that fittingroom reproduces the published Haiku numbers exactly: 81.7% (74.2–88.3) alone → 41.7% → 21.7% → 10.8% (5.8–16.7) with 1,020 skills, paired change −70.8 pp (−79.2 to −63.3), 85 requests worse and none better.
 
 ```bash
 python3 scripts/import_closet.py ../closet-full-of-skills haiku runs/closet-haiku
 fittingroom report runs/closet-haiku
 ```
 
-[`scripts/import_closet_mcp.py`](../scripts/import_closet_mcp.py) does the same for the study's published MCP-tool runs (round 3), which kept raw logs: it rewrites each of the 480 Haiku runs into Fitting Room's raw format and re-scores it with Fitting Room's own Claude Code parser. All 480 agree with the study's strict hits (82.5% alone, 75.8% with 20 tools, 80.8% with ~220, 79.2% with 791). The study's runner ended each run at the first accepted call; the imported logs say so in their footer, and those runs count as completed.
+[`scripts/import_closet_mcp.py`](../scripts/import_closet_mcp.py) does the same for the study's published MCP-tool runs, which come with raw logs: it rewrites each of the 480 Haiku runs into Fitting Room's raw format and re-scores it with Fitting Room's own Claude Code parser. All 480 agree with the study's strict hits (82.5% alone, 75.0% with 20 tools, 80.8% with ~220, 80.0% with 791). The study's runner ended each run at the first accepted call; the imported logs say so in their footer, and those runs count as completed.
 
 ```bash
 python3 scripts/import_closet_mcp.py ../closet-full-of-skills haiku runs/closet-mcp-haiku
@@ -313,7 +314,7 @@ pytest            # detectors on recorded and synthetic streams, analysis on the
 | `.claude-plugin/` | Plugin and marketplace manifests, icon |
 | `scripts/render_images.py`, `scripts/demo_readme.py` | Re-render the README images; regenerate the demo notes from the report |
 | `examples/` | A small demo catalog for the mock agent, and example agents (LangGraph, Anthropic, OpenAI) |
-| `demo-report/` | Inputs, raw logs and report of the demo (120 requests, 324 runs); inputs built by `scripts/build_demo.py`, notes by `scripts/demo_readme.py` |
+| `demo-report/` | Inputs, raw logs and report of the demo (120 requests, 356 runs); inputs built by `scripts/build_demo.py`, notes by `scripts/demo_readme.py` |
 | `tests/fixtures/` | Recorded Claude Code and Codex streams, synthetic Codex streams for unrecorded cases, the imported study data |
 
 ## License

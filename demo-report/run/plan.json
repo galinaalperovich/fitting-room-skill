@@ -1,7 +1,7 @@
 {
  "schema": "fittingroom.plan/1",
- "created": "2026-11-27T21:36:41+00:00",
- "fittingroom_version": "0.1.0",
+ "created": "2026-12-02T19:14:55+00:00",
+ "fittingroom_version": "0.4.0",
  "python": "3.13.1",
  "platform": "macOS-26.5.2",
  "fingerprint": {
@@ -67,9 +67,11 @@
    "detector": "Skill tool_use = skill invocation attempt; mcp__<server>__<tool> tool_use = MCP call",
    "stub_mcp_allowed": true,
    "extra_args": [],
+   "environment": "plain-terminal variables only",
+   "effort": "harness default",
    "listing_budget": "harness default",
    "usage_record": "your real record, shared (picks during the test add to it)",
-   "harness_version": "2.1.328 (Claude Code)"
+   "harness_version": "2.1.332 (Claude Code)"
   }
  },
  "n_jobs": 240,

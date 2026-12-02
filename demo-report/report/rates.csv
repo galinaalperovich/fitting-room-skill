@@ -1,7 +1,7 @@
 config,requests,condition,installed,k,n,n_requests,rate,equal_runs_per_request,wilson_lo,wilson_hi,ci_lo,ci_hi,ci_method,first_batch_k,first_batch_rate,via_alternative,turn_limited,turn_limited_with_target,target_not_exposed
-claude-code/haiku/t8,all,alone,1,94,120,120,0.783333,True,0.701455,0.847634,0.708333,0.85,"request-cluster bootstrap (B=2000, seed=20261120)",94,0.783333,0,0,0,0
-claude-code/haiku/t8,all,full,60,81,120,120,0.675,True,0.5869,0.752243,0.591667,0.75,"request-cluster bootstrap (B=2000, seed=20261120)",76,0.633333,1,0,0,0
+claude-code/haiku/t8,all,alone,1,92,120,120,0.766667,True,0.683444,0.833345,0.683333,0.841667,"request-cluster bootstrap (B=2000, seed=20261120)",92,0.766667,0,0,0,0
+claude-code/haiku/t8,all,full,60,71,120,120,0.591667,True,0.502206,0.67544,0.5,0.675,"request-cluster bootstrap (B=2000, seed=20261120)",65,0.541667,2,0,0,0
 claude-code/haiku/t8,skill,alone,1,38,60,60,0.633333,True,0.506828,0.743793,0.5,0.75,"request-cluster bootstrap (B=2000, seed=20261120)",38,0.633333,0,0,0,0
-claude-code/haiku/t8,skill,full,60,24,60,60,0.4,True,0.285693,0.526342,0.283333,0.516667,"request-cluster bootstrap (B=2000, seed=20261120)",24,0.4,0,0,0,0
-claude-code/haiku/t8,tool,alone,1,56,60,60,0.933333,True,0.840744,0.973772,0.866667,0.983333,"request-cluster bootstrap (B=2000, seed=20261120)",56,0.933333,0,0,0,0
-claude-code/haiku/t8,tool,full,60,57,60,60,0.95,True,0.862993,0.982851,0.883333,1.0,"request-cluster bootstrap (B=2000, seed=20261120)",52,0.866667,1,0,0,0
+claude-code/haiku/t8,skill,full,60,18,60,60,0.3,True,0.19898,0.425089,0.183333,0.416667,"request-cluster bootstrap (B=2000, seed=20261120)",18,0.3,0,0,0,0
+claude-code/haiku/t8,tool,alone,1,54,60,60,0.9,True,0.798503,0.953358,0.816667,0.966667,"request-cluster bootstrap (B=2000, seed=20261120)",54,0.9,0,0,0,0
+claude-code/haiku/t8,tool,full,60,53,60,60,0.883333,True,0.77821,0.942324,0.8,0.95,"request-cluster bootstrap (B=2000, seed=20261120)",47,0.783333,2,0,0,0

@@ -2,7 +2,7 @@
 
 ## 0.4.0 (2026-12-02)
 
-Isolation fixes found while re-running the study behind the tool. If you ran Fitting Room from inside Claude Code or the Claude desktop app, which is how its skill runs it, re-run: earlier results were made in that session's environment.
+Isolation fixes. If you ran Fitting Room from inside Claude Code or the Claude desktop app, which is how its skill runs it, re-run: earlier results were made in that session's environment.
 
 - **Runs start from a plain-terminal environment.** A `claude -p` started by a Claude session or the desktop app inherits variables that give it extra built-in skills and tools, some signed in as you. Fitting Room now passes on only what a terminal provides, plus credentials. `--inherit-env` restores the old behaviour.
 - **Run folders are never inside a project.** If the temp folder sits in a git repository or below a `CLAUDE.md` / `AGENTS.md`, another one is used, or the run stops with instructions.
@@ -12,7 +12,7 @@ Isolation fixes found while re-running the study behind the tool. If you ran Fit
 - **`--claude-effort LEVEL`** passes `--effort` to Claude Code; the configuration name records it.
 - **Auto-update is off during runs**, so one harness version serves a whole run set.
 - **Reading a skill's file with `Read` is recorded** (`skill_files_read`) and, as before, not counted as selecting the skill.
-- The demo report was recorded with 0.3.0, from the desktop app's environment; its listings therefore include four built-in skills a terminal user does not have.
+- The demo report was run again with this version. The import scripts and the test fixture follow the study's final data files.
 
 ## 0.3.0 (2026-11-30)
 

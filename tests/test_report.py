@@ -43,7 +43,7 @@ def test_report_detects_tampered_raw_log(tmp_path, demo_catalog):
 def test_report_from_imported_study(tmp_path):
     res = write_report(os.path.join(FIX, "closet_haiku_e1"), str(tmp_path / "rep"))
     assert res["retained"] == 480 and res["verification"]["checked"] == 0
-    assert "78.3%" in open(tmp_path / "rep" / "index.html").read()
+    assert "81.7%" in open(tmp_path / "rep" / "index.html").read()
 
 
 def test_demo_report_has_skill_by_skill_view(tmp_path):
@@ -55,7 +55,7 @@ def test_demo_report_has_skill_by_skill_view(tmp_path):
     forest = html[html.index("<h2>Skill by skill</h2>"):html.index("<h2>Picked less often")]
     assert html.index("<h2>What the agent did</h2>") < html.index("<h2>Skill by skill</h2>")
     # biggest drop first among skills; unchanged ones after
-    assert forest.index(">grill-me<") < forest.index(">tdd<") < forest.index(">json-canvas<")
+    assert forest.index(">tdd<") < forest.index(">grill-me<") < forest.index(">json-canvas<")
     assert html.index('class="status') < html.index('class="answer"') and "✓ Complete" in html
     assert 'href="#t-skill-tdd"' in html and 'class="ar down"' in html
     cards = html[html.index("<h2>Picked less often"):html.index("<h2>Details</h2>")]
@@ -71,4 +71,4 @@ def test_demo_report_has_skill_by_skill_view(tmp_path):
     for r in s["rates"]:
         assert r["ci_lo"] - 1e-9 <= r["rate"] <= r["ci_hi"] + 1e-9, r
         assert r["n"] == r["n_requests"]
-    assert s["status"]["state"] == "complete" and s["stability"]["requests"] == 21
+    assert s["status"]["state"] == "complete" and s["stability"]["requests"] == 29

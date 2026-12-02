@@ -1,7 +1,11 @@
 config,target,alone_rate,largest_condition,largest_rate,drop,picked_instead,miss_classes,lookalikes,audit_issues
-claude-code/haiku/t8,skill:grill-me,1.0,full,0.0,1.0,"[[""skill:interview-me"", 1]]","{""builtin_only"": 5, ""other_skill"": 1}",[],"[""no-when-to-use-wording""]"
-claude-code/haiku/t8,skill:tdd,1.0,full,0.166667,0.833333,[],"{""builtin_only"": 5}",[],[]
-claude-code/haiku/t8,skill:security-and-hardening,0.333333,full,0.166667,0.166667,[],"{""builtin_only"": 5}",[],[]
-claude-code/haiku/t8,skill:animate,0.166667,full,0.166667,-0.0,[],"{""builtin_only"": 5}",[],[]
-claude-code/haiku/t8,skill:diagnosing-bugs,0.666667,full,0.333333,0.333333,[],"{""builtin_only"": 4}",[],[]
-claude-code/haiku/t8,skill:humanizer,0.166667,full,0.333333,-0.166667,[],"{""no_tool_call"": 3, ""builtin_only"": 1}",[],[]
+claude-code/haiku/t8,skill:humanizer,0.333333,full,0.0,0.333333,[],"{""no_tool_call"": 3, ""builtin_only"": 3}",[],[]
+claude-code/haiku/t8,skill:security-and-hardening,0.166667,full,0.0,0.166667,[],"{""builtin_only"": 6}",[],[]
+claude-code/haiku/t8,skill:tdd,0.833333,full,0.166667,0.666667,[],"{""builtin_only"": 5}",[],[]
+claude-code/haiku/t8,tool:filesystem.directory_tree,0.5,full,0.166667,0.333333,[],"{""builtin_only"": 5}",[],[]
+claude-code/haiku/t8,skill:copywriting,0.833333,full,0.333333,0.5,[],"{""builtin_only"": 3, ""no_tool_call"": 1}",[],[]
+claude-code/haiku/t8,skill:diagnosing-bugs,0.833333,full,0.333333,0.5,[],"{""builtin_only"": 4}",[],[]
+claude-code/haiku/t8,skill:grill-me,0.666667,full,0.333333,0.333333,"[[""skill:interview-me"", 1]]","{""builtin_only"": 3, ""other_skill"": 1}",[],"[""no-when-to-use-wording""]"
+claude-code/haiku/t8,skill:obsidian-markdown,0.666667,full,0.333333,0.333333,[],"{""builtin_only"": 4}",[],[]
+claude-code/haiku/t8,skill:animate,0.333333,full,0.333333,-0.0,[],"{""builtin_only"": 4}",[],[]
+claude-code/haiku/t8,skill:seo-audit,1.0,full,0.5,0.5,[],"{""builtin_only"": 3}",[],[]

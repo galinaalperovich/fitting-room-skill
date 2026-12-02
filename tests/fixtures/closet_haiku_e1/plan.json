@@ -1,7 +1,7 @@
 {
  "schema": "fittingroom.plan/1",
- "created": "2026-11-20",
- "fittingroom_version": "import",
+ "created": "2026-12-02",
+ "fittingroom_version": "0.4.0",
  "seed": 20261120,
  "conditions": [
   "alone",
@@ -37,7 +37,7 @@
   "claude-code/haiku/t3": {
    "adapter": "claude-code",
    "model_requested": "haiku",
-   "harness_version": "2.1.328",
+   "harness_version": "2.1.332",
    "turn_cap": 3,
    "observation_window": "--max-turns 3",
    "detector": "Skill tool_use (study run.py)"
@@ -45,7 +45,7 @@
  },
  "imported_from": {
   "file": "haiku.jsonl",
-  "sha256": "b8d123ceff8071b61c2e2062c049297250297693e514a56d62ef1bdb35293193",
+  "sha256": "842bbdb87184397fbbb8a170aa9cdb63053b8cdbc5b9ccc9dc7722748614375c",
   "records": 480,
   "approximations": [
    "first_batch_target = first recorded skill is the target",

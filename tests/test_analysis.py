@@ -20,23 +20,23 @@ def s():
 
 def test_published_rates_and_intervals(s):
     got = {r["condition"]: (r["k"], r["n"], r1(r["rate"]), r1(r["ci_lo"]), r1(r["ci_hi"])) for r in s["rates"]}
-    assert got == {"alone": (94, 120, 78.3, 70.8, 85.0), "n20": (57, 120, 47.5, 38.3, 56.7),
-                   "n220": (30, 120, 25.0, 18.3, 32.5), "n1020": (19, 120, 15.8, 9.2, 22.5)}
+    assert got == {"alone": (98, 120, 81.7, 74.2, 88.3), "n20": (50, 120, 41.7, 33.3, 50.0),
+                   "n220": (26, 120, 21.7, 14.2, 29.2), "n1020": (13, 120, 10.8, 5.8, 16.7)}
 
 
 def test_published_paired_change(s):
     p = next(p for p in s["paired"] if p["from_condition"] == "alone" and p["to_condition"] == "n1020")
-    assert (r1(p["diff"]), r1(p["ci_lo"]), r1(p["ci_hi"]), p["requests_worse"], p["requests_better"]) == (-62.5, -71.7, -53.3, 76, 1)
+    assert (r1(p["diff"]), r1(p["ci_lo"]), r1(p["ci_hi"]), p["requests_worse"], p["requests_better"]) == (-70.8, -79.2, -63.3, 85, 0)
     assert all(p["diff"] < 0 for p in s["paired"])
 
 
 def test_turn_limits_and_misses(s):
     tl = {r["condition"]: (r["turn_limited"], r["turn_limited_with_target"]) for r in s["rates"]}
-    assert tl == {"alone": (13, 8), "n20": (32, 6), "n220": (53, 6), "n1020": (60, 4)}  # published: 13 (8) ... 60 (4)
+    assert tl == {"alone": (31, 26), "n20": (55, 20), "n220": (74, 8), "n1020": (83, 7)}  # as published: 31 (26) ... 83 (7)
     m = next(m for m in s["misses"] if m["condition"] == "n1020")
     assert m["selected"] + sum(m[k] for k in ("other_skill", "other_tool", "turn_limit_no_component", "builtin_only", "no_tool_call")) == 120
-    # published (METHODOLOGY 9.1): 101 misses = 4 alternatives + 44 no skill (completed) + 53 no skill (turn-limited)
-    assert m["other_skill"] == 4 and m["turn_limit_no_component"] == 53 and m["builtin_only"] + m["no_tool_call"] == 44
+    # published (METHODOLOGY 9.1): 107 misses = 2 alternatives + 30 no skill (completed) + 75 no skill (turn-limited)
+    assert m["other_skill"] == 2 and m["turn_limit_no_component"] == 75 and m["builtin_only"] + m["no_tool_call"] == 30
 
 
 def test_at_risk_and_per_target(s):

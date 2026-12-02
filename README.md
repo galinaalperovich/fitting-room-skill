@@ -9,7 +9,7 @@
 
 **You keep installing skills and MCP tools. Does your agent still pick the right one?**<br>
 Fitting Room tests every skill and tool alone and inside your full collection, and shows which ones get lost.<br>
-In my demo, `tdd` was picked 6 times out of 6 on its own, and once out of 6 next to the other 59.
+In my demo, `tdd` was picked 5 times out of 6 on its own, and once out of 6 next to the other 59.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/galinaalperovich/fitting-room-skill/test.yml?branch=main&style=flat-square&label=CI)](https://github.com/galinaalperovich/fitting-room-skill/actions/workflows/test.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-555555?style=flat-square)](LICENSE)

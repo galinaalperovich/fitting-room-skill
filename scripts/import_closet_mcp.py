@@ -4,9 +4,9 @@ every run from its raw log.
 
     python3 scripts/import_closet_mcp.py <closet-full-of-skills dir> haiku <out dir>
 
-Source: Experiment 2 of the study's published tool runs (round 3: Claude Code 2.1.328, --max-turns 8,
+Source: Experiment 2 of the study's published tool runs (Claude Code 2.1.332, --max-turns 8,
 MCP calls allowed, the stub server answering "Done.", one fresh folder per run, each run ended at the
-first accepted call): `mcp/<model>_round3.jsonl` plus one gzipped raw log per run in `mcp/raw_r3/`.
+first accepted call): `mcp/<model>_tools.jsonl` plus one gzipped raw log per run in `mcp/raw_tools/`.
 A run ended at the accepted call has no `result` event; it is counted as completed, as in the study.
 
 What is taken from the study and what is recomputed:
@@ -42,7 +42,7 @@ from fittingroom.score import score  # noqa: E402
 COND = {"mcp_alone": "alone", "mcp_pack20": "n20", "mcp_crowd200": "n220", "mcp_crowdall": "full"}
 ORDER = ["alone", "n20", "n220", "full"]
 TURNS = 8
-HARNESS = "2.1.328"
+HARNESS = "2.1.332"
 
 
 def write_gz(path, text):
@@ -56,7 +56,7 @@ def write_gz(path, text):
 
 def main(src, model, out):
     os.makedirs(os.path.join(out, "raw"), exist_ok=True)
-    res_name = "%s_round3.jsonl" % model
+    res_name = "%s_tools.jsonl" % model
     res_path = os.path.join(src, "mcp", res_name)
     res_sha = hashlib.sha256(open(res_path, "rb").read()).hexdigest()
     records = [(ln, json.loads(line)) for ln, line in enumerate(open(res_path, encoding="utf-8"), 1)]
@@ -78,8 +78,8 @@ def main(src, model, out):
                      "origin": "closet-full-of-skills/mcp/mcp_targets.json"})
     reqs = normalize_rows(rows)
     doc = freeze(reqs, source="closet-full-of-skills/mcp/mcp_targets.json", catalog=catalog,
-                 note="imported from the published study (Experiment 2, round 3)")
-    doc["frozen_at"] = "2026-11-27T00:00:00+00:00"
+                 note="imported from the published study (Experiment 2)")
+    doc["frozen_at"] = "2026-12-02T00:00:00+00:00"
     json.dump(doc, open(os.path.join(out, "requests.frozen.json"), "w"), indent=1)
     by_id = {q["id"]: q for q in reqs}
 
@@ -152,7 +152,7 @@ def main(src, model, out):
     with open(os.path.join(out, "audit.json"), "w", encoding="utf-8") as fh:
         json.dump(scrub_home(run_audit(catalog)), fh, indent=1)
     cond_sizes = {c: (min(sizes[c]) if len(sizes[c]) == 1 else "%d-%d" % (min(sizes[c]), max(sizes[c]))) for c in ORDER if c in sizes}
-    plan = {"schema": "fittingroom.plan/1", "created": "2026-11-27", "fittingroom_version": __version__, "seed": 20261120,
+    plan = {"schema": "fittingroom.plan/1", "created": "2026-12-02", "fittingroom_version": __version__, "seed": 20261120,
             "conditions": [c for c in ORDER if c in sizes], "condition_sizes": cond_sizes, "reps": 1,
             "stubs": {"style": "closet-study", "note": "the study's stub server answering \"Done.\"; MCP calls allowed with --allowedTools"},
             "requests": {"path": "requests.frozen.json", "sha256": doc["sha256"], "n": doc["n_requests"],

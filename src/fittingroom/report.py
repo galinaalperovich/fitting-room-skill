@@ -19,6 +19,8 @@ from .score import MISS_CLASSES
 from .runner import scrub_home
 from .verify import verify
 
+REPO_URL = "https://github.com/galinaalperovich/fitting-room-skill"
+
 # Reference categorical palette (dataviz skill), light / dark, fixed order.
 SERIES_LIGHT = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
 SERIES_DARK = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#0ca30c", "#9085e9", "#e66767"]
@@ -154,7 +156,7 @@ circle.s0{fill:var(--s0)}circle.s1{fill:var(--s1)}circle.s2{fill:var(--s2)}circl
 .seriesKey{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 #tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:6px 9px;font-size:12px;max-width:340px;box-shadow:0 2px 10px rgba(0,0,0,.15);display:none;z-index:9}
 details{margin:10px 0}summary{cursor:pointer;color:var(--ink2)}.small{font-size:12px;color:var(--muted)}.nw{white-space:nowrap}.ok{color:var(--s5)}.warn{color:var(--s7)}
-header{margin-bottom:6px}.brand{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+header{margin-bottom:6px}.brand{font-size:16px;color:var(--ink);margin:0 0 10px}.brand b{color:var(--pick);font-weight:700;letter-spacing:.01em}.brand a{color:var(--ink);text-decoration-color:var(--muted)}.brand .sep{margin:0 .4em;color:var(--muted)}
 h1{font-size:28px;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}.sub{color:var(--ink2);margin:6px 0 0}
 h2{border-top:none;margin:34px 0 10px;padding-top:0}
 .answer{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;margin:18px 0 10px}
@@ -536,7 +538,9 @@ def render_html(s: dict, ver: dict, raw_prefix: str = "..") -> str:
     P = []
 
     # ---------------------------------------------------------------- header
-    P.append("<header><p class=\"brand\">Fitting Room report</p>")
+    # the tool's name and repository stay on screen, so a screenshot of the report says where it came from
+    P.append('<header><p class="brand"><b>Fitting Room Report</b> <span class="sep">·</span> '
+             '<a href="%s">%s</a></p>' % (REPO_URL, REPO_URL.split("://", 1)[1]))
     req = plan.get("requests") or {}
     test_words = "tested alone and %s" % _cond_words(largest, sizes) if largest and largest != "alone" and "alone" in conds else \
         "tested with " + ", ".join(_n_label(c, sizes) for c in conds) + " installed"
